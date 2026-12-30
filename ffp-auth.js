@@ -40,7 +40,7 @@ var FFP = (function() {
     var b = document.createElement('div');
     b.id = 'ffp-demo-banner';
     b.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;'
-      + 'background:rgba(8,6,0,.98);border-top:2px solid rgba(212,175,55,.35);'
+      + 'background:rgba(8,6,0,.98);border-top:2px solid rgba(253,106,3,.35);'
       + 'padding:9px 18px;display:flex;align-items:center;'
       + 'justify-content:space-between;flex-wrap:wrap;gap:8px;'
       + 'font-family:Montserrat,sans-serif;backdrop-filter:blur(8px)';
@@ -51,14 +51,14 @@ var FFP = (function() {
       + '<span style="font-size:11px;color:#888">Données fictives · AS Voltaire Paris</span>'
       + '</div>'
       + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
-      + '<a href="ffp-demo.html" style="font-size:10px;font-weight:700;color:#1565C0;'
-      + 'text-decoration:none;border:1px solid rgba(21,101,192,.3);'
+      + '<a href="ffp-demo.html" style="font-size:10px;font-weight:700;color:#2E86F0;'
+      + 'text-decoration:none;border:1px solid rgba(46,134,240,.3);'
       + 'border-radius:5px;padding:5px 11px">← Autre profil démo</a>'
       + '<a href="ffp-login.html" onclick="FFP.exitDemo();return false;" style="font-size:10px;font-weight:700;color:#4BC88A;'
       + 'text-decoration:none;border:1px solid rgba(75,200,138,.35);'
       + 'border-radius:5px;padding:5px 11px">🔐 Connexion réelle</a>'
       + '<a href="ffp-pricing.html" style="font-size:10px;font-weight:800;'
-      + 'background:linear-gradient(135deg,#0D1B3E,#1565C0);color:#fff;'
+      + 'background:#FD6A03;color:#0B1929;'
       + 'border-radius:5px;padding:5px 12px;text-decoration:none">Créer un compte →</a>'
       + '<button onclick="FFP.exitDemo()" title="Quitter le mode démo" style="background:transparent;'
       + 'border:1px solid rgba(255,255,255,.15);border-radius:5px;'

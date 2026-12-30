@@ -4,21 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Réserver un coach — One Sport Academy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/os-fonts.css">
 <style>
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
   :root {
-    --black:#0A0A0A; --surface:#111111; --surface2:#181818; --border:#2a2a2a;
-    --text:#EEEEEE; --gold:#C9A84C; --red:#E05252; --green:#4ADE80;
+    --black:#0B1929; --surface:#13273D; --surface2:#182F48; --border:#28405A;
+    --text:#EEEEEE; --gold:#FD6A03; --red:#E05252; --green:#4ADE80;
   }
-  body { background:var(--black); color:var(--text); font-family:'Barlow',sans-serif; }
+  body { background:var(--black); color:var(--text); font-family:'Raleway',sans-serif; }
   a { color:inherit; }
-  h1,h2,h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; }
+  h1,h2,h3 { font-family:'Montserrat',sans-serif; font-weight:700; }
 
   nav { display:flex; align-items:center; justify-content:space-between; padding:16px 32px; border-bottom:1px solid var(--border); }
   .nav-logo img { height:36px; filter:invert(1); }
-  .nav-back { font-family:'Barlow Condensed',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; text-decoration:none; }
+  .nav-back { font-family:'Montserrat',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; text-decoration:none; }
   .nav-back:hover { color:var(--gold); }
 
   .container { max-width:920px; margin:0 auto; padding:36px 20px 90px; }
@@ -37,25 +36,25 @@
   .rating-count { font-size:0.82rem; color:#777; }
   .verified-tag { display:inline-flex; align-items:center; gap:5px; font-size:0.76rem; font-weight:600; color:var(--green); background:rgba(74,222,128,0.1); padding:3px 10px; border-radius:12px; margin-top:8px; }
   .profile-disciplines { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
-  .mini-chip { font-size:0.74rem; font-family:'Barlow Condensed',sans-serif; font-weight:600; padding:4px 11px; border-radius:11px; background:var(--surface2); color:#999; }
+  .mini-chip { font-size:0.74rem; font-family:'Montserrat',sans-serif; font-weight:600; padding:4px 11px; border-radius:11px; background:var(--surface2); color:#999; }
   .profile-bio { color:#AAA; font-size:0.9rem; margin-top:16px; line-height:1.6; max-width:560px; }
 
-  .section-title { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; color:#777; margin:30px 0 14px; }
+  .section-title { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; color:#777; margin:30px 0 14px; }
 
   .session-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:22px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:14px; }
   .session-card h3 { font-size:1rem; margin-bottom:4px; text-transform:none; }
   .session-meta { font-size:0.84rem; color:#999; }
   .session-price .from { font-size:0.74rem; color:#777; }
-  .session-price .amount { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:1.3rem; color:#FFF; }
+  .session-price .amount { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.3rem; color:#FFF; }
 
   .review-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; margin-bottom:10px; }
   .review-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
-  .review-author { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.86rem; }
+  .review-author { font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.86rem; }
   .review-text { font-size:0.86rem; color:#999; }
 
-  .btn { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.84rem; letter-spacing:0.05em; text-transform:uppercase; padding:11px 22px; border-radius:3px; cursor:pointer; border:none; text-decoration:none; display:inline-block; }
-  .btn-primary { background:var(--gold); color:#0A0A0A; }
-  .btn-primary:hover { background:#DDBC5C; }
+  .btn { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.84rem; letter-spacing:0.05em; text-transform:uppercase; padding:11px 22px; border-radius:3px; cursor:pointer; border:none; text-decoration:none; display:inline-block; }
+  .btn-primary { background:var(--gold); color:#0B1929; }
+  .btn-primary:hover { background:#FF8630; }
   .btn-primary:disabled { background:#444; color:#888; cursor:not-allowed; }
   .btn-ghost { background:none; color:#999; border:1.5px solid var(--border); }
   .btn-ghost:hover { border-color:#FFF; color:#FFF; }
@@ -65,19 +64,19 @@
   .booking-main { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:28px; }
   .booking-sub { color:#999; font-size:0.88rem; margin-bottom:22px; }
 
-  label { display:block; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:10px; }
+  label { display:block; font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:10px; }
   .day-tabs { display:flex; gap:8px; margin-bottom:18px; overflow-x:auto; }
-  .day-tab { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.8rem; padding:9px 16px; border-radius:20px; border:1.5px solid var(--border); color:#999; cursor:pointer; white-space:nowrap; flex-shrink:0; }
-  .day-tab.selected { background:var(--gold); border-color:var(--gold); color:#0A0A0A; }
+  .day-tab { font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.8rem; padding:9px 16px; border-radius:20px; border:1.5px solid var(--border); color:#999; cursor:pointer; white-space:nowrap; flex-shrink:0; }
+  .day-tab.selected { background:var(--gold); border-color:var(--gold); color:#0B1929; }
 
   .slot-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:10px; margin-bottom:26px; }
-  .slot { padding:10px 8px; text-align:center; border:1.5px solid var(--border); border-radius:5px; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.85rem; cursor:pointer; }
+  .slot { padding:10px 8px; text-align:center; border:1.5px solid var(--border); border-radius:5px; font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.85rem; cursor:pointer; }
   .slot:hover { border-color:var(--gold); }
-  .slot.selected { background:var(--gold); border-color:var(--gold); color:#0A0A0A; }
+  .slot.selected { background:var(--gold); border-color:var(--gold); color:#0B1929; }
 
   .participant-stepper { display:flex; align-items:center; gap:16px; margin-bottom:24px; }
   .stepper-btn { width:36px; height:36px; border-radius:50%; border:1.5px solid var(--border); background:var(--surface2); color:#FFF; font-size:1.1rem; font-weight:700; cursor:pointer; }
-  .participant-count { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:1.3rem; min-width:24px; text-align:center; }
+  .participant-count { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.3rem; min-width:24px; text-align:center; }
   .participant-hint { font-size:0.78rem; color:#777; }
   .field-group { margin-bottom:18px; }
   input[type=text] { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:3px; background:var(--surface2); color:#FFF; font-size:0.9rem; }
@@ -89,12 +88,12 @@
   .summary-coach { display:flex; align-items:center; gap:10px; margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--border); }
   .summary-coach .photo { width:38px; height:38px; border-radius:50%; background:var(--surface2); overflow:hidden; }
   .summary-coach .photo img { width:100%; height:100%; object-fit:cover; }
-  .summary-coach .name { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.86rem; }
+  .summary-coach .name { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.86rem; }
 
   /* ── AUTH INLINE ── */
   .auth-tabs { display:flex; gap:8px; margin-bottom:20px; }
-  .auth-tab { flex:1; text-align:center; padding:11px; border-radius:4px; border:1.5px solid var(--border); background:none; color:#999; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:0.8rem; cursor:pointer; }
-  .auth-tab.active { background:var(--gold); border-color:var(--gold); color:#0A0A0A; }
+  .auth-tab { flex:1; text-align:center; padding:11px; border-radius:4px; border:1.5px solid var(--border); background:none; color:#999; font-family:'Montserrat',sans-serif; font-weight:700; text-transform:uppercase; font-size:0.8rem; cursor:pointer; }
+  .auth-tab.active { background:var(--gold); border-color:var(--gold); color:#0B1929; }
   .auth-panel { display:none; }
   .auth-panel.active { display:block; }
   input[type=email], input[type=password] { width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:3px; background:var(--surface2); color:#FFF; font-size:0.9rem; margin-bottom:14px; }
@@ -102,12 +101,12 @@
   /* ── PAIEMENT ── */
   .pay-main { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:28px; }
   #payment-element { margin-bottom:20px; }
-  .secure-notice { display:flex; gap:10px; align-items:flex-start; background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.3); color:#E8D9AE; border-radius:5px; padding:13px 15px; font-size:0.83rem; margin-bottom:20px; }
+  .secure-notice { display:flex; gap:10px; align-items:flex-start; background:rgba(253,106,3,0.08); border:1px solid rgba(253,106,3,0.3); color:#FFD3B0; border-radius:5px; padding:13px 15px; font-size:0.83rem; margin-bottom:20px; }
   .notice-error { background:rgba(224,82,82,0.1); border:1px solid rgba(224,82,82,0.4); color:#F5A3A3; border-radius:5px; padding:12px 14px; font-size:0.85rem; margin-top:14px; }
 
   /* ── CONFIRMATION ── */
   .confirm-box { max-width:520px; margin:40px auto 0; text-align:center; }
-  .confirm-icon { width:70px; height:70px; border-radius:50%; background:var(--green); color:#0A0A0A; display:flex; align-items:center; justify-content:center; font-size:1.9rem; margin:0 auto 22px; font-weight:800; }
+  .confirm-icon { width:70px; height:70px; border-radius:50%; background:var(--green); color:#0B1929; display:flex; align-items:center; justify-content:center; font-size:1.9rem; margin:0 auto 22px; font-weight:800; }
   .confirm-details { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:24px; text-align:left; margin-top:28px; }
   .confirm-row { display:flex; justify-content:space-between; padding:8px 0; font-size:0.9rem; border-bottom:1px solid var(--border); }
   .confirm-row:last-child { border-bottom:none; }
@@ -496,7 +495,7 @@
       state.session = data.session;
       await createPaymentIntent();
     } else {
-      msgEl.innerHTML = '<div class="notice-error" style="background:rgba(201,168,76,0.1); border-color:rgba(201,168,76,0.4); color:#E8D9AE;">Un e-mail de confirmation vous a été envoyé. Confirmez puis reconnectez-vous via l\'onglet "J\'ai déjà un compte".</div>';
+      msgEl.innerHTML = '<div class="notice-error" style="background:rgba(253,106,3,0.1); border-color:rgba(253,106,3,0.4); color:#FFD3B0;">Un e-mail de confirmation vous a été envoyé. Confirmez puis reconnectez-vous via l\'onglet "J\'ai déjà un compte".</div>';
     }
   }
 
@@ -570,7 +569,7 @@
 
     var appearance = {
       theme: 'night',
-      variables: { colorPrimary: '#C9A84C', colorBackground: '#181818', colorText: '#EEEEEE', borderRadius: '3px' }
+      variables: { colorPrimary: '#FD6A03', colorBackground: '#182F48', colorText: '#EEEEEE', borderRadius: '3px' }
     };
     elements = stripe.elements({ clientSecret: state.clientSecret, appearance: appearance });
     var paymentElement = elements.create('payment');

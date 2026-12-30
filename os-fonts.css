@@ -1,0 +1,4 @@
+/* Polices One Sport, hébergées sur le site */
+@font-face{font-family:'Montserrat';src:url('/fonts/montserrat-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Raleway';src:url('/fonts/raleway-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body{font-variant-numeric:lining-nums}

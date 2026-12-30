@@ -3,11 +3,11 @@
   "name": "One Sport",
   "short_name": "One Sport",
   "description": "Plateforme Sport-Tech — Analyser. Développer. Performer.",
-  "start_url": "/ffp-accueil.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0D1B3E",
-  "theme_color": "#0D1B3E",
+  "background_color": "#0B1929",
+  "theme_color": "#0B1929",
   "orientation": "any",
   "icons": [
     {
@@ -23,7 +23,11 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["sports", "education", "productivity"],
+  "categories": [
+    "sports",
+    "education",
+    "productivity"
+  ],
   "lang": "fr",
   "dir": "ltr"
 }

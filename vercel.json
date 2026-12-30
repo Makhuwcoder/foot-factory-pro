@@ -13,7 +13,7 @@
     },
     {
       "src": "/shop/shop-index/?",
-      "dest": "/shop/shop-index.html"
+      "dest": "/shop/index.html"
     },
     {
       "src": "/shop/admin/?",

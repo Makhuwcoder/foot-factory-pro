@@ -4,33 +4,32 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Administration — One Coach Academy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/os-fonts.css">
 <style>
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-  :root { --black:#0A0A0A; --surface:#111111; --surface2:#181818; --border:#2a2a2a; --gold:#C9A84C; --red:#E05252; --green:#4ADE80; }
-  body { background:var(--black); color:#EEE; font-family:'Barlow',sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+  :root { --black:#0B1929; --surface:#13273D; --surface2:#182F48; --border:#28405A; --gold:#FD6A03; --red:#E05252; --green:#4ADE80; }
+  body { background:var(--black); color:#EEE; font-family:'Raleway',sans-serif; min-height:100vh; display:flex; flex-direction:column; }
   a { color:inherit; }
 
   nav { display:flex; align-items:center; justify-content:space-between; padding:16px 32px; border-bottom:1px solid var(--border); }
   .nav-logo img { height:36px; filter:invert(1); }
-  .nav-back { font-family:'Barlow Condensed',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; text-decoration:none; }
+  .nav-back { font-family:'Montserrat',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; text-decoration:none; }
   .nav-back:hover { color:var(--gold); }
 
   .wrap { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px; }
   .card { width:100%; max-width:400px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:36px 32px; }
-  .card h1 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; text-align:center; margin-bottom:4px; }
+  .card h1 { font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.3rem; text-transform:uppercase; text-align:center; margin-bottom:4px; }
   .card .sub { text-align:center; color:#999; font-size:0.85rem; margin-bottom:28px; }
 
-  label { display:block; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:8px; }
+  label { display:block; font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:8px; }
   input[type=email], input[type=password] {
     width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:3px;
-    background:var(--surface2); color:#FFF; font-family:'Barlow',sans-serif; font-size:0.92rem; margin-bottom:18px;
+    background:var(--surface2); color:#FFF; font-family:'Raleway',sans-serif; font-size:0.92rem; margin-bottom:18px;
   }
   input:focus { outline:none; border-color:var(--gold); }
 
-  .btn { width:100%; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.88rem; letter-spacing:0.05em; text-transform:uppercase; padding:13px; border-radius:3px; cursor:pointer; border:none; background:var(--gold); color:#0A0A0A; }
-  .btn:hover { background:#DDBC5C; }
+  .btn { width:100%; font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.88rem; letter-spacing:0.05em; text-transform:uppercase; padding:13px; border-radius:3px; cursor:pointer; border:none; background:var(--gold); color:#0B1929; }
+  .btn:hover { background:#FF8630; }
   .btn:disabled { background:#444; color:#888; cursor:not-allowed; }
 
   .msg { margin-top:14px; font-size:0.85rem; text-align:center; }

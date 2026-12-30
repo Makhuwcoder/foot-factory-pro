@@ -3,13 +3,23 @@
 // Offline support renforcé + cache management
 // ══════════════════════════════════════════════════════
 
-var CACHE_NAME = 'ffp-v47';
+var CACHE_NAME = 'ffp-v48';
 
 // App shell : pages et fichiers essentiels pour un fonctionnement hors-ligne réel
 var APP_SHELL = [
   '/',
   '/index.html',
   '/ffp-accueil.html',
+  '/academy/index.html',
+  '/ffp-data-manager.html',
+  '/os-theme.css',
+  '/os-fonts.css',
+  '/os-shell.js',
+  '/os-i18n.js',
+  '/fonts/montserrat-latin-wght-normal.woff2',
+  '/fonts/raleway-latin-wght-normal.woff2',
+  '/logo-one-sport-header-white.webp',
+  '/logo-one-sport-header-white-s.webp',
   '/ffp-login.html',
   '/ffp-dashboard.html',
   '/ffp-coach.html',
@@ -84,29 +94,28 @@ self.addEventListener('fetch', function(event){
   var url = req.url;
   var isSameOrigin = url.indexOf(self.location.origin) === 0;
 
-  // Pages HTML (app shell) : cache-first, mise à jour réseau en arrière-plan
-  if (isSameOrigin && (req.mode === 'navigate' || url.endsWith('.html') || url.endsWith('/'))) {
+  // Pages, scripts et styles : réseau d'abord, cache seulement hors connexion.
+  // (Avant v48 le cache passait en premier : les visiteurs voyaient toujours la version précédente.)
+  var isPage = req.mode === 'navigate' || url.split('?')[0].endsWith('.html');
+  if (isSameOrigin && (isPage || /\.(js|css)(\?|$)/.test(url))) {
     event.respondWith(
-      caches.match(req).then(function(cached){
-        var networkFetch = fetch(req).then(function(response){
-          if (response && response.status === 200) {
-            var clone = response.clone();
-            caches.open(CACHE_NAME).then(function(cache){ cache.put(req, clone); });
-          }
-          return response;
-        }).catch(function(){ return cached; });
-        return cached || networkFetch;
-      }).then(function(response){
-        // Filet de sécurité ultime : si vraiment rien (première visite hors-ligne
-        // sur une page jamais mise en cache), on retombe sur l'accueil football.
-        return response || caches.match('/ffp-accueil.html');
+      fetch(req).then(function(response){
+        if (response && response.status === 200) {
+          var clone = response.clone();
+          caches.open(CACHE_NAME).then(function(cache){ cache.put(req, clone); });
+        }
+        return response;
+      }).catch(function(){
+        return caches.match(req, { ignoreSearch: isPage }).then(function(cached){
+          return cached || (isPage ? caches.match('/index.html') : Response.error());
+        });
       })
     );
     return;
   }
 
-  // JS et images locales : cache-first, mise à jour réseau en arrière-plan
-  if (isSameOrigin && (url.endsWith('.js') || /\.(png|jpg|jpeg|webp|svg)$/.test(url))) {
+  // Images et polices locales : cache d'abord, mise à jour en arrière-plan
+  if (isSameOrigin && /\.(png|jpg|jpeg|webp|svg|woff2)(\?|$)/.test(url)) {
     event.respondWith(
       caches.match(req).then(function(cached){
         var networkFetch = fetch(req).then(function(response){

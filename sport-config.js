@@ -12,7 +12,7 @@ var SPORT_CONFIG = {
     label: 'Football',
     logo: '/logo-one-sport-football-white.png',
     logoLight: '/logo-one-sport-football.png',
-    accent: '#1565C0',
+    accent: '#2E86F0',
     ballIcon: '⚽',
 
     postes: ['Gardien','Défenseur Central','Latéral Droit','Latéral Gauche','Milieu Défensif','Milieu Central','Milieu Offensif','Ailier Droit','Ailier Gauche','Avant-Centre'],
@@ -64,18 +64,18 @@ var SPORT_CONFIG = {
     matchEvents: {
       quick: [
         {key:'but', ico:'⚽', label:'But', col:'#4BC88A', perPlayer:true, scoreDelta:1, statDelta:{tirs_h:1,tirs_c_h:1}},
-        {key:'jaune', ico:'🟨', label:'Jaune', col:'#FBCB57', perPlayer:true},
+        {key:'jaune', ico:'🟨', label:'Jaune', col:'#FF8630', perPlayer:true},
         {key:'rouge', ico:'🟥', label:'Rouge', col:'#E24B4A', perPlayer:true},
         {key:'remplacement', ico:'🔄', label:'Remplacement', col:'#60A8D0', perPlayer:true},
         {key:'but_csc', ico:'🙈', label:'C.S.C.', col:'#E24B4A', perPlayer:true, scoreDeltaAway:1},
-        {key:'occasion', ico:'💫', label:'Occasion', col:'#1565C0', perPlayer:true, statDelta:{tirs_h:1}},
+        {key:'occasion', ico:'💫', label:'Occasion', col:'#2E86F0', perPlayer:true, statDelta:{tirs_h:1}},
         {key:'arret', ico:'🧤', label:'Arrêt', col:'#A060E0', perPlayer:true, statDelta:{tirs_a:1,tirs_c_a:1}},
         {key:'corner', ico:'⛳', label:'Corner', col:'#888', perPlayer:false, statDelta:{corners_h:1}}
       ],
       stats: [
         {key:'tirs_h', label:'+ Tir', col:'#60A8D0'},
         {key:'tirs_c_h', label:'+ Cadré', col:'#4BC88A'},
-        {key:'corners_h', label:'+ Corner', col:'#1565C0'},
+        {key:'corners_h', label:'+ Corner', col:'#2E86F0'},
         {key:'fautes_h', label:'+ Faute', col:'#C89020'}
       ],
       statPairs: [
@@ -147,10 +147,10 @@ var SPORT_CONFIG = {
     matchEvents: {
       quick: [
         {key:'essai', ico:'🏉', label:'Essai', col:'#4BC88A', perPlayer:true, scoreDelta:5, statDelta:{essais_h:1}},
-        {key:'transformation', ico:'🎯', label:'Transfo', col:'#1565C0', perPlayer:true, scoreDelta:2},
-        {key:'penalite', ico:'🎯', label:'Pénalité', col:'#1565C0', perPlayer:true, scoreDelta:3},
-        {key:'drop', ico:'🎯', label:'Drop', col:'#1565C0', perPlayer:true, scoreDelta:3},
-        {key:'jaune', ico:'🟨', label:'Jaune', col:'#FBCB57', perPlayer:true},
+        {key:'transformation', ico:'🎯', label:'Transfo', col:'#2E86F0', perPlayer:true, scoreDelta:2},
+        {key:'penalite', ico:'🎯', label:'Pénalité', col:'#2E86F0', perPlayer:true, scoreDelta:3},
+        {key:'drop', ico:'🎯', label:'Drop', col:'#2E86F0', perPlayer:true, scoreDelta:3},
+        {key:'jaune', ico:'🟨', label:'Jaune', col:'#FF8630', perPlayer:true},
         {key:'rouge', ico:'🟥', label:'Rouge', col:'#E24B4A', perPlayer:true},
         {key:'remplacement', ico:'🔄', label:'Remplacement', col:'#60A8D0', perPlayer:true},
         {key:'plaquage', ico:'🛡️', label:'Plaquage', col:'#A060E0', perPlayer:true, statDelta:{plaquages_h:1}}
@@ -231,7 +231,7 @@ var SPORT_CONFIG = {
       quick: [
         {key:'panier2', ico:'🏀', label:'2 pts', col:'#4BC88A', perPlayer:true, scoreDelta:2, statDelta:{tirs_h:1,tirs_reussis_h:1}},
         {key:'panier3', ico:'🎯', label:'3 pts', col:'#4BC88A', perPlayer:true, scoreDelta:3, statDelta:{tirs_h:1,tirs_reussis_h:1}},
-        {key:'lancerfranc', ico:'🎯', label:'Lancer franc', col:'#1565C0', perPlayer:true, scoreDelta:1, statDelta:{tirs_h:1,tirs_reussis_h:1}},
+        {key:'lancerfranc', ico:'🎯', label:'Lancer franc', col:'#2E86F0', perPlayer:true, scoreDelta:1, statDelta:{tirs_h:1,tirs_reussis_h:1}},
         {key:'rebond', ico:'🔁', label:'Rebond', col:'#60A8D0', perPlayer:true, statDelta:{rebonds_h:1}},
         {key:'passe_decisive', ico:'🤝', label:'Passe déc.', col:'#A060E0', perPlayer:true, statDelta:{passes_h:1}},
         {key:'faute', ico:'🟨', label:'Faute', col:'#C89020', perPlayer:true, statDelta:{fautes_h:1}},
@@ -297,8 +297,8 @@ var SPORT_CONFIG = {
     matchEvents: {
       quick: [
         {key:'but', ico:'🤾', label:'But', col:'#4BC88A', perPlayer:true, scoreDelta:1, statDelta:{tirs_h:1}},
-        {key:'jet7m', ico:'🎯', label:'Jet de 7m', col:'#1565C0', perPlayer:true, scoreDelta:1, statDelta:{tirs_h:1}},
-        {key:'jaune', ico:'🟨', label:'Avertissement', col:'#FBCB57', perPlayer:true},
+        {key:'jet7m', ico:'🎯', label:'Jet de 7m', col:'#2E86F0', perPlayer:true, scoreDelta:1, statDelta:{tirs_h:1}},
+        {key:'jaune', ico:'🟨', label:'Avertissement', col:'#FF8630', perPlayer:true},
         {key:'exclusion', ico:'⏱️', label:'Exclusion 2min', col:'#E24B4A', perPlayer:true},
         {key:'rouge', ico:'🟥', label:'Rouge', col:'#E24B4A', perPlayer:true},
         {key:'remplacement', ico:'🔄', label:'Remplacement', col:'#60A8D0', perPlayer:true},
@@ -369,7 +369,7 @@ var SPORT_CONFIG = {
       ],
       stats: [
         {key:'attaques_h', label:'+ Attaque réussie', col:'#4BC88A'},
-        {key:'aces_h', label:'+ Ace', col:'#1565C0'},
+        {key:'aces_h', label:'+ Ace', col:'#2E86F0'},
         {key:'blocs_h', label:'+ Bloc', col:'#A060E0'},
         {key:'fautes_h', label:'+ Faute', col:'#C89020'}
       ],
@@ -428,7 +428,7 @@ var SPORT_CONFIG = {
   judo: {
     id: 'judo', label: 'Judo',
     logo: '/logo-one-sport-judo.png', logoLight: '/logo-one-sport-judo.png',
-    accent: '#0D1B3E', ballIcon: '🥋',
+    accent: '#0B1929', ballIcon: '🥋',
     postes: ['-60kg','-66kg','-73kg','-81kg','-90kg','-100kg','+100kg'],
     postesShort: {'-60kg':'-60','-66kg':'-66','-73kg':'-73','-81kg':'-81','-90kg':'-90','-100kg':'-100','+100kg':'+100'},
     criteres: {
@@ -671,14 +671,14 @@ var SPORT_CONFIG = {
       quick: [
         {key:'elimination', ico:'🎯', label:'Élimination', col:'#4BC88A', perPlayer:true, statDelta:{kills_h:1}},
         {key:'mort', ico:'💀', label:'Mort', col:'#E24B4A', perPlayer:true, statDelta:{morts_h:1}},
-        {key:'objectif', ico:'🏆', label:'Objectif pris', col:'#1565C0', perPlayer:true, scoreDelta:1, statDelta:{objectifs_h:1}},
+        {key:'objectif', ico:'🏆', label:'Objectif pris', col:'#2E86F0', perPlayer:true, scoreDelta:1, statDelta:{objectifs_h:1}},
         {key:'manche_gagnee', ico:'🏁', label:'Manche gagnée', col:'#4BC88A', perPlayer:false, scoreDelta:1},
         {key:'remplacement', ico:'🔄', label:'Remplacement', col:'#60A8D0', perPlayer:true}
       ],
       stats: [
         {key:'kills_h', label:'+ Élimination', col:'#4BC88A'},
         {key:'morts_h', label:'+ Mort', col:'#E24B4A'},
-        {key:'objectifs_h', label:'+ Objectif', col:'#1565C0'},
+        {key:'objectifs_h', label:'+ Objectif', col:'#2E86F0'},
         {key:'assists_h', label:'+ Assist', col:'#A060E0'}
       ],
       statPairs: [
@@ -727,7 +727,7 @@ function buildDefaultCriteres(sportId, val) {
 function buildEvalMeta(sportId) {
   var cfg = getSportConfig(sportId);
   var catDefs = [
-    {key:'technique', lbl:'Technique', ico:cfg.ballIcon || '⚽', col:'#D4AF37'},
+    {key:'technique', lbl:'Technique', ico:cfg.ballIcon || '⚽', col:'#FD6A03'},
     {key:'physique',  lbl:'Physique',  ico:'💪', col:'#60A8D0'},
     {key:'tactique',  lbl:'Tactique',  ico:'♟',  col:'#8080D0'},
     {key:'mental',    lbl:'Mental',    ico:'🧠', col:'#C89020'},

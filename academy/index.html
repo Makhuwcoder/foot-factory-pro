@@ -1,500 +1,99 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="academy_page_title">One Coach Academy — Coaching sportif privé</title>
-  <meta name="description" content="Réservez des cours particuliers avec des coachs sportifs vérifiés, en individuel ou en petit groupe (1 à 8 participants), dans toutes les disciplines." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&family=Cinzel:wght@700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --black:   #0A0A0A;
-      --surface: #111111;
-      --surface2: #181818;
-      --border:  #2a2a2a;
-      --text:    #EEEEEE;
-      --gold:    #C9A84C;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--black);
-      color: var(--text);
-      font-family: 'Barlow', sans-serif;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; }
-
-    /* ── NAVBAR (identique au reste du site) ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 48px;
-      background: linear-gradient(to bottom, rgba(10,10,10,0.98) 0%, transparent 100%);
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-    }
-    .nav-logo img { height: 44px; filter: invert(1) brightness(1); }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      color:#FFFFFF; text-decoration: none;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-dropdown { position: relative; }
-    .nav-dropdown-toggle { display: flex; align-items: center; gap: 4px; color: #FFFFFF !important; cursor: pointer; }
-    .dropdown-menu {
-      display: none; position: absolute; top: calc(100% + 12px); right: 0;
-      background: #111111; border: 1px solid #333; border-radius: 6px;
-      min-width: 220px; list-style: none; padding: 8px 0; z-index: 200;
-      box-shadow: 0 20px 60px rgba(0,0,0,.8);
-    }
-    .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { display: block; }
-    .dropdown-menu li { display: flex; align-items: center; justify-content: space-between; padding: 0; }
-    .dropdown-menu a {
-      display: block; padding: 10px 16px; font-size: 13px; text-transform: none;
-      letter-spacing: normal; font-family: 'Barlow', sans-serif; color: #EEEEEE; flex: 1;
-    }
-    .dropdown-menu a:hover { background: #1A1A1A; color: var(--gold); }
-    .dropdown-menu a.soon { color: #888; }
-    .dd-badge { font-size: 10px; padding: 2px 8px; margin-right: 12px; border-radius: 10px; background: #222; color: #888; }
-    .dd-badge.live { background: rgba(201,168,76,0.15); color: var(--gold); }
-
-    .lang-selector { position: relative; }
-    .lang-btn {
-      display: flex; align-items: center; gap: 6px; background: transparent;
-      border: 1px solid var(--border); color: #FFFFFF; padding: 7px 12px;
-      border-radius: 20px; cursor: pointer; font-family: 'Barlow', sans-serif; font-size: 13px;
-    }
-    .lang-btn:hover { border-color: var(--gold); }
-    .lang-menu {
-      display: none; position: absolute; top: calc(100% + 10px); right: 0;
-      background: #111111; border: 1px solid #333; border-radius: 6px;
-      min-width: 160px; list-style: none; padding: 6px 0; z-index: 200;
-      box-shadow: 0 20px 60px rgba(0,0,0,.8); font-size: 13px;
-    }
-    .lang-menu.open { display: block; }
-    .lang-menu li { padding: 9px 16px; cursor: pointer; }
-    .lang-menu li:hover { background: #1A1A1A; color: var(--gold); }
-
-    /* ── HERO ── */
-    .hero {
-      position: relative; z-index: 1;
-      min-height: 92vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 140px 24px 80px;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 55%),
-        var(--black);
-    }
-    .hero-logo {
-      height: 110px; width: auto; margin-bottom: 26px;
-      filter: drop-shadow(0 0 18px rgba(201,168,76,0.2));
-    }
-    .hero-eyebrow {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(32px, 5.4vw, 60px); letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 22px;
-    }
-    .hero-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 900;
-      text-transform: uppercase;
-      font-size: 13px;
-      line-height: 1.18; letter-spacing: 0.03em;
-      max-width: 900px; margin-bottom: 24px;
-      background: linear-gradient(
-        100deg,
-        #7A5C10 0%, #FFF6D8 12%, #D4AF37 24%, #8B6914 38%,
-        #FFF6D8 50%, #D4AF37 64%, #8B6914 78%, #FFF6D8 90%, #B8860B 100%
-      );
-      background-size: 300% 100%;
-      animation: shimmer 7s linear infinite;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-      text-shadow:
-        0px 1px 0px rgba(255,255,255,0.45),
-        0px 2px 1px rgba(0,0,0,0.35),
-        0px 3px 2px rgba(0,0,0,0.30),
-        0px 5px 10px rgba(0,0,0,0.45);
-      filter: drop-shadow(0 0 18px rgba(201,168,76,0.25));
-    }
-    @keyframes shimmer {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-    .hero-sub {
-      font-size: 18px; line-height: 1.6; color: #CCCCCC;
-      max-width: 620px; margin-bottom: 40px;
-    }
-    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-    .btn {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 16px 32px; border-radius: 3px; text-decoration: none;
-      display: inline-block; cursor: pointer; border: none; transition: all 0.2s;
-    }
-    .btn-primary { background: var(--gold); color: #0A0A0A; font-weight: 700; }
-    .btn-primary:hover { background: #DDBC5C; }
-    .btn-outline { background: transparent; color: #FFFFFF; border: 1.5px solid var(--border); }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-
-    .hero-trust { margin-top: 56px; display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
-    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #999; }
-    .trust-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-
-    /* ── SECTION GENERIQUE ── */
-    section { position: relative; z-index: 1; padding: 90px 24px; }
-    .section-inner { max-width: 1080px; margin: 0 auto; }
-    .section-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--gold); text-align: center; margin-bottom: 16px;
-    }
-    .section-title {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
-      font-size: clamp(26px, 4vw, 38px); text-align: center; text-transform: uppercase;
-      margin-bottom: 56px; max-width: 700px; margin-left: auto; margin-right: auto;
-    }
-
-    /* ── FEATURES ── */
-    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .feature-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 30px 24px; text-align: center;
-    }
-    .feature-icon { font-size: 30px; margin-bottom: 16px; }
-    .feature-title {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
-      font-size: 16px; letter-spacing: 0.04em; margin-bottom: 10px;
-    }
-    .feature-desc { font-size: 14px; color: #AAAAAA; line-height: 1.6; }
-
-    /* ── HOW IT WORKS ── */
-    .how-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-    .how-col { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 36px 32px; }
-    .how-col-title {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
-      font-size: 20px; margin-bottom: 26px; color: var(--gold);
-    }
-    .how-step { display: flex; gap: 16px; margin-bottom: 22px; }
-    .how-step:last-child { margin-bottom: 0; }
-    .how-step-num {
-      flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
-      border: 1.5px solid var(--gold); color: var(--gold);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px;
-    }
-    .how-step-text h4 { font-size: 15px; margin-bottom: 4px; }
-    .how-step-text p { font-size: 13.5px; color: #999; line-height: 1.5; }
-
-    /* ── WAITLIST ── */
-    .waitlist-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 36px; }
-    .waitlist-tab {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 10px 22px; border-radius: 20px; border: 1.5px solid var(--border);
-      color: #999; cursor: pointer; background: transparent;
-    }
-    .waitlist-tab.active { background: var(--gold); border-color: var(--gold); color: #0A0A0A; }
-    .waitlist-panel { display: none; max-width: 460px; margin: 0 auto; text-align: center; }
-    .waitlist-panel.active { display: block; }
-    .waitlist-panel p { color: #AAA; font-size: 14px; margin-bottom: 22px; line-height: 1.6; }
-    .waitlist-form { display: flex; gap: 10px; }
-    .waitlist-form input[type=email] {
-      flex: 1; padding: 14px 16px; border-radius: 3px; border: 1.5px solid var(--border);
-      background: var(--surface2); color: #FFFFFF; font-size: 14px; font-family: 'Barlow', sans-serif;
-    }
-    .waitlist-form input[type=email]:focus { outline: none; border-color: var(--gold); }
-    .waitlist-form button {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      background: var(--gold); color: #0A0A0A; border: none;
-      padding: 0 24px; border-radius: 3px; cursor: pointer; white-space: nowrap;
-    }
-    .waitlist-form button:hover { background: #DDBC5C; }
-    .waitlist-msg { margin-top: 16px; font-size: 13.5px; }
-    .waitlist-msg.success { color: #4ADE80; }
-    .waitlist-msg.error { color: #F87171; }
-
-    /* ── CARTE COACHS ── */
-    #coachMap {
-      width: 100%; height: 420px; border-radius: 8px; border: 1px solid var(--border);
-      margin-bottom: 24px; background: #0d1117;
-    }
-    #coachMap .leaflet-tile-pane {
-      filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.25);
-    }
-    .leaflet-popup-content-wrapper { background:#111111; color:#EEEEEE; border-radius:8px; }
-    .leaflet-popup-tip { background:#111111; }
-    .leaflet-popup-content { margin:14px 16px; font-family:'Barlow',sans-serif; }
-    .coach-popup { display:flex; gap:10px; align-items:flex-start; min-width:200px; }
-    .coach-popup img { width:44px; height:44px; border-radius:50%; object-fit:cover; flex-shrink:0; }
-    .coach-popup-name { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14px; }
-    .coach-popup-disc { font-size:11px; color:var(--gold); margin-top:2px; }
-    .coach-popup-link { display:inline-block; margin-top:8px; font-size:12px; color:var(--gold); text-decoration:none; font-weight:600; }
-
-    .coach-marker-icon {
-      width:34px; height:34px; border-radius:50%; background:var(--gold);
-      border:2px solid #0A0A0A; box-shadow:0 0 0 rgba(201,168,76,0.5);
-      display:flex; align-items:center; justify-content:center; font-size:15px;
-      opacity:0; transform:scale(0.3); transition:opacity 0.35s ease, transform 0.35s cubic-bezier(.34,1.56,.64,1);
-    }
-    .coach-marker-icon.dropped { opacity:1; transform:scale(1); }
-    .coach-marker-icon.pulse { animation: markerPulse 1.6s ease-out; }
-    @keyframes markerPulse {
-      0% { box-shadow: 0 0 0 0 rgba(201,168,76,0.6); }
-      100% { box-shadow: 0 0 0 16px rgba(201,168,76,0); }
-    }
-
-    .coach-cards-track {
-      display: flex; gap: 16px; overflow-x: auto; padding: 4px 4px 16px; scroll-behavior: smooth;
-    }
-    .coach-card {
-      flex: 0 0 240px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px;
-      padding: 18px; text-align: left; cursor: pointer; transition: border-color 0.2s, opacity 0.4s, transform 0.4s;
-      opacity: 0; transform: translateY(14px);
-    }
-    .coach-card.shown { opacity: 1; transform: translateY(0); }
-    .coach-card:hover, .coach-card.highlighted { border-color: var(--gold); }
-    .coach-card-top { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-    .coach-card-photo { width:44px; height:44px; border-radius:50%; object-fit:cover; background:var(--surface2); flex-shrink:0; }
-    .coach-card-name { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14px; }
-    .coach-card-academy { font-size:11px; color:#888; }
-    .coach-card-disc { font-size:11px; color:var(--gold); margin-bottom:8px; }
-    .coach-card-bio { font-size:12.5px; color:#999; line-height:1.5; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-
-    .coach-filter-bar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:20px; }
-    .coach-filter-chip {
-      font-family:'Barlow',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.03em;
-      padding:7px 16px; border-radius:20px; border:1.5px solid var(--border); background:transparent;
-      color:#999; cursor:pointer; transition:all 0.2s; white-space:nowrap;
-    }
-    .coach-filter-chip:hover { border-color: var(--gold); color:#EEE; }
-    .coach-filter-chip.active { background: var(--gold); border-color: var(--gold); color:#0A0A0A; }
-    .coach-filter-count { font-size:10px; opacity:0.7; margin-left:4px; }
-    .coach-cards-empty { text-align:center; color:#777; font-size:13px; padding:30px 10px; }
-
-    /* ── FOOTER ── */
-    footer { position: relative; z-index: 1; text-align: center; padding: 40px 24px; border-top: 1px solid var(--border); color:#FFFFFF; font-size: 12px; letter-spacing: 0.08em; }
-    footer img { height: 28px; filter: invert(1); opacity: 0.3; margin-bottom: 16px; display: block; margin-left: auto; margin-right: auto; }
-
-    @media (max-width: 768px) {
-      nav { padding: 16px 20px; }
-      .nav-links { display: none; }
-      .features-grid { grid-template-columns: 1fr 1fr; }
-      .how-columns { grid-template-columns: 1fr; }
-      .waitlist-form { flex-direction: column; }
-    }
-    @media (max-width: 480px) {
-      .features-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Coach Academy : coaching sportif privé</title>
+<meta name="description" content="Réservez des séances avec des coachs sportifs dont les documents sont contrôlés, en individuel ou en petit groupe (1 à 8 participants), dans toutes les disciplines.">
+<meta name="theme-color" content="#0B1929">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/ffp-manifest.json">
+<link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/os-theme.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+.checks4{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;font-family:var(--display);font-weight:600;font-size:15px}
+.checks4 li::before{content:'';display:inline-block;width:11px;height:6px;border:solid var(--orange);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-3px);margin-inline-end:10px}
+.why{display:grid;grid-template-columns:1fr 1.3fr;gap:32px 72px;align-items:start}
+.why dl{display:grid;gap:22px}.why dt{font:800 19px var(--display)}.why dd{color:var(--ink-2);margin-top:4px}
+.path h3{font-size:22px}
+.path .btn{margin-top:26px}
+.waitlist-panel{display:none;margin-top:24px}.waitlist-panel.active{display:block}
+.waitlist-form{display:flex;gap:12px;max-width:560px;margin-top:14px}.waitlist-form .in{margin:0}.waitlist-form .btn{white-space:nowrap}
+.coach-card{flex:0 0 270px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;opacity:0;transition:opacity .4s}
+.coach-card.shown{opacity:1}.coach-card:hover,.coach-card.highlighted{border-color:var(--orange)}
+.coach-card-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.coach-card-photo,.coach-popup img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--bg-2);flex-shrink:0}
+.coach-card-name,.coach-popup-name{font:800 16px var(--display)}
+.coach-card-academy{font-size:14px;color:var(--ink-2)}
+.coach-card-disc,.coach-popup-disc{font-size:14px;font-weight:600;color:var(--orange-ink)}
+.coach-card-bio{font-size:14.5px;color:var(--ink-2);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.coach-popup{display:flex;gap:10px}.coach-popup a{color:var(--orange-ink);font-weight:700}
+.coach-filter-count{margin-inline-start:5px;opacity:.75}
+@media(max-width:680px){.why{grid-template-columns:1fr}.waitlist-form{flex-direction:column}}
+</style>
 </head>
 <body>
-
-  <!-- NAV -->
-  <nav>
-    <a href="/" class="nav-logo">
-      <img src="/logo-one-sport-officiel.png" alt="One Sport" />
-    </a>
-    <ul class="nav-links">
-      <li><a href="/#apropos" data-i18n="nav_about">À propos</a></li>
-      <li><a href="/shop/" style="color:#C9A84C;font-weight:700" data-i18n="nav_shop">🛒 Boutique</a></li>
-      <li><a href="/academy/" style="color:#C9A84C;font-weight:700" data-i18n="nav_academy">🎓 Coaching Privé</a></li>
-      <li><a href="/ffp-data-manager.html" style="color:#4BC88A;font-weight:700">💼 Stages &amp; Recrutements</a></li>
-      <li class="nav-dropdown">
-        <a href="#" class="nav-dropdown-toggle" data-i18n="nav_sport">Mon Sport ▾</a>
-        <ul class="dropdown-menu">
-          <li><a href="/football/">⚽ Football</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=basketball">🏀 Basketball</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=rugby">🏉 Rugby</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=handball">🤾 Handball</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=tennis">🎾 Tennis</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=judo">🥋 Judo</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=volleyball">🏐 Volleyball</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=natation">🏊 Natation</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=athletisme">🏃 Athlétisme</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=boxe">🥊 Boxe</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=cyclisme">🚴 Cyclisme</a><span class="dd-badge live">En ligne</span></li>
-          <li><a href="/ffp-accueil.html?sport=esport">🎮 Esport</a><span class="dd-badge live">En ligne</span></li>
-        </ul>
-      </li>
-    </ul>
-    <div class="lang-selector" id="langSelector">
-      <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()">
-        <span id="langFlag">🇫🇷</span><span id="langCode">FR</span><span style="font-size:10px">▾</span>
-      </button>
-      <ul class="lang-menu" id="langMenu">
-        <li onclick="setLang('fr')">🇫🇷 Français</li>
-        <li onclick="setLang('en')">🇬🇧 English</li>
-        <li onclick="setLang('es')">🇪🇸 Español</li>
-        <li onclick="setLang('it')">🇮🇹 Italiano</li>
-        <li onclick="setLang('ar')">🇸🇦 العربية</li>
-        <li onclick="setLang('zh')">🇨🇳 中文</li>
-      </ul>
+<script src="/os-i18n.js"></script>
+<script src="/os-shell.js" data-section="academy"></script>
+<main>
+<section class="hero on-navy"><div class="wrap">
+  <p class="name">One Coach Academy</p>
+  <h1 data-t>Un coach pour progresser à son rythme</h1>
+  <p class="lead" data-t>En complément du club, réservez des séances individuelles ou en petit groupe, jusqu'à 8 participants, sur la discipline et l'objectif de votre choix.</p>
+  <div class="row"><a class="btn btn-p" href="#trouver" onclick="showWaitlist('parent')" data-t>Trouver un coach</a><a class="btn btn-s" href="/academy/enregistrement.html" data-t>Devenir coach</a></div>
+  <ul class="checks4"><li><span data-t>Diplômes vérifiés</span></li><li><span data-t>Assurance contrôlée</span></li><li><span data-t>Paiement sécurisé Stripe</span></li></ul>
+</div></section>
+<section class="sec soft" id="waitlist-section"><a id="trouver"></a><div class="wrap">
+  <h2 id="findTitle" data-t>Bientôt près de chez vous</h2><h2 id="findTitleLive" hidden data-t>Les coachs disponibles</h2>
+  <div class="chips" style="margin-top:24px"><button class="chip active" id="tab-parent" onclick="showWaitlist('parent')" data-t>Je cherche un coach</button><button class="chip" id="tab-coach" onclick="showWaitlist('coach')" data-t>Je suis coach</button></div>
+  <div class="waitlist-panel active" id="panel-parent">
+    <div id="coachMapWrapper" style="display:none">
+      <div id="coachFilterBar" class="chips" style="display:none"></div>
+      <div id="coachMap" class="map"></div>
+      <div id="coachCardsTrack" class="track"></div>
     </div>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero">
-    <img src="/logo-one-sport-header-white.png" alt="One Sport" class="hero-logo">
-    <div class="hero-eyebrow">One Coach Academy</div>
-    <h1 class="hero-title">Coaching personnalisé<br>et entraînements spécifiques</h1>
-    <p class="hero-sub">
-      Au-delà de l'entraînement collectif : réservez des séances individuelles ou en petit groupe choisi
-      (jusqu'à 8 participants), avec un coach vérifié, sur la discipline et l'objectif précis de votre enfant.
-    </p>
-    <div class="hero-ctas">
-      <a href="#trouver" class="btn btn-primary" onclick="showWaitlist('parent')">Trouver mon coach</a>
-      <a href="/academy/enregistrement.html" class="btn btn-outline">Devenir coach</a>
+    <div id="noCoachYet">
+      <p data-t>Laissez votre e-mail pour être prévenu dès qu'un coach est disponible près de chez vous.</p>
+      <form class="waitlist-form" onsubmit="submitWaitlist(event,'parent')"><input class="in" type="email" placeholder="votre@email.com" aria-label="E-mail" required><button class="btn btn-p" type="submit" data-t>Me prévenir</button></form>
+      <div class="msg" id="msg-parent" role="status"></div>
     </div>
-    <div class="hero-ctas" style="margin-top:14px;">
-      <a href="/academy/mes-reservations-client.html" class="btn btn-outline" style="font-size:12px; padding:10px 20px; opacity:0.85;">Accéder à mon espace client</a>
-      <a href="/academy/enregistrement.html?login=1" class="btn btn-outline" style="font-size:12px; padding:10px 20px; opacity:0.85;">Accéder à mon espace coach</a>
-    </div>
-    <div class="hero-trust">
-      <div class="trust-item"><span class="dot"></span> Diplômes vérifiés</div>
-      <div class="trust-item"><span class="dot"></span> Assurance RC Pro contrôlée</div>
-      <div class="trust-item"><span class="dot"></span> Paiement sécurisé Stripe</div>
-      <div class="trust-item"><span class="dot"></span> Avis certifiés</div>
-    </div>
-  </section>
-
-  <!-- FEATURES -->
-  <section>
-    <div class="section-inner">
-      <p class="section-label">Pourquoi le coaching privé</p>
-      <h2 class="section-title">Le collectif fait progresser l'équipe.<br>Le privé fait progresser VOTRE joueur.</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🎯</div>
-          <div class="feature-title">Sur-mesure</div>
-          <div class="feature-desc">De 1 à 8 participants, un format adapté au niveau et aux objectifs précis de chaque joueur.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">✅</div>
-          <div class="feature-title">Coachs vérifiés</div>
-          <div class="feature-desc">Diplômes, attestation d'assurance et statut juridique contrôlés avant toute mise en ligne.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">💳</div>
-          <div class="feature-title">Paiement sécurisé</div>
-          <div class="feature-desc">Réservation et paiement en ligne via Stripe. Aucune espèce, aucune ambiguïté.</div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">⭐</div>
-          <div class="feature-title">Avis certifiés</div>
-          <div class="feature-desc">Chaque séance peut être notée par les parents, pour un niveau de qualité constant.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section style="background:var(--surface2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-    <div class="section-inner">
-      <p class="section-label">Comment ça marche</p>
-      <h2 class="section-title">Deux parcours, une seule plateforme</h2>
-      <div class="how-columns">
-        <div class="how-col">
-          <div class="how-col-title">👨‍👩‍👧 Pour les parents</div>
-          <div class="how-step">
-            <div class="how-step-num">1</div>
-            <div class="how-step-text"><h4>Recherchez un coach</h4><p>Par discipline, ville et niveau recherché.</p></div>
-          </div>
-          <div class="how-step">
-            <div class="how-step-num">2</div>
-            <div class="how-step-text"><h4>Réservez un créneau</h4><p>Individuel ou en petit groupe, selon vos besoins.</p></div>
-          </div>
-          <div class="how-step">
-            <div class="how-step-num">3</div>
-            <div class="how-step-text"><h4>Payez en ligne</h4><p>Paiement sécurisé, confirmation immédiate.</p></div>
-          </div>
-        </div>
-        <div class="how-col">
-          <div class="how-col-title">🎓 Pour les coachs</div>
-          <div class="how-step">
-            <div class="how-step-num">1</div>
-            <div class="how-step-text"><h4>Créez votre Academy</h4><p>Votre structure, votre équipe (jusqu'à 20 coachs).</p></div>
-          </div>
-          <div class="how-step">
-            <div class="how-step-num">2</div>
-            <div class="how-step-text"><h4>Faites valider vos documents</h4><p>Diplômes, assurance, statut juridique.</p></div>
-          </div>
-          <div class="how-step">
-            <div class="how-step-num">3</div>
-            <div class="how-step-text"><h4>Recevez vos réservations</h4><p>Paiements automatiques, sans gestion administrative.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WAITLIST -->
-  <section id="waitlist-section">
-    <a id="trouver"></a>
-    <div class="section-inner">
-      <p class="section-label">Ouverture progressive</p>
-      <h2 class="section-title">One Coach Academy arrive bientôt dans votre région</h2>
-
-      <div class="waitlist-tabs">
-        <button class="waitlist-tab active" id="tab-parent" onclick="showWaitlist('parent')">Je cherche un coach</button>
-        <button class="waitlist-tab" id="tab-coach" onclick="showWaitlist('coach')">Je suis coach</button>
-      </div>
-
-      <div class="waitlist-panel active" id="panel-parent" style="max-width:100%;">
-        <div id="coachMapWrapper" style="display:none;">
-          <p style="max-width:600px; margin:0 auto 24px;">Découvrez les coachs déjà disponibles près de chez vous.</p>
-          <div id="coachFilterBar" class="coach-filter-bar" style="display:none;"></div>
-          <div id="coachMap"></div>
-          <div id="coachCardsTrack" class="coach-cards-track"></div>
-        </div>
-        <div id="noCoachYet">
-          <p>Laissez votre e-mail pour être prévenu dès qu'un coach est disponible près de chez vous.</p>
-          <form class="waitlist-form" onsubmit="submitWaitlist(event, 'parent')">
-            <input type="email" placeholder="votre@email.com" required>
-            <button type="submit">M'avertir</button>
-          </form>
-          <div class="waitlist-msg" id="msg-parent"></div>
-        </div>
-      </div>
-
-      <div class="waitlist-panel" id="panel-coach">
-        <p>L'inscription est ouverte dès maintenant. Créez votre Academy et commencez à recevoir des réservations.</p>
-        <a href="/academy/enregistrement.html" class="btn btn-primary" style="text-decoration:none; display:inline-block;">Enregistrer mon Academy</a>
-        <p style="margin-top:18px; font-size:13px; color:#888;">Déjà inscrit ? <a href="/academy/enregistrement.html?login=1" style="color:var(--gold); text-decoration:underline;">Accéder à mon compte</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <img src="/logo-one-sport-officiel.png" alt="One Sport" />
-    <p>© 2026 One Sport — FLANDRE TECH · Clichy · France</p>
-    <p style="margin-top:6px;">Toutes les disciplines. Une seule plateforme.</p>
-    <p style="margin-top:14px;"><a href="/academy/admin-login.html" style="color:#555; text-decoration:none; font-size:11px; letter-spacing:0.05em;">Administration</a></p>
-  </footer>
-
-  <!-- Supabase JS Client (meme pattern que le reste du site) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/ffp-supabase.js"></script>
-  <script src="/i18n.js"></script>
-  <script>
+  </div>
+  <div class="waitlist-panel" id="panel-coach">
+    <p data-t>L'inscription des coachs est ouverte. Créez votre Academy, déposez vos documents et publiez vos créneaux.</p>
+    <div class="row" style="margin-top:20px"><a class="btn btn-p" href="/academy/enregistrement.html" data-t>Créer mon Academy</a><a class="link" href="/academy/enregistrement.html?login=1" data-t>J'ai déjà un compte</a></div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap why">
+  <h2 data-t>Le collectif fait progresser l'équipe. Le privé fait progresser votre joueur.</h2>
+  <dl>
+    <div><dt data-t>Un format choisi avec vous</dt><dd data-t>Seul, à deux ou en groupe de 8 au plus, selon le niveau et l'objectif.</dd></div>
+    <div><dt data-t>Des coachs contrôlés avant publication</dt><dd data-t>Diplômes, attestation d'assurance et statut juridique sont vérifiés avant toute mise en ligne.</dd></div>
+    <div><dt data-t>Une réservation claire</dt><dd data-t>Le créneau, le lieu et le prix sont connus avant de payer en ligne, sans espèces.</dd></div>
+    <div><dt data-t>L'avis des familles</dt><dd data-t>Après chaque séance, les parents peuvent noter le coach.</dd></div>
+  </dl>
+</div></section>
+<section class="sec on-navy"><div class="wrap">
+  <h2 data-t>Comment ça marche</h2>
+  <div class="grid g2">
+    <div class="card path"><h3 data-t>Pour les familles et les joueurs</h3><ol class="steps">
+      <li><b data-t>Cherchez un coach</b><span data-t>Par discipline et par ville.</span></li>
+      <li><b data-t>Réservez un créneau</b><span data-t>En individuel ou en petit groupe.</span></li>
+      <li><b data-t>Payez en ligne</b><span data-t>La réservation est confirmée aussitôt.</span></li></ol>
+      <a class="btn btn-s btn-sm" href="/academy/mes-reservations-client.html" data-t>Mes réservations</a></div>
+    <div class="card path"><h3 data-t>Pour les coachs</h3><ol class="steps">
+      <li><b data-t>Créez votre Academy</b><span data-t>Seul ou en équipe, jusqu'à 20 coachs.</span></li>
+      <li><b data-t>Faites valider vos documents</b><span data-t>Diplômes, assurance, statut juridique.</span></li>
+      <li><b data-t>Recevez vos réservations</b><span data-t>Le paiement est versé automatiquement.</span></li></ol>
+      <a class="btn btn-s btn-sm" href="/academy/enregistrement.html?login=1" data-t>Mon espace coach</a></div>
+  </div>
+</div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/ffp-supabase.js"></script>
+<script>
     if (typeof initSupabase === 'function') { initSupabase(); }
     loadCoachMap();
 
@@ -527,6 +126,7 @@
         ALL_COACH_ROWS = rows;
 
         document.getElementById('noCoachYet').style.display = 'none';
+        document.getElementById('findTitle').hidden = true; document.getElementById('findTitleLive').hidden = false;
         var wrapper = document.getElementById('coachMapWrapper');
         wrapper.style.display = 'block';
 
@@ -570,7 +170,7 @@
 
       var allChip = document.createElement('button');
       allChip.className = 'coach-filter-chip active';
-      allChip.textContent = 'Toutes les disciplines';
+      allChip.textContent = OS.t('Toutes les disciplines');
       allChip.setAttribute('data-filter', 'all');
       allChip.onclick = function() { selectDisciplineFilter('all'); };
       bar.appendChild(allChip);
@@ -604,7 +204,7 @@
       var filtered = discipline === 'all' ? ALL_COACH_ROWS : ALL_COACH_ROWS.filter(function(r) { return rowDisciplines(r).indexOf(discipline) >= 0; });
 
       if (!filtered.length) {
-        cardsTrack.innerHTML = '<div class="coach-cards-empty">Aucun coach pour cette discipline pour le moment.</div>';
+        cardsTrack.innerHTML = '<p>' + OS.t('Aucun coach pour cette discipline pour le moment.') + '</p>';
         return;
       }
 
@@ -618,7 +218,7 @@
         // ── Marqueur (icone custom, animation d'apparition en cascade) ──
         var icon = L.divIcon({
           className: '',
-          html: '<div class="coach-marker-icon" id="marker-' + row.id + '">🎓</div>',
+          html: '<div class="pin" id="marker-' + row.id + '"></div>',
           iconSize: [34, 34],
           iconAnchor: [17, 17]
         });
@@ -629,7 +229,7 @@
             '<div>' +
               '<div class="coach-popup-name">' + escapeHtml(coach.display_name) + '</div>' +
               '<div class="coach-popup-disc">' + escapeHtml((coach.disciplines||[]).join(', ')) + '</div>' +
-              '<a class="coach-popup-link" href="/academy/coach.html?id=' + coach.id + '">Voir le profil →</a>' +
+              '<a class="coach-popup-link" href="/academy/coach.html?id=' + coach.id + '">' + OS.t('Voir le profil') + '</a>' +
             '</div>' +
           '</div>'
         );
@@ -680,7 +280,7 @@
       document.getElementById('tab-coach').classList.toggle('active', which === 'coach');
       document.getElementById('panel-parent').classList.toggle('active', which === 'parent');
       document.getElementById('panel-coach').classList.toggle('active', which === 'coach');
-      document.getElementById('waitlist-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('waitlist-section').scrollIntoView({ behavior: 'smooth' });
     }
 
     async function submitWaitlist(evt, interest) {
@@ -699,53 +299,17 @@
         if (typeof FFP_DB === 'undefined' || !FFP_DB) throw new Error('no_db');
         var res = await FFP_DB.from('academy_waitlist').insert({ email: email, interest: interest });
         if (res.error) throw res.error;
-        msgEl.textContent = '✓ Merci ! Nous vous préviendrons dès l\'ouverture.';
+        msgEl.textContent = OS.t("Merci ! Nous vous préviendrons dès l'ouverture.");
         msgEl.className = 'waitlist-msg success';
         form.reset();
       } catch (err) {
         console.error(err);
-        msgEl.textContent = "Une erreur est survenue, merci de réessayer.";
+        msgEl.textContent = OS.t("Une erreur est survenue, merci de réessayer.");
         msgEl.className = 'waitlist-msg error';
       } finally {
         btn.disabled = false;
       }
     }
-
-    // ── Langue (identique au reste du site) ──
-    var LANG_FLAGS = { fr:'🇫🇷', en:'🇬🇧', es:'🇪🇸', it:'🇮🇹', ar:'🇸🇦', zh:'🇨🇳' };
-    var LANG_CODES = { fr:'FR', en:'EN', es:'ES', it:'IT', ar:'AR', zh:'ZH' };
-
-    function toggleLangMenu() { document.getElementById('langMenu').classList.toggle('open'); }
-
-    document.addEventListener('click', function(e) {
-      if (!document.getElementById('langSelector').contains(e.target)) {
-        document.getElementById('langMenu').classList.remove('open');
-      }
-    });
-
-    function setLang(lang) {
-      if (typeof OS_TRANSLATIONS === 'undefined' || !OS_TRANSLATIONS[lang]) return;
-      var t = OS_TRANSLATIONS[lang];
-      document.getElementById('langMenu').classList.remove('open');
-      document.getElementById('langFlag').textContent = LANG_FLAGS[lang];
-      document.getElementById('langCode').textContent = LANG_CODES[lang];
-      localStorage.setItem('os_lang', lang);
-      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-      document.documentElement.setAttribute('lang', lang);
-      document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        if (t[key] !== undefined) el.textContent = t[key];
-      });
-    }
-
-    window.addEventListener('load', function() {
-      var saved = localStorage.getItem('os_lang');
-      var browser = navigator.language ? navigator.language.split('-')[0] : 'fr';
-      var supported = ['fr','en','es','it','ar','zh'];
-      var lang = saved || (supported.indexOf(browser) >= 0 ? browser : 'fr');
-      if (lang !== 'fr') setLang(lang);
-    });
-  </script>
-  <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/ffp-sw.js").catch(function(){});</script>
+</script>
 </body>
 </html>

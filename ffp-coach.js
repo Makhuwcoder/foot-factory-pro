@@ -201,7 +201,7 @@ var LS_EVENTS  = 'ffp_events';
 var POS_LIST  = ['Gardien','Défenseur Central','Latéral Droit','Latéral Gauche','Milieu Défensif','Milieu Central','Milieu Offensif','Ailier Droit','Ailier Gauche','Avant-Centre'];
 var POS_SHORT = {'Gardien':'GK','Défenseur Central':'DC','Latéral Droit':'LD','Latéral Gauche':'LG','Milieu Défensif':'MD','Milieu Central':'MC','Milieu Offensif':'MO','Ailier Droit':'AD','Ailier Gauche':'AG','Avant-Centre':'AC'};
 var AB = ['#1A1200','#00121A','#0A1A00','#1A0010','#0C0C1A','#1A0C00','#001A16','#1A0600','#06001A','#0C1A0C'];
-var AT = ['#D4AF37','#60A8D0','#70C870','#C870A8','#8080D0','#C89020','#20B8A8','#D04040','#8040D0','#60C860'];
+var AT = ['#FD6A03','#60A8D0','#70C870','#C870A8','#8080D0','#C89020','#20B8A8','#D04040','#8040D0','#60C860'];
 var EX = {controle:['Jongle + réception pied plat 15min/j','Passes contre mur rythme croissant'],dribble:['Slalom 10 piquets, 5x chaque pied','1v1 couloir 5m×10m'],frappe:['Frappes statiques 7m→16m','Finitions après dribble sur cône'],passe:['Triangles 3 joueurs à 10-15m','Passes longues + retournement'],tete:['Têtes ballon suspendu variable','Duo progressif'],vitesse:['Sprint 10m départ couché 8 séries','Poursuite 20×20m'],endurance:['Footing 20min modéré','Possession 4v4 réduit'],force:['Gainage planche 3×30s','Squats 3×15'],coordination:['Échelles rythme 5 patterns','Jongle + déplacement'],souplesse:['Étirements 15min post','Yoga sport 2×/sem'],positionnement:['Sans ballon : couvrir espaces','Vidéo match + analyse'],lecture:['Rondo 5v2 appels balle','Nommer partenaire libre avant réception'],pressing:['Pressing à 3 sur signal','Récup. haute 4v4'],motivation:['Journal objectifs hebdo','Visionnage matchs pros'],concentration:['Passes miroir yeux fermés','Jongle avec distracteur'],combativite:['Duels 1v1 chronométrés','Situation 0-2 à remonter'],leadership:['Capitanat 1 exercice/séance','Débriefing collectif'],stress:['Simulation penalty pression','Respiration 4-4-4'],reglesFIFA:['Quiz 10 questions/sem','1 grand match/semaine'],nutrition:['Repas pré-match appris','Fiche hydratation quotidienne'],scolaire:['Agenda sport-école tenu','30min étude avant entraîn.'],ethique:['Discussion valeurs fair-play','Rédiger charte personnelle']};
 var PN = ['Thomas','Arthur','Sacha','Kylian','Léo','Hugo','Mathieu','Théo','Enzo','Nathan','Lucas','Antoine','Maxime','Julien','Baptiste','Romain','Pierre','Clément','Nicolas','Valentin','Alexis','Quentin','Louis','Gabriel','Tom','Noa','Liam','Yanis','Ryan','Axel'];
 var NN = ['Bernard','Morel','Renard','Faure','Dubois','Martin','Laurent','Simon','Leroy','Dupont','Moreau','Petit','Richard','Robert','Durand','Leblanc','Garnier','Girard','Boyer','Rousseau','Chevalier','André','Michel','Henry','Gilles','Roux','François','Blanc','Guérin','Robin'];
@@ -222,7 +222,7 @@ function loadEvalScores(){try{var r=localStorage.getItem(LS_EVAL);if(!r)return;v
 function sortAndRank(){PL.sort(function(a,b){return b.score-a.score;});PL.forEach(function(p,i){p.rank=i+1;p.equipe='Équipe '+(i<10?'1':i<20?'2':'3');});}
 function playerCode(p){return String(1000+p.rank);}
 function tb(p){var a=[];['technique','physique','tactique','mental','culture'].forEach(function(c){Object.keys(p[c]).forEach(function(k){a.push({c:c,k:k,v:p[c][k]});});});a.sort(function(x,y){return y.v-x.v;});return{top:a.slice(0,4),bot:a.slice(-5).reverse()};}
-function radarSVG(p){var cats=['TECH','PHYS','TACT','MENT','CULT'],scores=[cA(p,'technique'),cA(p,'physique'),cA(p,'tactique'),cA(p,'mental'),cA(p,'culture')];var CX=130,CY=120,R=95,ang=cats.map(function(_,i){return-Math.PI/2+i*2*Math.PI/5;});var pt=function(s,i){var r=R*(s/10);return[CX+r*Math.cos(ang[i]),CY+r*Math.sin(ang[i])];};var g=[2,4,6,8,10].map(function(gv){return'<polygon points="'+ang.map(function(_,i){return pt(gv,i).join(',');}).join(' ')+'" fill="none" stroke="rgba(212,175,55,0.07)" stroke-width="0.8"/>';}).join('');var ax=ang.map(function(_,i){var xy=pt(10,i);return'<line x1="'+CX+'" y1="'+CY+'" x2="'+xy[0]+'" y2="'+xy[1]+'" stroke="rgba(212,175,55,0.09)" stroke-width="0.8"/>';}).join('');var poly='<polygon points="'+scores.map(function(s,i){return pt(s,i).join(',');}).join(' ')+'" fill="rgba(212,175,55,0.1)" stroke="#D4AF37" stroke-width="2"/>';var dots=scores.map(function(s,i){var xy=pt(s,i);return'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="4" fill="#D4AF37" stroke="#000" stroke-width="1.5"/>';}).join('');var lbls=cats.map(function(c,i){var xy=pt(12.4,i);return'<text x="'+xy[0]+'" y="'+xy[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#666" font-family="Montserrat,sans-serif" font-weight="700">'+c+'</text>';}).join('');return'<svg viewBox="0 0 260 240" width="240" height="220">'+g+ax+poly+dots+lbls+'</svg>';}
+function radarSVG(p){var cats=['TECH','PHYS','TACT','MENT','CULT'],scores=[cA(p,'technique'),cA(p,'physique'),cA(p,'tactique'),cA(p,'mental'),cA(p,'culture')];var CX=130,CY=120,R=95,ang=cats.map(function(_,i){return-Math.PI/2+i*2*Math.PI/5;});var pt=function(s,i){var r=R*(s/10);return[CX+r*Math.cos(ang[i]),CY+r*Math.sin(ang[i])];};var g=[2,4,6,8,10].map(function(gv){return'<polygon points="'+ang.map(function(_,i){return pt(gv,i).join(',');}).join(' ')+'" fill="none" stroke="rgba(253,106,3,0.07)" stroke-width="0.8"/>';}).join('');var ax=ang.map(function(_,i){var xy=pt(10,i);return'<line x1="'+CX+'" y1="'+CY+'" x2="'+xy[0]+'" y2="'+xy[1]+'" stroke="rgba(253,106,3,0.09)" stroke-width="0.8"/>';}).join('');var poly='<polygon points="'+scores.map(function(s,i){return pt(s,i).join(',');}).join(' ')+'" fill="rgba(253,106,3,0.1)" stroke="#FD6A03" stroke-width="2"/>';var dots=scores.map(function(s,i){var xy=pt(s,i);return'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/>';}).join('');var lbls=cats.map(function(c,i){var xy=pt(12.4,i);return'<text x="'+xy[0]+'" y="'+xy[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#666" font-family="Montserrat,sans-serif" font-weight="700">'+c+'</text>';}).join('');return'<svg viewBox="0 0 260 240" width="240" height="220">'+g+ax+poly+dots+lbls+'</svg>';}
 
 // ══ NAVIGATION ══
 var CAT='U12';
@@ -246,7 +246,7 @@ function renderDash(){
   var dmet=document.getElementById('d-met');
   if(dmet)dmet.innerHTML=[['Effectif',PL.length,'joueurs','👥'],['Score moyen',ma,'/ 10','📈'],['Élites ≥7.5',elc,'haute perf.','⭐'],['Postes',POS_LIST.length,'couverts','🗺️']].map(function(m){return'<div class="mc"><div class="mbg">'+m[3]+'</div><div class="mlbl">'+m[0]+'</div><div class="mval">'+m[1]+'</div><div class="msub">'+m[2]+'</div></div>';}).join('');
   var dteams=document.getElementById('d-teams');
-  if(dteams)dteams.innerHTML=['Équipe 1','Équipe 2','Équipe 3'].map(function(eq){var mb=PL.filter(function(p){return p.equipe===eq;});return'<div class="tcard"><div class="th '+eh(eq)+'"><span class="tn '+ec(eq)+'">'+eq+'</span><span style="font-size:11px;color:#888">'+mb.length+' joueurs</span></div><div class="tpl">'+mb.map(function(p){return'<div class="tp" onclick="goPl('+p.id+')"><div class="av" style="width:27px;height:27px;font-size:10px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#475569">'+POS_SHORT[p.poste]+'</div></div><span class="sb '+sc(p.score)+'" style="font-size:11px">'+p.score.toFixed(1)+'</span></div>';}).join('')+'</div></div>';}).join('');
+  if(dteams)dteams.innerHTML=['Équipe 1','Équipe 2','Équipe 3'].map(function(eq){var mb=PL.filter(function(p){return p.equipe===eq;});return'<div class="tcard"><div class="th '+eh(eq)+'"><span class="tn '+ec(eq)+'">'+eq+'</span><span style="font-size:11px;color:#888">'+mb.length+' joueurs</span></div><div class="tpl">'+mb.map(function(p){return'<div class="tp" onclick="goPl('+p.id+')"><div class="av" style="width:27px;height:27px;font-size:10px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#6F849A">'+POS_SHORT[p.poste]+'</div></div><span class="sb '+sc(p.score)+'" style="font-size:11px">'+p.score.toFixed(1)+'</span></div>';}).join('')+'</div></div>';}).join('');
   // Calendar: show next 5 events from agenda if available, else static
   var dcal=document.getElementById('d-cal');
   if(dcal){
@@ -260,10 +260,10 @@ function renderDash(){
       }
     }catch(ignore){}
     if(upcoming.length>0){
-      var EVT_COLORS={match:'#D4AF37',tournoi:'#A060E0',entrainement:'#4BC88A',stage:'#60A8D0',evenement:'#C89020'};
+      var EVT_COLORS={match:'#FD6A03',tournoi:'#A060E0',entrainement:'#4BC88A',stage:'#60A8D0',evenement:'#C89020'};
       var EVT_ICONS={match:'⚽',tournoi:'🏆',entrainement:'🏃',stage:'🎯',evenement:'🎉'};
       calContent=upcoming.map(function(ev){
-        var col=EVT_COLORS[ev.type]||'#D4AF37';
+        var col=EVT_COLORS[ev.type]||'#FD6A03';
         var ico=EVT_ICONS[ev.type]||'📅';
         var d=ev.date.slice(5).replace('-','/');
         return'<div class="ci"><div class="cdot" style="background:'+col+'"></div><div class="cdt">'+d+'</div><div class="cev">'+ico+' '+ev.title+(ev.time?' · '+ev.time:'')+'</div></div>';
@@ -295,10 +295,10 @@ function renderB(){
   var id=+bsel.value;var p=PL.find(function(x){return x.id===id;})||PL[0];if(!p)return;
   var tb_=tb(p);
   var cats=[['Technique','technique','30%'],['Physique','physique','25%'],['Tactique','tactique','20%'],['Mental','mental','15%'],['Culture','culture','10%']];
-  var bars=cats.map(function(c){return'<div class="bw"><div class="bwl"><span class="ll">'+c[0]+' <span style="font-size:10px;color:#475569">'+c[2]+'</span></span><span class="vv">'+cA(p,c[1]).toFixed(2)+'/10</span></div><div class="btr"><div class="bfi" style="width:'+cA(p,c[1])*10+'%"></div></div></div>';}).join('');
-  var str=tb_.top.map(function(t){return'<div class="swr"><div class="swd g"></div><div><div class="swk">'+t.k+' <span style="font-size:10px;color:#475569;font-weight:400">('+t.c+') '+t.v+'/10</span></div>'+(EX[t.k]||[]).map(function(e){return'<div class="swe">'+e+'</div>';}).join('')+'</div></div>';}).join('');
-  var wk=tb_.bot.map(function(t){return'<div class="swr"><div class="swd r"></div><div><div class="swk">'+t.k+' <span style="font-size:10px;color:#475569;font-weight:400">('+t.c+') '+t.v+'/10</span></div>'+(EX[t.k]||[]).map(function(e){return'<div class="swe">'+e+'</div>';}).join('')+'</div></div>';}).join('');
-  var html='<div class="b2"><div class="card"><div style="display:flex;align-items:center;gap:11px;margin-bottom:12px"><div class="av" style="width:48px;height:48px;font-size:16px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1"><div class="pn">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+'</div></div><div style="text-align:right"><span class="sb '+sc(p.score)+'" style="font-size:14px;padding:4px 12px">'+p.score.toFixed(2)+'</span><div style="font-size:11px;color:#475569;margin-top:3px">Rang #'+p.rank+' · '+p.equipe+'</div></div></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px"><span class="pc">'+p.poste+'</span><span class="pc">'+p.sante.taille+'cm</span><span class="pc">'+p.sante.poids+'kg</span><span class="pc">IMC '+p.sante.imc+'</span><span class="pc">'+p.sante.etat+'</span></div><div class="sep"></div><div class="ct">Scores</div>'+bars+'</div><div class="rcrd"><div class="ct" style="align-self:flex-start">Radar</div>'+radarSVG(p)+'<div style="font-size:11px;color:#475569;margin-top:4px">Score : <span style="color:#1565C0;font-weight:700">'+p.score.toFixed(2)+'/10</span></div></div></div><div class="swg"><div class="swc"><div class="swh gd"><div class="swd g" style="width:9px;height:9px"></div><div class="swt g">Points forts</div></div>'+str+'</div><div class="swc"><div class="swh rd"><div class="swd r" style="width:9px;height:9px"></div><div class="swt r">Lacunes</div></div>'+wk+'</div></div><div class="ao" id="aout"><div class="ct">Programme IA</div><div class="at" id="atxt"></div></div>';
+  var bars=cats.map(function(c){return'<div class="bw"><div class="bwl"><span class="ll">'+c[0]+' <span style="font-size:10px;color:#6F849A">'+c[2]+'</span></span><span class="vv">'+cA(p,c[1]).toFixed(2)+'/10</span></div><div class="btr"><div class="bfi" style="width:'+cA(p,c[1])*10+'%"></div></div></div>';}).join('');
+  var str=tb_.top.map(function(t){return'<div class="swr"><div class="swd g"></div><div><div class="swk">'+t.k+' <span style="font-size:10px;color:#6F849A;font-weight:400">('+t.c+') '+t.v+'/10</span></div>'+(EX[t.k]||[]).map(function(e){return'<div class="swe">'+e+'</div>';}).join('')+'</div></div>';}).join('');
+  var wk=tb_.bot.map(function(t){return'<div class="swr"><div class="swd r"></div><div><div class="swk">'+t.k+' <span style="font-size:10px;color:#6F849A;font-weight:400">('+t.c+') '+t.v+'/10</span></div>'+(EX[t.k]||[]).map(function(e){return'<div class="swe">'+e+'</div>';}).join('')+'</div></div>';}).join('');
+  var html='<div class="b2"><div class="card"><div style="display:flex;align-items:center;gap:11px;margin-bottom:12px"><div class="av" style="width:48px;height:48px;font-size:16px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1"><div class="pn">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+'</div></div><div style="text-align:right"><span class="sb '+sc(p.score)+'" style="font-size:14px;padding:4px 12px">'+p.score.toFixed(2)+'</span><div style="font-size:11px;color:#6F849A;margin-top:3px">Rang #'+p.rank+' · '+p.equipe+'</div></div></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px"><span class="pc">'+p.poste+'</span><span class="pc">'+p.sante.taille+'cm</span><span class="pc">'+p.sante.poids+'kg</span><span class="pc">IMC '+p.sante.imc+'</span><span class="pc">'+p.sante.etat+'</span></div><div class="sep"></div><div class="ct">Scores</div>'+bars+'</div><div class="rcrd"><div class="ct" style="align-self:flex-start">Radar</div>'+radarSVG(p)+'<div style="font-size:11px;color:#6F849A;margin-top:4px">Score : <span style="color:#2E86F0;font-weight:700">'+p.score.toFixed(2)+'/10</span></div></div></div><div class="swg"><div class="swc"><div class="swh gd"><div class="swd g" style="width:9px;height:9px"></div><div class="swt g">Points forts</div></div>'+str+'</div><div class="swc"><div class="swh rd"><div class="swd r" style="width:9px;height:9px"></div><div class="swt r">Lacunes</div></div>'+wk+'</div></div><div class="ao" id="aout"><div class="ct">Programme IA</div><div class="at" id="atxt"></div></div>';
   var bcnt=document.getElementById('bcnt');if(bcnt)bcnt.innerHTML=html;
 }
 
@@ -324,7 +324,7 @@ async function genAI(){
   try{var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});var d=await r.json();txt.textContent=(d.content&&d.content[0])?d.content[0].text:'Erreur.';}catch(e){txt.textContent='Erreur API: '+e.message;}
 }
 
-function toggleCodes(){var p=document.getElementById('codes-panel');if(!p)return;p.classList.toggle('open');if(p.classList.contains('open')&&!document.getElementById('codes-grid').innerHTML){document.getElementById('codes-grid').innerHTML=PL.map(function(p){return'<div class="code-row"><div><div style="font-size:12px;font-weight:600">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#475569">'+p.poste+'</div></div><div class="code-val">'+playerCode(p)+'</div></div>';}).join('');}}
+function toggleCodes(){var p=document.getElementById('codes-panel');if(!p)return;p.classList.toggle('open');if(p.classList.contains('open')&&!document.getElementById('codes-grid').innerHTML){document.getElementById('codes-grid').innerHTML=PL.map(function(p){return'<div class="code-row"><div><div style="font-size:12px;font-weight:600">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#6F849A">'+p.poste+'</div></div><div class="code-val">'+playerCode(p)+'</div></div>';}).join('');}}
 
 // ══ AJOUT MANUEL ══
 function getNextId(){var m=99;PL.forEach(function(p){if(p.id>m)m=p.id;});try{var r=localStorage.getItem(LS_CUSTOM);if(r){JSON.parse(r).forEach(function(p){if(p.id>m)m=p.id;});}}catch(e){}return m+1;}
@@ -354,26 +354,26 @@ function refreshBsel(){var bs=document.getElementById('bsel');if(!bs)return;var 
 
 // ══ INSCRIPTIONS ══
 function getPending(){try{var r=localStorage.getItem(LS_PENDING);return r?JSON.parse(r):[];}catch(e){return[];}}
-function renderPendingBadge(){var n=getPending().length;var b=document.getElementById('pending-badge');if(b){b.textContent=n>0?n+' demande'+(n>1?'s':'')+' en attente':'Aucune demande';b.style.color=n>0?'#FBCB57':'#D4AF37';b.style.borderColor=n>0?'rgba(251,203,87,.35)':'rgba(212,175,55,.19)';b.style.background=n>0?'rgba(251,203,87,.1)':'rgba(212,175,55,.07)';}var nb=document.getElementById('nb-inscriptions-badge');if(nb)nb.textContent=n>0?' ('+n+')':(n===0&&'')||'';}
+function renderPendingBadge(){var n=getPending().length;var b=document.getElementById('pending-badge');if(b){b.textContent=n>0?n+' demande'+(n>1?'s':'')+' en attente':'Aucune demande';b.style.color=n>0?'#FF8630':'#FD6A03';b.style.borderColor=n>0?'rgba(255,134,48,.35)':'rgba(253,106,3,.19)';b.style.background=n>0?'rgba(255,134,48,.1)':'rgba(253,106,3,.07)';}var nb=document.getElementById('nb-inscriptions-badge');if(nb)nb.textContent=n>0?' ('+n+')':(n===0&&'')||'';}
 function renderPending(){
   var pending=getPending();var wrap=document.getElementById('pending-list');if(!wrap)return;
-  if(pending.length===0){wrap.innerHTML='<div style="text-align:center;padding:40px;color:#475569"><div style="font-size:32px;margin-bottom:12px">📭</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucune demande en attente</div><div style="font-size:12px;margin-top:6px">Les inscriptions des parents apparaîtront ici</div></div>';return;}
-  wrap.innerHTML=pending.map(function(req,idx){return'<div class="pend-card"><div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px"><div class="av" style="width:44px;height:44px;font-size:15px;background:#2A1800;color:#E8C49A;flex-shrink:0">'+req.prenom[0]+req.nom[0]+'</div><div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#388E3C">'+req.prenom+' '+req.nom+'</div><div style="font-size:12px;color:#888;margin-top:2px">'+req.poste+'</div>'+(req.dob?'<div style="font-size:11px;color:#475569;margin-top:2px">Né(e) le : '+req.dob+'</div>':'')+(req.taille?'<div style="font-size:11px;color:#475569">'+req.taille+'cm · '+req.poids+'kg</div>':'')+'</div><div style="text-align:right;flex-shrink:0"><div style="font-size:10px;color:#475569;font-family:Montserrat,sans-serif">Soumis le</div><div style="font-size:11px;color:#888">'+new Date(req.submitted_at).toLocaleDateString('fr-FR')+'</div></div></div>'+(req.parent_name?'<div style="font-size:12px;color:#888;margin-bottom:4px">👤 Parent : <strong style="color:#F0F0F0">'+req.parent_name+'</strong>'+(req.parent_contact?' · '+req.parent_contact:'')+'</div>':'')+(req.notes?'<div style="font-size:12px;color:#888;margin-bottom:10px;padding:8px;background:#1A1A1A;border-radius:6px;border-left:2px solid #D4AF37">📝 '+req.notes+'</div>':'')+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="validatePlayer('+idx+')" style="background:linear-gradient(135deg,#4BC88A,#2A8A5A);color:#000;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">✓ Valider et intégrer</button><button onclick="rejectPlayer('+idx+')" style="background:transparent;color:#E24B4A;border:1px solid rgba(226,75,74,.35);border-radius:6px;padding:8px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">✕ Refuser</button></div></div>';}).join('');
+  if(pending.length===0){wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📭</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucune demande en attente</div><div style="font-size:12px;margin-top:6px">Les inscriptions des parents apparaîtront ici</div></div>';return;}
+  wrap.innerHTML=pending.map(function(req,idx){return'<div class="pend-card"><div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px"><div class="av" style="width:44px;height:44px;font-size:15px;background:#2A1800;color:#E8C49A;flex-shrink:0">'+req.prenom[0]+req.nom[0]+'</div><div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#388E3C">'+req.prenom+' '+req.nom+'</div><div style="font-size:12px;color:#888;margin-top:2px">'+req.poste+'</div>'+(req.dob?'<div style="font-size:11px;color:#6F849A;margin-top:2px">Né(e) le : '+req.dob+'</div>':'')+(req.taille?'<div style="font-size:11px;color:#6F849A">'+req.taille+'cm · '+req.poids+'kg</div>':'')+'</div><div style="text-align:right;flex-shrink:0"><div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif">Soumis le</div><div style="font-size:11px;color:#888">'+new Date(req.submitted_at).toLocaleDateString('fr-FR')+'</div></div></div>'+(req.parent_name?'<div style="font-size:12px;color:#888;margin-bottom:4px">👤 Parent : <strong style="color:#F0F0F0">'+req.parent_name+'</strong>'+(req.parent_contact?' · '+req.parent_contact:'')+'</div>':'')+(req.notes?'<div style="font-size:12px;color:#888;margin-bottom:10px;padding:8px;background:#1B3450;border-radius:6px;border-left:2px solid #FD6A03">📝 '+req.notes+'</div>':'')+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="validatePlayer('+idx+')" style="background:linear-gradient(135deg,#4BC88A,#2A8A5A);color:#000;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">✓ Valider et intégrer</button><button onclick="rejectPlayer('+idx+')" style="background:transparent;color:#E24B4A;border:1px solid rgba(226,75,74,.35);border-radius:6px;padding:8px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">✕ Refuser</button></div></div>';}).join('');
 }
 function validatePlayer(idx){var pending=getPending();var req=pending[idx];if(!req)return;var def=5.0,newId=getNextId();var newP={id:newId,prenom:req.prenom,nom:req.nom,poste:req.poste,source:'parent',dob:req.dob||'',notes:req.notes||'',technique:{controle:def,dribble:def,frappe:def,passe:def,tete:def},physique:{vitesse:def,endurance:def,force:def,coordination:def,souplesse:def},tactique:{positionnement:def,lecture:def,pressing:def},mental:{motivation:def,concentration:def,combativite:def,leadership:def,stress:def},culture:{reglesFIFA:def,nutrition:def,scolaire:def,ethique:def},sante:{taille:req.taille||145,poids:req.poids||38,imc:+((req.poids||38)/((req.taille||145)/100)**2).toFixed(1),etat:'Bon'}};newP.score=gS(newP);try{var cs=JSON.parse(localStorage.getItem(LS_CUSTOM)||'[]');cs.push(newP);localStorage.setItem(LS_CUSTOM,JSON.stringify(cs));pending.splice(idx,1);localStorage.setItem(LS_PENDING,JSON.stringify(pending));}catch(e){alert('Erreur localStorage');return;}PL.push(newP);sortAndRank();renderDash();renderJ();renderClass();refreshBsel();renderPending();renderPendingBadge();alert('✓ '+newP.prenom+' '+newP.nom+' intégré(e) ! Code parent : '+playerCode(newP));}
 function rejectPlayer(idx){if(!confirm('Refuser cette demande ?'))return;var p=getPending();p.splice(idx,1);try{localStorage.setItem(LS_PENDING,JSON.stringify(p));}catch(e){}renderPending();renderPendingBadge();}
 
 // ══ EVALUATIONS ══
-var ECATS=[{key:'technique',lbl:'Technique',ico:'⚽',col:'#D4AF37',params:['controle','dribble','frappe','passe','tete']},{key:'physique',lbl:'Physique',ico:'💪',col:'#60A8D0',params:['vitesse','endurance','force','coordination','souplesse']},{key:'tactique',lbl:'Tactique',ico:'♟',col:'#8080D0',params:['positionnement','lecture','pressing']},{key:'mental',lbl:'Mental',ico:'🧠',col:'#C89020',params:['motivation','concentration','combativite','leadership','stress']},{key:'culture',lbl:'Culture',ico:'🎓',col:'#70C870',params:['reglesFIFA','nutrition','scolaire','ethique']}];
+var ECATS=[{key:'technique',lbl:'Technique',ico:'⚽',col:'#FD6A03',params:['controle','dribble','frappe','passe','tete']},{key:'physique',lbl:'Physique',ico:'💪',col:'#60A8D0',params:['vitesse','endurance','force','coordination','souplesse']},{key:'tactique',lbl:'Tactique',ico:'♟',col:'#8080D0',params:['positionnement','lecture','pressing']},{key:'mental',lbl:'Mental',ico:'🧠',col:'#C89020',params:['motivation','concentration','combativite','leadership','stress']},{key:'culture',lbl:'Culture',ico:'🎓',col:'#70C870',params:['reglesFIFA','nutrition','scolaire','ethique']}];
 var ELBL={controle:'Contrôle',dribble:'Dribble',frappe:'Frappe',passe:'Passe',tete:'Tête',vitesse:'Vitesse',endurance:'Endurance',force:'Force',coordination:'Coordination',souplesse:'Souplesse',positionnement:'Positionnement',lecture:'Lecture du jeu',pressing:'Pressing',motivation:'Motivation',concentration:'Concentration',combativite:'Combativité',leadership:'Leadership',stress:'Gestion stress',reglesFIFA:'Règles FIFA',nutrition:'Nutrition',scolaire:'Scolaire',ethique:'Éthique'};
 var SAVED={};var CUR_EVAL=null;
 function loadEvalData(){try{var r=localStorage.getItem(LS_EVAL);if(!r)return;SAVED=JSON.parse(r);}catch(e){}}
 function evalDone(pid){return!!SAVED[pid];}
 function evalCount(){var n=0;for(var k in SAVED)n++;return n;}
-function renderEvalWidget(){var n=evalCount(),tot=PL.length,el=document.getElementById('eval-widget');if(!el)return;var pct=Math.round(n/tot*100);el.innerHTML='<div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="showTab(\'eval\',null)"><div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:5px">Progression des évaluations</div><div style="height:5px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:4px"><div style="height:100%;background:linear-gradient(to right,#D4AF37,#FBCB57);border-radius:3px;width:'+pct+'%;transition:width .5s"></div></div><div style="font-size:12px;color:#888"><span style="color:#1565C0;font-weight:700">'+n+'</span> / '+tot+' joueurs évalués'+(n===0?' <span style="color:#475569;font-style:italic">(scores de démo)</span>':'')+'</div></div><div style="font-size:20px;color:rgba(21,101,192,.5)">→</div></div>';}
-function renderEvalList(){var el=document.getElementById('eval-list');if(!el)return;el.innerHTML=PL.map(function(p){var done=evalDone(p.id),sel=CUR_EVAL===p.id;return'<div class="eval-prow'+(sel?' sel':'')+'" onclick="openEval('+p.id+')"><div class="eval-dot '+(done?'ev-done':'ev-todo')+'"></div><div class="av" style="width:26px;height:26px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#475569">'+POS_SHORT[p.poste]+' — '+p.equipe+'</div></div><span class="sb '+sc(p.score)+'" style="font-size:10px">'+p.score.toFixed(1)+'</span></div>';}).join('');var ep=document.getElementById('eval-prog');if(ep)ep.textContent=evalCount()+' / '+PL.length+' évalués';var eb=document.getElementById('eval-bar');if(eb)eb.style.width=Math.round(evalCount()/PL.length*100)+'%';}
-function slGrad(val){var pct=((val-1)/9*100).toFixed(1);return'linear-gradient(to right,#D4AF37 '+pct+'%,#D4AF37 '+pct+'%,#222 '+pct+'%,#222 100%)';}
-function openEval(pid){CUR_EVAL=pid;var p=PL.find(function(x){return x.id===pid;});if(!p)return;renderEvalList();var html='<div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(135deg,rgba(212,175,55,.1),transparent);border-bottom:1px solid rgba(212,175,55,.13);padding:16px 20px;display:flex;align-items:center;gap:12px"><div class="av" style="width:48px;height:48px;font-size:16px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1"><div class="pn">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' — '+p.equipe+'</div></div><div style="text-align:right"><span class="sb '+sc(p.score)+'" style="font-size:14px;padding:4px 12px">'+p.score.toFixed(2)+'</span><div style="font-size:11px;color:#475569;margin-top:3px">Rang #'+p.rank+' / '+PL.length+'</div><div style="font-size:10px;margin-top:2px;font-family:Montserrat,sans-serif;font-weight:600;color:'+(evalDone(pid)?'#4BC88A':'#444')+'">'+(evalDone(pid)?'✓ Évalué':'Non évalué')+'</div></div></div><div style="padding:18px 20px">';ECATS.forEach(function(cat){html+='<div style="margin-bottom:18px"><div class="eval-cat-hdr" style="color:'+cat.col+'">'+cat.ico+' '+cat.lbl+'<span style="margin-left:auto;font-size:11px;color:#475569;font-weight:400">Moy: <span id="ca-'+cat.key+'" style="color:'+cat.col+'">–</span></span></div>';cat.params.forEach(function(param){var val=(p[cat.key]&&p[cat.key][param])?p[cat.key][param]:5;html+='<div class="sl-row"><div class="sl-lbl">'+(ELBL[param]||param)+'</div><input type="range" class="sl" min="1" max="10" step="0.5" value="'+val+'" id="sl-'+pid+'-'+cat.key+'-'+param+'" oninput="onSl(this,'+pid+',\''+cat.key+'\',\''+param+'\')" style="background:'+slGrad(val)+'"><div class="sl-val" id="sv-'+pid+'-'+cat.key+'-'+param+'">'+val+'</div></div>';});html+='</div>';});html+='<button class="save-btn" onclick="saveEval('+pid+')">💾 Enregistrer les scores</button><div class="save-ok" id="ok-'+pid+'">✓ Scores enregistrés — classement mis à jour !</div></div></div>';var ef=document.getElementById('eval-form');if(ef)ef.innerHTML=html;ECATS.forEach(function(cat){refreshAvg(pid,cat.key,cat.params);});}
+function renderEvalWidget(){var n=evalCount(),tot=PL.length,el=document.getElementById('eval-widget');if(!el)return;var pct=Math.round(n/tot*100);el.innerHTML='<div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="showTab(\'eval\',null)"><div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:5px">Progression des évaluations</div><div style="height:5px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:4px"><div style="height:100%;background:linear-gradient(to right,#FD6A03,#FF8630);border-radius:3px;width:'+pct+'%;transition:width .5s"></div></div><div style="font-size:12px;color:#888"><span style="color:#2E86F0;font-weight:700">'+n+'</span> / '+tot+' joueurs évalués'+(n===0?' <span style="color:#6F849A;font-style:italic">(scores de démo)</span>':'')+'</div></div><div style="font-size:20px;color:rgba(46,134,240,.5)">→</div></div>';}
+function renderEvalList(){var el=document.getElementById('eval-list');if(!el)return;el.innerHTML=PL.map(function(p){var done=evalDone(p.id),sel=CUR_EVAL===p.id;return'<div class="eval-prow'+(sel?' sel':'')+'" onclick="openEval('+p.id+')"><div class="eval-dot '+(done?'ev-done':'ev-todo')+'"></div><div class="av" style="width:26px;height:26px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#6F849A">'+POS_SHORT[p.poste]+' — '+p.equipe+'</div></div><span class="sb '+sc(p.score)+'" style="font-size:10px">'+p.score.toFixed(1)+'</span></div>';}).join('');var ep=document.getElementById('eval-prog');if(ep)ep.textContent=evalCount()+' / '+PL.length+' évalués';var eb=document.getElementById('eval-bar');if(eb)eb.style.width=Math.round(evalCount()/PL.length*100)+'%';}
+function slGrad(val){var pct=((val-1)/9*100).toFixed(1);return'linear-gradient(to right,#FD6A03 '+pct+'%,#FD6A03 '+pct+'%,#222 '+pct+'%,#222 100%)';}
+function openEval(pid){CUR_EVAL=pid;var p=PL.find(function(x){return x.id===pid;});if(!p)return;renderEvalList();var html='<div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.13);padding:16px 20px;display:flex;align-items:center;gap:12px"><div class="av" style="width:48px;height:48px;font-size:16px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1"><div class="pn">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' — '+p.equipe+'</div></div><div style="text-align:right"><span class="sb '+sc(p.score)+'" style="font-size:14px;padding:4px 12px">'+p.score.toFixed(2)+'</span><div style="font-size:11px;color:#6F849A;margin-top:3px">Rang #'+p.rank+' / '+PL.length+'</div><div style="font-size:10px;margin-top:2px;font-family:Montserrat,sans-serif;font-weight:600;color:'+(evalDone(pid)?'#4BC88A':'#444')+'">'+(evalDone(pid)?'✓ Évalué':'Non évalué')+'</div></div></div><div style="padding:18px 20px">';ECATS.forEach(function(cat){html+='<div style="margin-bottom:18px"><div class="eval-cat-hdr" style="color:'+cat.col+'">'+cat.ico+' '+cat.lbl+'<span style="margin-left:auto;font-size:11px;color:#6F849A;font-weight:400">Moy: <span id="ca-'+cat.key+'" style="color:'+cat.col+'">–</span></span></div>';cat.params.forEach(function(param){var val=(p[cat.key]&&p[cat.key][param])?p[cat.key][param]:5;html+='<div class="sl-row"><div class="sl-lbl">'+(ELBL[param]||param)+'</div><input type="range" class="sl" min="1" max="10" step="0.5" value="'+val+'" id="sl-'+pid+'-'+cat.key+'-'+param+'" oninput="onSl(this,'+pid+',\''+cat.key+'\',\''+param+'\')" style="background:'+slGrad(val)+'"><div class="sl-val" id="sv-'+pid+'-'+cat.key+'-'+param+'">'+val+'</div></div>';});html+='</div>';});html+='<button class="save-btn" onclick="saveEval('+pid+')">💾 Enregistrer les scores</button><div class="save-ok" id="ok-'+pid+'">✓ Scores enregistrés — classement mis à jour !</div></div></div>';var ef=document.getElementById('eval-form');if(ef)ef.innerHTML=html;ECATS.forEach(function(cat){refreshAvg(pid,cat.key,cat.params);});}
 function onSl(input,pid,catKey,param){var val=parseFloat(input.value);var sv=document.getElementById('sv-'+pid+'-'+catKey+'-'+param);if(sv)sv.textContent=val.toFixed(1);input.style.background=slGrad(val);var cat=ECATS.find(function(c){return c.key===catKey;});if(cat)refreshAvg(pid,catKey,cat.params);}
 function refreshAvg(pid,catKey,params){var sum=0;params.forEach(function(param){var sl=document.getElementById('sl-'+pid+'-'+catKey+'-'+param);if(sl)sum+=parseFloat(sl.value);});var el=document.getElementById('ca-'+catKey);if(el)el.textContent=(sum/params.length).toFixed(2);}
 function saveEval(pid){var p=PL.find(function(x){return x.id===pid;});if(!p)return;var scores={};ECATS.forEach(function(cat){scores[cat.key]={};cat.params.forEach(function(param){var sl=document.getElementById('sl-'+pid+'-'+cat.key+'-'+param);if(sl){var v=parseFloat(sl.value);scores[cat.key][param]=v;p[cat.key][param]=v;}});});SAVED[pid]=scores;try{localStorage.setItem(LS_EVAL,JSON.stringify(SAVED));}catch(e){}p.score=gS(p);sortAndRank();var ok=document.getElementById('ok-'+pid);if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},3000);}renderEvalList();renderEvalWidget();renderDash();renderJ();renderClass();refreshBsel();openEval(pid);}
@@ -438,10 +438,10 @@ function histSnapshot(label){
 function renderProgressionChart(pid){
   var p=PL.find(function(x){return x.id===pid;});
   if(!p||FEAT_HISTORY.length===0){
-    return '<div style="text-align:center;padding:20px;color:#475569;font-size:12px">Aucun historique disponible.<br>Cliquez « Sauvegarder snapshot » après chaque évaluation.</div>';
+    return '<div style="text-align:center;padding:20px;color:#6F849A;font-size:12px">Aucun historique disponible.<br>Cliquez « Sauvegarder snapshot » après chaque évaluation.</div>';
   }
   var snaps=FEAT_HISTORY.filter(function(s){return s.scores[pid];});
-  if(snaps.length<1) return '<div style="text-align:center;padding:20px;color:#475569;font-size:12px">Aucun snapshot pour ce joueur.</div>';
+  if(snaps.length<1) return '<div style="text-align:center;padding:20px;color:#6F849A;font-size:12px">Aucun snapshot pour ce joueur.</div>';
 
   // Add current as last point
   var all=snaps.concat([{label:'Actuel',date:new Date().toISOString().slice(0,10),scores:{}}]);
@@ -453,7 +453,7 @@ function renderProgressionChart(pid){
   var xStep=n>1?CW/(n-1):CW;
 
   var LINES=[
-    {key:'total',col:'#D4AF37',w:2.5,lbl:'Score total'},
+    {key:'total',col:'#FD6A03',w:2.5,lbl:'Score total'},
     {key:'tech', col:'#60A8D0',w:1.2,lbl:'Tech'},
     {key:'phys', col:'#4BC88A',w:1.2,lbl:'Phys'},
     {key:'tact', col:'#A060E0',w:1.2,lbl:'Tact'},
@@ -515,16 +515,16 @@ function renderHistory(){
   if(!wrap)return;
 
   if(FEAT_HISTORY.length===0){
-    wrap.innerHTML='<div style="text-align:center;padding:40px;color:#475569"><div style="font-size:32px;margin-bottom:12px">📈</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun snapshot enregistré</div><div style="font-size:12px;margin-top:8px;line-height:1.6">Allez dans l\'onglet Évaluations, saisissez les scores des joueurs,<br>puis cliquez <strong style="color:#1565C0">« Sauvegarder snapshot »</strong> pour créer un point de mesure.</div></div>';
+    wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📈</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun snapshot enregistré</div><div style="font-size:12px;margin-top:8px;line-height:1.6">Allez dans l\'onglet Évaluations, saisissez les scores des joueurs,<br>puis cliquez <strong style="color:#2E86F0">« Sauvegarder snapshot »</strong> pour créer un point de mesure.</div></div>';
     return;
   }
 
   // Snapshots list
-  var snapList='<div style="margin-bottom:16px"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:10px">Snapshots enregistrés</div>'
+  var snapList='<div style="margin-bottom:16px"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Snapshots enregistrés</div>'
     +FEAT_HISTORY.map(function(s,i){
       var n=Object.keys(s.scores).length;
       var avg_score=n>0?(Object.values(s.scores).reduce(function(a,b){return a+b.total;},0)/n).toFixed(2):'—';
-      return'<div style="background:#111;border:1px solid rgba(212,175,55,.1);border-radius:8px;padding:11px 14px;margin-bottom:6px;display:flex;align-items:center;gap:12px">'
+      return'<div style="background:#13273D;border:1px solid rgba(253,106,3,.1);border-radius:8px;padding:11px 14px;margin-bottom:6px;display:flex;align-items:center;gap:12px">'
         +'<div style="font-size:20px">📸</div>'
         +'<div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:13px">'+s.label+'</div><div style="font-size:11px;color:#888;margin-top:2px">'+s.date+' · '+n+' joueurs · Score moy. '+avg_score+'</div></div>'
         +'<button onclick="deleteSnapshot(\''+s.id+'\')" style="background:transparent;border:1px solid rgba(226,75,74,.2);border-radius:5px;color:#E24B4A;padding:4px 8px;cursor:pointer;font-size:11px" title="Supprimer">🗑</button>'
@@ -533,18 +533,18 @@ function renderHistory(){
     +'</div>';
 
   // Player progression selector
-  var playerSel='<div style="margin-bottom:16px"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:10px">Courbe de progression individuelle</div>'
+  var playerSel='<div style="margin-bottom:16px"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Courbe de progression individuelle</div>'
     +'<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap">'
-    +'<select id="hist-player-sel" onchange="renderPlayerProgress(this.value)" style="background:#1A1A1A;border:1px solid rgba(212,175,55,.13);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;flex:1;min-width:200px">'
+    +'<select id="hist-player-sel" onchange="renderPlayerProgress(this.value)" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;flex:1;min-width:200px">'
     +'<option value="">Sélectionner un joueur...</option>'
     +PL.map(function(p){return'<option value="'+p.id+'">#'+p.rank+' '+p.prenom+' '+p.nom+'</option>';}).join('')
     +'</select></div>'
-    +'<div id="hist-chart-wrap" style="background:#141414;border:1px solid rgba(212,175,55,.13);border-radius:10px;padding:16px;min-height:60px"><div style="text-align:center;color:#475569;font-size:12px;padding:20px">Sélectionnez un joueur pour afficher sa courbe</div></div>'
+    +'<div id="hist-chart-wrap" style="background:#182F48;border:1px solid rgba(253,106,3,.13);border-radius:10px;padding:16px;min-height:60px"><div style="text-align:center;color:#6F849A;font-size:12px;padding:20px">Sélectionnez un joueur pour afficher sa courbe</div></div>'
     +'</div>';
 
   // Team progression
-  var teamProg='<div><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:10px">Évolution de l\'équipe (score moyen)</div>'
-    +'<div id="hist-team-chart" style="background:#141414;border:1px solid rgba(212,175,55,.13);border-radius:10px;padding:16px">'
+  var teamProg='<div><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Évolution de l\'équipe (score moyen)</div>'
+    +'<div id="hist-team-chart" style="background:#182F48;border:1px solid rgba(253,106,3,.13);border-radius:10px;padding:16px">'
     +renderTeamProgressionChart()
     +'</div></div>';
 
@@ -554,12 +554,12 @@ function renderHistory(){
 function renderPlayerProgress(pid){
   var wrap=document.getElementById('hist-chart-wrap');
   if(!wrap)return;
-  if(!pid){wrap.innerHTML='<div style="text-align:center;color:#475569;font-size:12px;padding:20px">Sélectionnez un joueur pour afficher sa courbe</div>';return;}
+  if(!pid){wrap.innerHTML='<div style="text-align:center;color:#6F849A;font-size:12px;padding:20px">Sélectionnez un joueur pour afficher sa courbe</div>';return;}
   wrap.innerHTML=renderProgressionChart(+pid);
 }
 
 function renderTeamProgressionChart(){
-  if(FEAT_HISTORY.length<2) return '<div style="text-align:center;color:#475569;font-size:12px;padding:20px">Minimum 2 snapshots requis pour afficher l\'évolution.</div>';
+  if(FEAT_HISTORY.length<2) return '<div style="text-align:center;color:#6F849A;font-size:12px;padding:20px">Minimum 2 snapshots requis pour afficher l\'évolution.</div>';
   var snaps=FEAT_HISTORY;
   var W=500,H=160,PAD={t:20,r:20,b:40,l:40};
   var CW=W-PAD.l-PAD.r,CH=H-PAD.t-PAD.b;
@@ -571,9 +571,9 @@ function renderTeamProgressionChart(){
   var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px">';
   [5,6,7,8].forEach(function(v){var y=py(v);svg+='<line x1="'+PAD.l+'" y1="'+y+'" x2="'+(W-PAD.r)+'" y2="'+y+'" stroke="rgba(255,255,255,0.04)" stroke-width="1"/><text x="'+(PAD.l-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="9" fill="#444" font-family="Montserrat,sans-serif">'+v+'</text>';});
   var d='M'+avgs.map(function(v,i){return px(i)+','+py(v);}).join(' L');
-  svg+='<path d="'+d+'" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
-  svg+='<path d="'+d+' L'+px(n-1)+','+(H-PAD.b)+' L'+px(0)+','+(H-PAD.b)+' Z" fill="rgba(212,175,55,0.06)"/>';
-  avgs.forEach(function(v,i){svg+='<circle cx="'+px(i)+'" cy="'+py(v)+'" r="4" fill="#D4AF37" stroke="#000" stroke-width="1.5"/><text x="'+px(i)+'" y="'+(py(v)-8)+'" text-anchor="middle" font-size="9" fill="#FBCB57" font-family="Montserrat,sans-serif;font-weight:700">'+v+'</text>';});
+  svg+='<path d="'+d+'" fill="none" stroke="#FD6A03" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  svg+='<path d="'+d+' L'+px(n-1)+','+(H-PAD.b)+' L'+px(0)+','+(H-PAD.b)+' Z" fill="rgba(253,106,3,0.06)"/>';
+  avgs.forEach(function(v,i){svg+='<circle cx="'+px(i)+'" cy="'+py(v)+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/><text x="'+px(i)+'" y="'+(py(v)-8)+'" text-anchor="middle" font-size="9" fill="#FF8630" font-family="Montserrat,sans-serif;font-weight:700">'+v+'</text>';});
   snaps.forEach(function(s,i){svg+='<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#666" font-family="Montserrat,sans-serif">'+s.label.slice(0,10)+'</text>';});
   svg+='</svg>';
   return svg;
@@ -589,13 +589,13 @@ function showSnapshotModal(){
   var wrap=document.getElementById('snap-modal');
   if(!wrap)return;
   wrap.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeSnapModal()">'
-    +'<div style="background:#141414;border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:28px;width:min(400px,94vw)">'
-      +'<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#1565C0;margin-bottom:16px">💾 Sauvegarder snapshot</div>'
+    +'<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:12px;padding:28px;width:min(400px,94vw)">'
+      +'<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#2E86F0;margin-bottom:16px">💾 Sauvegarder snapshot</div>'
       +'<div style="font-family:Montserrat,sans-serif;font-size:11px;color:#888;margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase">Nom du snapshot</div>'
-      +'<input id="snap-label" type="text" placeholder="Ex: Éval. Toussaint 2026" value="Éval. '+new Date().toLocaleDateString('fr-FR')+'" style="background:#1A1A1A;border:1px solid rgba(21,101,192,.4);border-radius:8px;padding:10px 14px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:16px">'
+      +'<input id="snap-label" type="text" placeholder="Ex: Éval. Toussaint 2026" value="Éval. '+new Date().toLocaleDateString('fr-FR')+'" style="background:#1B3450;border:1px solid rgba(46,134,240,.4);border-radius:8px;padding:10px 14px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:16px">'
       +'<div style="font-size:12px;color:#888;margin-bottom:16px">Enregistre les scores actuels de tous les joueurs évalués ('+evalCount()+' joueurs).</div>'
       +'<div style="display:flex;gap:10px">'
-        +'<button onclick="confirmSnapshot()" style="flex:1;background:linear-gradient(135deg,#0D1B3E,#1565C0);color:#000;border:none;border-radius:7px;padding:12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Sauvegarder</button>'
+        +'<button onclick="confirmSnapshot()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Sauvegarder</button>'
         +'<button onclick="closeSnapModal()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:12px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600">Annuler</button>'
       +'</div>'
     +'</div>'
@@ -620,57 +620,57 @@ function showPlayerFiche(pid){
   if(!wrap)return;
 
   var photoHtml=meta.photo
-    ?'<img src="'+meta.photo+'" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(21,101,192,.5)">'
-    :'<div style="width:64px;height:64px;border-radius:50%;background:'+AB[pid%10]+';color:'+AT[pid%10]+';display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;border:2px solid rgba(21,101,192,.5)">'+p.prenom[0]+p.nom[0]+'</div>';
+    ?'<img src="'+meta.photo+'" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(46,134,240,.5)">'
+    :'<div style="width:64px;height:64px;border-radius:50%;background:'+AB[pid%10]+';color:'+AT[pid%10]+';display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;border:2px solid rgba(46,134,240,.5)">'+p.prenom[0]+p.nom[0]+'</div>';
 
   var notesHtml=meta.notes&&meta.notes.length
-    ?meta.notes.slice().reverse().map(function(n){return'<div style="background:#111;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#475569;font-family:Montserrat,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('')
-    :'<div style="font-size:12px;color:#475569;text-align:center;padding:10px">Aucune note</div>';
+    ?meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('')
+    :'<div style="font-size:12px;color:#6F849A;text-align:center;padding:10px">Aucune note</div>';
 
   wrap.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)closeFiche()">'
-    +'<div style="background:#141414;border:1px solid rgba(212,175,55,.35);border-radius:14px;width:min(580px,96vw);max-height:90vh;overflow-y:auto">'
-      +'<div style="background:linear-gradient(135deg,rgba(212,175,55,.1),transparent);border-bottom:1px solid rgba(212,175,55,.15);padding:16px 22px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:1;background:#141414">'
+    +'<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:14px;width:min(580px,96vw);max-height:90vh;overflow-y:auto">'
+      +'<div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.15);padding:16px 22px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:1;background:#182F48">'
         +photoHtml
-        +'<div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;background:linear-gradient(135deg,#1565C0,#0D1B3E);-webkit-background-clip:text;-webkit-text-fill-color:transparent">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' · '+p.equipe+' · Rang #'+p.rank+'</div></div>'
+        +'<div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' · '+p.equipe+' · Rang #'+p.rank+'</div></div>'
         +'<button onclick="closeFiche()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       +'</div>'
       +'<div style="padding:20px 22px">'
 
         // Photo upload
-        +'<div style="margin-bottom:18px"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:8px">📸 Photo</div>'
+        +'<div style="margin-bottom:18px"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">📸 Photo</div>'
         +'<div style="display:flex;align-items:center;gap:12px">'+photoHtml
-        +'<div><input type="file" id="photo-upload" accept="image/*" onchange="uploadPhoto('+pid+',this)" style="display:none"><button onclick="document.getElementById(\'photo-upload\').click()" style="background:rgba(212,175,55,.07);border:1px solid rgba(21,101,192,.4);border-radius:6px;color:#1565C0;padding:8px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Changer la photo</button>'
+        +'<div><input type="file" id="photo-upload" accept="image/*" onchange="uploadPhoto('+pid+',this)" style="display:none"><button onclick="document.getElementById(\'photo-upload\').click()" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Changer la photo</button>'
         +(meta.photo?'<button onclick="removePhoto('+pid+')" style="background:transparent;border:none;color:#E24B4A;padding:8px;cursor:pointer;font-size:12px;margin-left:6px">✕ Supprimer</button>':'')
         +'</div></div></div>'
 
         // Contact
         +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">'
-          +'<div><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:6px">✉️ Email parent</div>'
-          +'<input id="fiche-email" type="email" value="'+(meta.email_parent||'')+'" placeholder="parent@email.com" style="background:#1A1A1A;border:1px solid rgba(212,175,55,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(21,101,192,.5)\'" onblur="this.style.borderColor=\'rgba(212,175,55,.13)\'"></div>'
-          +'<div><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:6px">📞 Téléphone</div>'
-          +'<input id="fiche-phone" type="tel" value="'+(meta.phone||'')+'" placeholder="06 12 34 56 78" style="background:#1A1A1A;border:1px solid rgba(212,175,55,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(21,101,192,.5)\'" onblur="this.style.borderColor=\'rgba(212,175,55,.13)\'"></div>'
+          +'<div><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">✉️ Email parent</div>'
+          +'<input id="fiche-email" type="email" value="'+(meta.email_parent||'')+'" placeholder="parent@email.com" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
+          +'<div><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">📞 Téléphone</div>'
+          +'<input id="fiche-phone" type="tel" value="'+(meta.phone||'')+'" placeholder="06 12 34 56 78" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
         +'</div>'
 
         // Save contact
         +'<div style="display:flex;gap:8px;margin-bottom:20px">'
-          +'<button onclick="saveContact('+pid+')" style="background:rgba(212,175,55,.07);border:1px solid rgba(21,101,192,.4);border-radius:6px;color:#1565C0;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Sauvegarder contact</button>'
+          +'<button onclick="saveContact('+pid+')" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Sauvegarder contact</button>'
           +'<button onclick="exportPDF('+pid+')" style="background:rgba(226,75,74,.07);border:1px solid rgba(226,75,74,.25);border-radius:6px;color:#E87060;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">📄 Exporter PDF</button>'
           +'<button onclick="emailBilan('+pid+')" style="background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.25);border-radius:6px;color:#60A8D0;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email bilan</button>'
         +'</div>'
 
         // Notes history
-        +'<div style="height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.15),transparent);margin-bottom:16px"></div>'
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:10px">📝 Notes du coach</div>'
+        +'<div style="height:1px;background:linear-gradient(to right,transparent,rgba(253,106,3,.15),transparent);margin-bottom:16px"></div>'
+        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📝 Notes du coach</div>'
         +'<div style="display:flex;gap:8px;margin-bottom:10px">'
-          +'<textarea id="new-note" rows="2" placeholder="Ajouter une observation, un point de travail..." style="flex:1;background:#1A1A1A;border:1px solid rgba(212,175,55,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:12px;outline:none;resize:vertical"></textarea>'
-          +'<button onclick="addNote('+pid+')" style="background:linear-gradient(135deg,#0D1B3E,#1565C0);color:#000;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;white-space:nowrap;align-self:flex-start">+ Ajouter</button>'
+          +'<textarea id="new-note" rows="2" placeholder="Ajouter une observation, un point de travail..." style="flex:1;background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:12px;outline:none;resize:vertical"></textarea>'
+          +'<button onclick="addNote('+pid+')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;white-space:nowrap;align-self:flex-start">+ Ajouter</button>'
         +'</div>'
         +'<div id="notes-list">'+notesHtml+'</div>'
 
         // Progression chart
-        +'<div style="height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.15),transparent);margin:16px 0"></div>'
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:10px">📈 Courbe de progression</div>'
-        +'<div style="background:#111;border-radius:8px;padding:12px">'+renderProgressionChart(pid)+'</div>'
+        +'<div style="height:1px;background:linear-gradient(to right,transparent,rgba(253,106,3,.15),transparent);margin:16px 0"></div>'
+        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📈 Courbe de progression</div>'
+        +'<div style="background:#13273D;border-radius:8px;padding:12px">'+renderProgressionChart(pid)+'</div>'
 
       +'</div>'
     +'</div>'
@@ -695,7 +695,7 @@ function saveContact(pid){
   var phone=document.getElementById('fiche-phone');
   metaSet(pid,{email_parent:email?email.value.trim():'',phone:phone?phone.value.trim():''});
   var btn=document.querySelector('[onclick="saveContact('+pid+')"]');
-  if(btn){var orig=btn.textContent;btn.textContent='✓ Sauvegardé !';btn.style.color='#4BC88A';setTimeout(function(){btn.textContent=orig;btn.style.color='#D4AF37';},2000);}
+  if(btn){var orig=btn.textContent;btn.textContent='✓ Sauvegardé !';btn.style.color='#4BC88A';setTimeout(function(){btn.textContent=orig;btn.style.color='#FD6A03';},2000);}
 }
 function addNote(pid){
   var ta=document.getElementById('new-note');if(!ta||!ta.value.trim())return;
@@ -705,7 +705,7 @@ function addNote(pid){
   ta.value='';
   var nl=document.getElementById('notes-list');
   if(nl){
-    nl.innerHTML=meta.notes.slice().reverse().map(function(n){return'<div style="background:#111;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#475569;font-family:Montserrat,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('');
+    nl.innerHTML=meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('');
   }
 }
 
@@ -724,24 +724,24 @@ function exportPDF(pid){
     +'*{box-sizing:border-box;margin:0;padding:0}'
     +'body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;font-size:12px}'
     +'.page{max-width:800px;margin:0 auto;padding:24px}'
-    +'.header{display:flex;align-items:flex-start;gap:20px;border-bottom:3px solid #D4AF37;padding-bottom:16px;margin-bottom:20px}'
-    +'.logo-area h1{font-size:20px;font-weight:900;letter-spacing:3px;color:#1565C0;text-transform:uppercase}'
+    +'.header{display:flex;align-items:flex-start;gap:20px;border-bottom:3px solid #FD6A03;padding-bottom:16px;margin-bottom:20px}'
+    +'.logo-area h1{font-size:20px;font-weight:900;letter-spacing:3px;color:#2E86F0;text-transform:uppercase}'
     +'.logo-area .sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#888}'
-    +'.logo-area .season{font-size:11px;color:#475569;margin-top:4px}'
-    +'.player-header{display:flex;align-items:center;gap:16px;background:#f8f5ee;border-left:4px solid #D4AF37;padding:14px 16px;margin-bottom:16px;border-radius:4px}'
-    +'.avatar{width:52px;height:52px;border-radius:50%;background:#1A1200;color:#1565C0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0}'
+    +'.logo-area .season{font-size:11px;color:#6F849A;margin-top:4px}'
+    +'.player-header{display:flex;align-items:center;gap:16px;background:#f8f5ee;border-left:4px solid #FD6A03;padding:14px 16px;margin-bottom:16px;border-radius:4px}'
+    +'.avatar{width:52px;height:52px;border-radius:50%;background:#1A1200;color:#2E86F0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0}'
     +'.pname{font-size:18px;font-weight:900;color:#111}'
     +'.psub{font-size:11px;color:#666;margin-top:2px}'
-    +'.score-big{margin-left:auto;text-align:center;background:#D4AF37;color:#000;border-radius:8px;padding:8px 16px}'
+    +'.score-big{margin-left:auto;text-align:center;background:#FD6A03;color:#000;border-radius:8px;padding:8px 16px}'
     +'.score-big .num{font-size:24px;font-weight:900;line-height:1}'
     +'.score-big .lbl{font-size:9px;letter-spacing:1px;text-transform:uppercase}'
-    +'.section-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1565C0;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid #f0e8d0}'
+    +'.section-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid #f0e8d0}'
     +'.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}'
     +'.bar-row{margin-bottom:6px}'
     +'.bar-row .labels{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px}'
-    +'.bar-row .ll{color:#475569}'+'.bar-row .vv{font-weight:700;color:#1565C0}'
+    +'.bar-row .ll{color:#6F849A}'+'.bar-row .vv{font-weight:700;color:#2E86F0}'
     +'.bar-track{height:6px;background:#e8e0d0;border-radius:3px;overflow:hidden}'
-    +'.bar-fill{height:100%;background:linear-gradient(to right,#D4AF37,#FBCB57);border-radius:3px}'
+    +'.bar-fill{height:100%;background:linear-gradient(to right,#FD6A03,#FF8630);border-radius:3px}'
     +'.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}'
     +'.sw-box{border-radius:6px;overflow:hidden}'
     +'.sw-head{padding:7px 12px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}'
@@ -756,8 +756,8 @@ function exportPDF(pid){
 
     // Print button
     +'<div class="no-print" style="margin-bottom:16px;display:flex;gap:10px">'
-      +'<button onclick="window.print()" style="background:#D4AF37;color:#000;border:none;border-radius:6px;padding:10px 20px;cursor:pointer;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase">🖨️ Imprimer / Sauvegarder en PDF</button>'
-      +'<button onclick="window.close()" style="background:#f0f0f0;color:#475569;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:12px">Fermer</button>'
+      +'<button onclick="window.print()" style="background:#FD6A03;color:#000;border:none;border-radius:6px;padding:10px 20px;cursor:pointer;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase">🖨️ Imprimer / Sauvegarder en PDF</button>'
+      +'<button onclick="window.close()" style="background:#f0f0f0;color:#6F849A;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:12px">Fermer</button>'
     +'</div>'
 
     // Header
@@ -781,7 +781,7 @@ function exportPDF(pid){
     +'</div>'
     +'<div><div class="section-title">Informations détaillées</div>'
     +'<table style="width:100%;border-collapse:collapse;font-size:11px">'
-    +cats.map(function(c){return '<tr><td style="padding:3px 0;color:#475569">'+c[0]+'</td><td style="text-align:right;font-weight:700;color:#1565C0">'+cA(p,c[1]).toFixed(2)+' / 10</td></tr>';}).join('')
+    +cats.map(function(c){return '<tr><td style="padding:3px 0;color:#6F849A">'+c[0]+'</td><td style="text-align:right;font-weight:700;color:#2E86F0">'+cA(p,c[1]).toFixed(2)+' / 10</td></tr>';}).join('')
     +'</table></div></div>'
 
     // Strengths & weaknesses
@@ -811,9 +811,9 @@ function exportConvocationPDF(evt,playerIds){
   var printWindow=window.open('','_blank');
   var players=playerIds.map(function(id){return PL.find(function(p){return p.id===+id;});}).filter(Boolean);
   var html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Convocation</title>'
-    +'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#fff;color:#111;font-size:12px}.page{max-width:760px;margin:0 auto;padding:24px}.convo-header{border-bottom:3px solid #D4AF37;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}.brand{font-size:18px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#1565C0}.event-box{background:#fffdf5;border:1px solid #e8d090;border-radius:6px;padding:14px 18px;margin-bottom:16px}.event-title{font-size:16px;font-weight:700;margin-bottom:6px}.event-detail{font-size:12px;color:#475569;margin-bottom:3px}.player-table{width:100%;border-collapse:collapse;margin-bottom:16px}.player-table th{background:#D4AF37;color:#000;padding:8px 10px;text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase}.player-table td{padding:9px 10px;border-bottom:1px solid #eee;font-size:12px}.instructions{background:#f5f5f5;border-radius:6px;padding:12px 16px;margin-bottom:16px}.sign-area{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.sign-box{border-top:1px dashed #ccc;padding-top:8px;font-size:10px;color:#888;text-align:center}.footer{text-align:center;font-size:9px;color:#999;margin-top:20px;border-top:1px solid #eee;padding-top:10px}@media print{.no-print{display:none}@page{margin:1.5cm}}</style>'
+    +'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#fff;color:#111;font-size:12px}.page{max-width:760px;margin:0 auto;padding:24px}.convo-header{border-bottom:3px solid #FD6A03;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}.brand{font-size:18px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#2E86F0}.event-box{background:#fffdf5;border:1px solid #e8d090;border-radius:6px;padding:14px 18px;margin-bottom:16px}.event-title{font-size:16px;font-weight:700;margin-bottom:6px}.event-detail{font-size:12px;color:#6F849A;margin-bottom:3px}.player-table{width:100%;border-collapse:collapse;margin-bottom:16px}.player-table th{background:#FD6A03;color:#000;padding:8px 10px;text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase}.player-table td{padding:9px 10px;border-bottom:1px solid #eee;font-size:12px}.instructions{background:#f5f5f5;border-radius:6px;padding:12px 16px;margin-bottom:16px}.sign-area{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.sign-box{border-top:1px dashed #ccc;padding-top:8px;font-size:10px;color:#888;text-align:center}.footer{text-align:center;font-size:9px;color:#999;margin-top:20px;border-top:1px solid #eee;padding-top:10px}@media print{.no-print{display:none}@page{margin:1.5cm}}</style>'
     +'</head><body><div class="page">'
-    +'<div class="no-print" style="margin-bottom:14px"><button onclick="window.print()" style="background:#D4AF37;color:#000;border:none;border-radius:6px;padding:10px 20px;cursor:pointer;font-weight:700;font-size:13px">🖨️ Imprimer / PDF</button></div>'
+    +'<div class="no-print" style="margin-bottom:14px"><button onclick="window.print()" style="background:#FD6A03;color:#000;border:none;border-radius:6px;padding:10px 20px;cursor:pointer;font-weight:700;font-size:13px">🖨️ Imprimer / PDF</button></div>'
     +'<div class="convo-header"><div><div class="brand">One Sport</div><div style="font-size:10px;color:#888;letter-spacing:2px;text-transform:uppercase">Convocation officielle · Saison 2026-27 · '+CAT+'</div></div><div style="font-size:10px;color:#888">Date: '+new Date().toLocaleDateString('fr-FR')+'</div></div>'
     +'<div class="event-box"><div class="event-title">'+(EVT_LBL[evt.type]||'Événement')+' : '+evt.title+'</div>'
     +'<div class="event-detail">📅 '+evt.date+(evt.end_date&&evt.end_date!==evt.date?' → '+evt.end_date:'')+(evt.time?' à '+evt.time:'')+' </div>'
@@ -821,7 +821,7 @@ function exportConvocationPDF(evt,playerIds){
     +(evt.location?'<div class="event-detail">📍 '+evt.location+'</div>':'')
     +(evt.desc?'<div class="event-detail" style="margin-top:6px;font-style:italic">'+evt.desc+'</div>':'')
     +'</div>'
-    +'<div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1565C0;margin-bottom:8px">Joueurs convoqués ('+players.length+')</div>'
+    +'<div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">Joueurs convoqués ('+players.length+')</div>'
     +'<table class="player-table"><thead><tr><th>#</th><th>Joueur</th><th>Poste</th><th>Équipe</th><th>Présence</th></tr></thead><tbody>'
     +players.map(function(p,i){return'<tr><td>'+(i+1)+'</td><td style="font-weight:600">'+p.prenom+' '+p.nom+'</td><td>'+p.poste+'</td><td>'+p.equipe+'</td><td style="width:80px">□</td></tr>';}).join('')
     +'</tbody></table>'
@@ -841,13 +841,13 @@ function exportConvocationPDF(evt,playerIds){
 function exportGroupPDF(){
   var printWindow=window.open('','_blank');
   var html='<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Bilans Équipe</title>'
-    +'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;font-size:11px;color:#111}.page{max-width:800px;margin:0 auto;padding:20px}.player-section{page-break-inside:avoid;margin-bottom:28px;border:1px solid #e0d8c0;border-radius:6px;overflow:hidden}.ph{background:#fffdf5;border-bottom:1px solid #e0d8c0;padding:12px 16px;display:flex;align-items:center;gap:14px}.pn{font-size:15px;font-weight:900}.ps{font-size:10px;color:#666}.sc{background:#D4AF37;color:#000;border-radius:6px;padding:4px 12px;font-size:14px;font-weight:900;margin-left:auto}.pb{padding:12px 16px}.bar-row{margin-bottom:5px}.br-labels{display:flex;justify-content:space-between;font-size:10px;margin-bottom:2px}.btr{height:5px;background:#eee;border-radius:2px}.bfi{height:100%;background:#D4AF37;border-radius:2px}@media print{.no-print{display:none}@page{margin:1.5cm}.player-section{page-break-inside:avoid}}</style>'
+    +'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;font-size:11px;color:#111}.page{max-width:800px;margin:0 auto;padding:20px}.player-section{page-break-inside:avoid;margin-bottom:28px;border:1px solid #e0d8c0;border-radius:6px;overflow:hidden}.ph{background:#fffdf5;border-bottom:1px solid #e0d8c0;padding:12px 16px;display:flex;align-items:center;gap:14px}.pn{font-size:15px;font-weight:900}.ps{font-size:10px;color:#666}.sc{background:#FD6A03;color:#000;border-radius:6px;padding:4px 12px;font-size:14px;font-weight:900;margin-left:auto}.pb{padding:12px 16px}.bar-row{margin-bottom:5px}.br-labels{display:flex;justify-content:space-between;font-size:10px;margin-bottom:2px}.btr{height:5px;background:#eee;border-radius:2px}.bfi{height:100%;background:#FD6A03;border-radius:2px}@media print{.no-print{display:none}@page{margin:1.5cm}.player-section{page-break-inside:avoid}}</style>'
     +'</head><body><div style="max-width:800px;margin:0 auto;padding:20px">'
-    +'<div class="no-print" style="margin-bottom:14px;display:flex;gap:10px"><button onclick="window.print()" style="background:#D4AF37;color:#000;border:none;border-radius:6px;padding:10px 20px;cursor:pointer;font-weight:700;font-size:13px">🖨️ Imprimer / PDF</button><button onclick="window.close()" style="background:#f0f0f0;color:#475569;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:600">Fermer</button></div>'
-    +'<div style="border-bottom:3px solid #D4AF37;padding-bottom:12px;margin-bottom:18px"><div style="font-size:18px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#1565C0">One Sport</div><div style="font-size:10px;color:#888;letter-spacing:2px;text-transform:uppercase">Bilans collectifs · Saison 2026-27 · '+CAT+' · '+PL.length+' joueurs · Généré le '+new Date().toLocaleDateString('fr-FR')+'</div></div>'
+    +'<div class="no-print" style="margin-bottom:14px;display:flex;gap:10px"><button onclick="window.print()" style="background:#FD6A03;color:#000;border:none;border-radius:6px;padding:10px 20px;cursor:pointer;font-weight:700;font-size:13px">🖨️ Imprimer / PDF</button><button onclick="window.close()" style="background:#f0f0f0;color:#6F849A;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:600">Fermer</button></div>'
+    +'<div style="border-bottom:3px solid #FD6A03;padding-bottom:12px;margin-bottom:18px"><div style="font-size:18px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#2E86F0">One Sport</div><div style="font-size:10px;color:#888;letter-spacing:2px;text-transform:uppercase">Bilans collectifs · Saison 2026-27 · '+CAT+' · '+PL.length+' joueurs · Généré le '+new Date().toLocaleDateString('fr-FR')+'</div></div>'
     +PL.map(function(p){
       var cats=[['Technique','technique'],['Physique','physique'],['Tactique','tactique'],['Mental','mental'],['Culture','culture']];
-      return'<div class="player-section"><div class="ph"><div style="width:38px;height:38px;border-radius:50%;background:#1A1200;color:#1565C0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">'+p.prenom[0]+p.nom[0]+'</div><div><div class="pn">'+p.prenom+' '+p.nom+'</div><div class="ps">'+p.poste+' · '+p.equipe+' · Rang #'+p.rank+'</div></div><div class="sc">'+p.score.toFixed(2)+'</div></div>'
+      return'<div class="player-section"><div class="ph"><div style="width:38px;height:38px;border-radius:50%;background:#1A1200;color:#2E86F0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">'+p.prenom[0]+p.nom[0]+'</div><div><div class="pn">'+p.prenom+' '+p.nom+'</div><div class="ps">'+p.poste+' · '+p.equipe+' · Rang #'+p.rank+'</div></div><div class="sc">'+p.score.toFixed(2)+'</div></div>'
         +'<div class="pb">'+cats.map(function(c){return'<div class="bar-row"><div class="br-labels"><span>'+c[0]+'</span><span style="font-weight:700;color:#B8900F">'+cA(p,c[1]).toFixed(1)+'/10</span></div><div class="btr"><div class="bfi" style="width:'+cA(p,c[1])*10+'%"></div></div></div>';}).join('')+'</div></div>';
     }).join('')
     +'</div></body></html>';
@@ -907,38 +907,38 @@ function renderConvoModal(wrap){
   var evt=CONVO_EVENT;
   var EVT_LBL={match:'Match',tournoi:'Tournoi',entrainement:'Entraînement',stage:'Stage',evenement:'Événement'};
   wrap.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)closeConvo()">'
-    +'<div style="background:#141414;border:1px solid rgba(212,175,55,.35);border-radius:14px;width:min(640px,96vw);max-height:90vh;overflow-y:auto">'
-      +'<div style="background:#141414;border-bottom:1px solid rgba(212,175,55,.15);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1">'
-        +'<div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#1565C0">Convocation</div><div style="font-size:12px;color:#888;margin-top:2px">'+(EVT_LBL[evt.type]||evt.type)+' · '+evt.title+'</div></div>'
+    +'<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:14px;width:min(640px,96vw);max-height:90vh;overflow-y:auto">'
+      +'<div style="background:#182F48;border-bottom:1px solid rgba(253,106,3,.15);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1">'
+        +'<div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">Convocation</div><div style="font-size:12px;color:#888;margin-top:2px">'+(EVT_LBL[evt.type]||evt.type)+' · '+evt.title+'</div></div>'
         +'<button onclick="closeConvo()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       +'</div>'
       +'<div style="padding:18px 22px">'
         // Event summary
-        +'<div style="background:#111;border-left:3px solid #D4AF37;border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#888">'
+        +'<div style="background:#13273D;border-left:3px solid #FD6A03;border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#888">'
           +'📅 '+evt.date+(evt.time?' à '+evt.time:'')+(evt.location?' · 📍 '+evt.location:'')
         +'</div>'
         // Select all / none
         +'<div style="display:flex;gap:10px;margin-bottom:10px;align-items:center">'
-          +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;flex:1">Sélectionner les joueurs <span id="convo-count" style="color:#888">(0 / '+PL.length+')</span></div>'
-          +'<button onclick="convoSelectAll()" style="background:transparent;border:1px solid rgba(21,101,192,.4);border-radius:5px;color:#1565C0;padding:5px 10px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Tous</button>'
+          +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;flex:1">Sélectionner les joueurs <span id="convo-count" style="color:#888">(0 / '+PL.length+')</span></div>'
+          +'<button onclick="convoSelectAll()" style="background:transparent;border:1px solid rgba(46,134,240,.4);border-radius:5px;color:#2E86F0;padding:5px 10px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Tous</button>'
           +'<button onclick="convoSelectNone()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Aucun</button>'
         +'</div>'
         // Player list
-        +'<div id="convo-players" style="max-height:280px;overflow-y:auto;background:#0A0A0A;border-radius:8px;padding:4px">'
+        +'<div id="convo-players" style="max-height:280px;overflow-y:auto;background:#0B1929;border-radius:8px;padding:4px">'
           +PL.map(function(p){
             var meta=metaGet(p.id);
             var hasEmail=meta&&meta.email_parent&&meta.email_parent.indexOf('@')>0;
-            return'<div id="cp-'+p.id+'" onclick="convoToggle('+p.id+')" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:background .1s;margin-bottom:2px" onmouseover="this.style.background=\'rgba(212,175,55,.05)\'" onmouseout="this.style.background=convoIsSelected('+p.id+')&&\'rgba(212,175,55,.1)\'||\'transparent\'">'
-              +'<div id="cb-'+p.id+'" style="width:16px;height:16px;border-radius:3px;border:1px solid rgba(21,101,192,.5);background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .1s"></div>'
+            return'<div id="cp-'+p.id+'" onclick="convoToggle('+p.id+')" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer;transition:background .1s;margin-bottom:2px" onmouseover="this.style.background=\'rgba(253,106,3,.05)\'" onmouseout="this.style.background=convoIsSelected('+p.id+')&&\'rgba(253,106,3,.1)\'||\'transparent\'">'
+              +'<div id="cb-'+p.id+'" style="width:16px;height:16px;border-radius:3px;border:1px solid rgba(46,134,240,.5);background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .1s"></div>'
               +'<div class="av" style="width:26px;height:26px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+';flex-shrink:0">'+p.prenom[0]+p.nom[0]+'</div>'
-              +'<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#475569">'+POS_SHORT[p.poste]+' · '+p.equipe+'</div></div>'
-              +(hasEmail?'<span style="font-size:9px;color:#4BC88A;font-family:Montserrat,sans-serif;font-weight:600">✉</span>':'<span style="font-size:9px;color:#475569;font-family:Montserrat,sans-serif">no email</span>')
+              +'<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#6F849A">'+POS_SHORT[p.poste]+' · '+p.equipe+'</div></div>'
+              +(hasEmail?'<span style="font-size:9px;color:#4BC88A;font-family:Montserrat,sans-serif;font-weight:600">✉</span>':'<span style="font-size:9px;color:#6F849A;font-family:Montserrat,sans-serif">no email</span>')
             +'</div>';
           }).join('')
         +'</div>'
         // Actions
         +'<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">'
-          +'<button onclick="convoExportPDF()" style="background:linear-gradient(135deg,#0D1B3E,#1565C0);color:#000;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">📄 Générer PDF convocations</button>'
+          +'<button onclick="convoExportPDF()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">📄 Générer PDF convocations</button>'
           +'<button onclick="convoEmail()" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:6px;color:#60A8D0;padding:10px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email aux parents</button>'
           +'<button onclick="closeConvo()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#888;padding:10px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600">Fermer</button>'
         +'</div>'
@@ -954,8 +954,8 @@ function convoToggle(pid){
   if(idx>=0)CONVO_SELECTED.splice(idx,1);else CONVO_SELECTED.push(pid);
   var cb=document.getElementById('cb-'+pid);
   var cp=document.getElementById('cp-'+pid);
-  if(cb){cb.style.background=convoIsSelected(pid)?'#D4AF37':'transparent';cb.style.borderColor=convoIsSelected(pid)?'#D4AF37':'rgba(21,101,192,.5)';cb.innerHTML=convoIsSelected(pid)?'✓':'';}
-  if(cp){cp.style.background=convoIsSelected(pid)?'rgba(212,175,55,.08)':'transparent';}
+  if(cb){cb.style.background=convoIsSelected(pid)?'#FD6A03':'transparent';cb.style.borderColor=convoIsSelected(pid)?'#FD6A03':'rgba(46,134,240,.5)';cb.innerHTML=convoIsSelected(pid)?'✓':'';}
+  if(cp){cp.style.background=convoIsSelected(pid)?'rgba(253,106,3,.08)':'transparent';}
   var cnt=document.getElementById('convo-count');if(cnt)cnt.textContent='('+CONVO_SELECTED.length+' / '+PL.length+')';
 }
 function convoSelectAll(){PL.forEach(function(p){if(!convoIsSelected(p.id))convoToggle(p.id);});}
@@ -1018,7 +1018,7 @@ var DEMO_EVENTS = [
 ];
 
 var EVT_TYPES = {
-  match:        {label:'Match',         ico:'⚽', color:'#D4AF37', bg:'rgba(212,175,55,.12)', border:'rgba(212,175,55,.3)'},
+  match:        {label:'Match',         ico:'⚽', color:'#FD6A03', bg:'rgba(253,106,3,.12)', border:'rgba(253,106,3,.3)'},
   tournoi:      {label:'Tournoi',       ico:'🏆', color:'#A060E0', bg:'rgba(130,80,200,.12)', border:'rgba(130,80,200,.3)'},
   entrainement: {label:'Entraînement',  ico:'🏃', color:'#4BC88A', bg:'rgba(75,200,138,.1)',  border:'rgba(75,200,138,.3)'},
   stage:        {label:'Stage',         ico:'🎯', color:'#60A8D0', bg:'rgba(96,168,208,.1)',  border:'rgba(96,168,208,.3)'},
@@ -1083,15 +1083,15 @@ function renderGrid(container) {
   var monthEvts = AG_EVENTS.filter(function(ev){ return ev.date.startsWith(monthStr) || (ev.end_date||ev.date).startsWith(monthStr); });
 
   var html = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">'
-    + '<button onclick="agPrev()" style="background:#141414;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#1565C0;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#D4AF37\'" onmouseout="this.style.borderColor=\'rgba(212,175,55,.2)\'">‹</button>'
-    + '<div style="flex:1;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:#1565C0;letter-spacing:1px">' + MOIS_FR[month] + ' ' + year + '</div>'
-    + '<button onclick="agNext()" style="background:#141414;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#1565C0;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#D4AF37\'" onmouseout="this.style.borderColor=\'rgba(212,175,55,.2)\'">›</button>'
-    + '<span style="background:rgba(21,101,192,.07);border:1px solid rgba(0,0,0,.15);border-radius:12px;padding:4px 12px;font-family:Montserrat,sans-serif;font-size:11px;color:#1565C0;font-weight:600">' + monthEvts.length + ' événement' + (monthEvts.length!==1?'s':'') + '</span>'
+    + '<button onclick="agPrev()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">‹</button>'
+    + '<div style="flex:1;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:#2E86F0;letter-spacing:1px">' + MOIS_FR[month] + ' ' + year + '</div>'
+    + '<button onclick="agNext()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">›</button>'
+    + '<span style="background:rgba(46,134,240,.07);border:1px solid rgba(0,0,0,.15);border-radius:12px;padding:4px 12px;font-family:Montserrat,sans-serif;font-size:11px;color:#2E86F0;font-weight:600">' + monthEvts.length + ' événement' + (monthEvts.length!==1?'s':'') + '</span>'
     + '</div>';
 
   // Day headers
   html += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px">'
-    + JOURS_FR.map(function(j){ return '<div style="text-align:center;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#475569;padding:6px 0">' + j + '</div>'; }).join('') + '</div>';
+    + JOURS_FR.map(function(j){ return '<div style="text-align:center;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6F849A;padding:6px 0">' + j + '</div>'; }).join('') + '</div>';
 
   // Calendar grid
   var firstDay = new Date(year, month, 1).getDay(); // 0=Sun
@@ -1104,7 +1104,7 @@ function renderGrid(container) {
 
   // Empty cells before first day
   for (var i=0; i<firstMon; i++) {
-    html += '<div style="min-height:90px;background:#0A0A0A;border-radius:6px;padding:4px"></div>';
+    html += '<div style="min-height:90px;background:#0B1929;border-radius:6px;padding:4px"></div>';
   }
 
   for (var d=1; d<=daysInMonth; d++) {
@@ -1114,8 +1114,8 @@ function renderGrid(container) {
     var isSelected = AG_SELECTED_DAY === dateStr;
     var hasMandatory = dayEvts.some(function(e){ return e.mandatory; });
 
-    html += '<div onclick="agSelectDay(\'' + dateStr + '\')" style="min-height:90px;background:' + (isSelected?'rgba(212,175,55,.1)':isToday?'rgba(212,175,55,.05)':'#111') + ';border:1px solid ' + (isSelected?'rgba(212,175,55,.5)':isToday?'rgba(212,175,55,.25)':'rgba(255,255,255,.04)') + ';border-radius:6px;padding:5px 4px;cursor:pointer;transition:all .15s;position:relative" onmouseover="this.style.background=\'rgba(212,175,55,.07)\';this.style.borderColor=\'rgba(212,175,55,.22)\'" onmouseout="this.style.background=\'' + (isSelected?'rgba(212,175,55,.1)':isToday?'rgba(212,175,55,.05)':'#111') + '\';this.style.borderColor=\'' + (isSelected?'rgba(212,175,55,.5)':isToday?'rgba(212,175,55,.25)':'rgba(255,255,255,.04)') + '\'">'
-      + '<div style="font-family:Montserrat,sans-serif;font-size:11px;font-weight:' + (isToday?'900':'600') + ';color:' + (isToday?'#D4AF37':'#888') + ';margin-bottom:3px;display:flex;align-items:center;gap:3px">' + d + (hasMandatory?'<span style="width:5px;height:5px;border-radius:50%;background:#E24B4A;display:inline-block"></span>':'') + '</div>';
+    html += '<div onclick="agSelectDay(\'' + dateStr + '\')" style="min-height:90px;background:' + (isSelected?'rgba(253,106,3,.1)':isToday?'rgba(253,106,3,.05)':'#111') + ';border:1px solid ' + (isSelected?'rgba(253,106,3,.5)':isToday?'rgba(253,106,3,.25)':'rgba(255,255,255,.04)') + ';border-radius:6px;padding:5px 4px;cursor:pointer;transition:all .15s;position:relative" onmouseover="this.style.background=\'rgba(253,106,3,.07)\';this.style.borderColor=\'rgba(253,106,3,.22)\'" onmouseout="this.style.background=\'' + (isSelected?'rgba(253,106,3,.1)':isToday?'rgba(253,106,3,.05)':'#111') + '\';this.style.borderColor=\'' + (isSelected?'rgba(253,106,3,.5)':isToday?'rgba(253,106,3,.25)':'rgba(255,255,255,.04)') + '\'">'
+      + '<div style="font-family:Montserrat,sans-serif;font-size:11px;font-weight:' + (isToday?'900':'600') + ';color:' + (isToday?'#FD6A03':'#888') + ';margin-bottom:3px;display:flex;align-items:center;gap:3px">' + d + (hasMandatory?'<span style="width:5px;height:5px;border-radius:50%;background:#E24B4A;display:inline-block"></span>':'') + '</div>';
 
     // Show up to 3 event pills
     dayEvts.slice(0,3).forEach(function(ev) {
@@ -1133,7 +1133,7 @@ function renderGrid(container) {
   var remainder = totalCells % 7;
   if (remainder > 0) {
     for (var j=0; j<(7-remainder); j++) {
-      html += '<div style="min-height:90px;background:#0A0A0A;border-radius:6px;padding:4px"></div>';
+      html += '<div style="min-height:90px;background:#0B1929;border-radius:6px;padding:4px"></div>';
     }
   }
   html += '</div>';
@@ -1141,13 +1141,13 @@ function renderGrid(container) {
   // Day detail panel
   if (AG_SELECTED_DAY) {
     var selEvts = evtOnDate(AG_SELECTED_DAY);
-    html += '<div style="margin-top:14px;background:#141414;border:1px solid rgba(0,0,0,.15);border-radius:10px;overflow:hidden">';
-    html += '<div style="padding:12px 16px;border-bottom:1px solid rgba(212,175,55,.13);display:flex;align-items:center;justify-content:space-between">';
-    html += '<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#1565C0">' + fmtDate(AG_SELECTED_DAY) + '</div>';
-    html += '<button onclick="agShowForm(null,\'' + AG_SELECTED_DAY + '\')" style="background:linear-gradient(135deg,#0D1B3E,#1565C0);color:#000;border:none;border-radius:5px;padding:5px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>';
+    html += '<div style="margin-top:14px;background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:10px;overflow:hidden">';
+    html += '<div style="padding:12px 16px;border-bottom:1px solid rgba(253,106,3,.13);display:flex;align-items:center;justify-content:space-between">';
+    html += '<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#2E86F0">' + fmtDate(AG_SELECTED_DAY) + '</div>';
+    html += '<button onclick="agShowForm(null,\'' + AG_SELECTED_DAY + '\')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:5px;padding:5px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>';
     html += '</div>';
     if (selEvts.length === 0) {
-      html += '<div style="padding:20px;text-align:center;color:#475569;font-size:13px">Aucun événement ce jour</div>';
+      html += '<div style="padding:20px;text-align:center;color:#6F849A;font-size:13px">Aucun événement ce jour</div>';
     } else {
       selEvts.forEach(function(ev) {
         html += agEventRow(ev);
@@ -1164,12 +1164,12 @@ function renderList(container) {
   var sorted = AG_EVENTS.slice().sort(function(a,b){ return a.date.localeCompare(b.date) || a.time.localeCompare(b.time); });
 
   var html = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">'
-    + '<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;color:#1565C0">' + AG_EVENTS.length + ' événement' + (AG_EVENTS.length!==1?'s':'') + ' planifiés</div>'
-    + '<button onclick="agShowForm(null,null)" style="background:linear-gradient(135deg,#0D1B3E,#1565C0);color:#000;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter un événement</button>'
+    + '<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;color:#2E86F0">' + AG_EVENTS.length + ' événement' + (AG_EVENTS.length!==1?'s':'') + ' planifiés</div>'
+    + '<button onclick="agShowForm(null,null)" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter un événement</button>'
     + '</div>';
 
   if (sorted.length === 0) {
-    html += '<div style="text-align:center;padding:40px;color:#475569"><div style="font-size:32px;margin-bottom:12px">📅</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun événement</div></div>';
+    html += '<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📅</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun événement</div></div>';
   } else {
     // Group by month
     var groups = {};
@@ -1181,7 +1181,7 @@ function renderList(container) {
     Object.keys(groups).sort().forEach(function(monthKey) {
       var parts = monthKey.split('-');
       var mLabel = MOIS_FR[parseInt(parts[1])-1] + ' ' + parts[0];
-      html += '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(212,175,55,.5);margin:16px 0 8px;padding-left:4px;border-left:2px solid rgba(212,175,55,.3)">' + mLabel + '</div>';
+      html += '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(253,106,3,.5);margin:16px 0 8px;padding-left:4px;border-left:2px solid rgba(253,106,3,.3)">' + mLabel + '</div>';
       groups[monthKey].forEach(function(ev) {
         html += agEventRow(ev);
       });
@@ -1194,7 +1194,7 @@ function renderList(container) {
 // ── Event row (shared grid/list) ──
 function agEventRow(ev) {
   var t = EVT_TYPES[ev.type] || EVT_TYPES.evenement;
-  return '<div style="background:#111;border:1px solid rgba(255,255,255,.04);border-radius:8px;padding:12px 14px;margin-bottom:6px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid ' + t.color + ';transition:background .15s" onmouseover="this.style.background=\'rgba(212,175,55,.04)\'" onmouseout="this.style.background=\'#111\'">'
+  return '<div style="background:#13273D;border:1px solid rgba(255,255,255,.04);border-radius:8px;padding:12px 14px;margin-bottom:6px;display:flex;align-items:flex-start;gap:12px;border-left:3px solid ' + t.color + ';transition:background .15s" onmouseover="this.style.background=\'rgba(253,106,3,.04)\'" onmouseout="this.style.background=\'#111\'">'
     + '<div style="width:36px;height:36px;border-radius:8px;background:' + t.bg + ';display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">' + t.ico + '</div>'
     + '<div style="flex:1;min-width:0">'
       + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap">'
@@ -1210,7 +1210,7 @@ function agEventRow(ev) {
       + (ev.desc ? '<div style="font-size:11px;color:#666;margin-top:4px;font-style:italic">' + ev.desc + '</div>' : '')
     + '</div>'
     + '<div style="display:flex;gap:5px;flex-shrink:0">'
-      + '<button onclick="agShowForm(\'' + ev.id + '\',null)" style="background:transparent;border:1px solid rgba(0,0,0,.15);border-radius:5px;color:#1565C0;padding:5px 9px;cursor:pointer;font-size:11px;transition:all .2s" onmouseover="this.style.borderColor=\'#D4AF37\'" onmouseout="this.style.borderColor=\'rgba(212,175,55,.2)\'">✏️</button>'
+      + '<button onclick="agShowForm(\'' + ev.id + '\',null)" style="background:transparent;border:1px solid rgba(0,0,0,.15);border-radius:5px;color:#2E86F0;padding:5px 9px;cursor:pointer;font-size:11px;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">✏️</button>'
       + '<button onclick="agDelete(\'' + ev.id + '\')" style="background:transparent;border:1px solid rgba(226,75,74,.2);border-radius:5px;color:#E24B4A;padding:5px 9px;cursor:pointer;font-size:11px;transition:all .2s" onmouseover="this.style.borderColor=\'#E24B4A\'" onmouseout="this.style.borderColor=\'rgba(226,75,74,.2)\'">🗑</button>'
     + '</div>'
     + '</div>';
@@ -1254,9 +1254,9 @@ function agShowForm(evtId, defaultDate) {
   }).join('');
 
   wrap.innerHTML = '<div style="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)agCloseForm()">'
-    + '<div style="background:#141414;border:1px solid rgba(212,175,55,.35);border-radius:14px;width:min(580px,96vw);max-height:90vh;overflow-y:auto">'
-      + '<div style="background:linear-gradient(135deg,rgba(212,175,55,.1),transparent);border-bottom:1px solid rgba(212,175,55,.15);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#141414;z-index:1">'
-        + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#1565C0">' + (ev?'Modifier l\'événement':'Nouvel événement') + '</div>'
+    + '<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:14px;width:min(580px,96vw);max-height:90vh;overflow-y:auto">'
+      + '<div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.15);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#182F48;z-index:1">'
+        + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">' + (ev?'Modifier l\'événement':'Nouvel événement') + '</div>'
         + '<button onclick="agCloseForm()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       + '</div>'
       + '<div style="padding:20px 22px">'
@@ -1275,7 +1275,7 @@ function agShowForm(evtId, defaultDate) {
         + agField('Description / Informations', '<textarea class="add-input" id="f-desc" rows="2" placeholder="Ex: Tenue domicile obligatoire" style="resize:vertical">' + (ev?ev.desc||'':'') + '</textarea>', true)
         + '<div id="f-err" style="display:none;font-size:12px;color:#E24B4A;margin-bottom:10px;font-family:Montserrat,sans-serif;font-weight:600"></div>'
         + '<div style="display:flex;gap:10px;margin-top:4px">'
-          + '<button onclick="agSaveForm()" style="flex:1;background:linear-gradient(135deg,#0D1B3E,#1565C0);color:#000;border:none;border-radius:7px;padding:13px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .2s">' + (ev?'Enregistrer':'Ajouter') + '</button>'
+          + '<button onclick="agSaveForm()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:13px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .2s">' + (ev?'Enregistrer':'Ajouter') + '</button>'
           + '<button onclick="agCloseForm()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:13px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Annuler</button>'
         + '</div>'
       + '</div>'
@@ -1547,8 +1547,8 @@ async function fbSetupWizard(){
   var isConnected = FB_ENABLED;
 
   wrap.innerHTML = '<div style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)document.getElementById(\'firebase-modal\').style.display=\'none\'">'
-    +'<div style="background:#141414;border:1px solid rgba(96,168,208,.35);border-radius:16px;width:min(580px,96vw);max-height:92vh;overflow-y:auto">'
-      +'<div style="background:linear-gradient(135deg,rgba(96,168,208,.1),transparent);border-bottom:1px solid rgba(96,168,208,.15);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#141414;z-index:1">'
+    +'<div style="background:#182F48;border:1px solid rgba(96,168,208,.35);border-radius:16px;width:min(580px,96vw);max-height:92vh;overflow-y:auto">'
+      +'<div style="background:linear-gradient(135deg,rgba(96,168,208,.1),transparent);border-bottom:1px solid rgba(96,168,208,.15);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#182F48;z-index:1">'
         +'<div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#60A8D0">🔗 Synchronisation Firebase</div><div style="font-size:12px;color:#888;margin-top:2px">Multi-appareils · Temps réel · Sauvegarde cloud</div></div>'
         +'<button onclick="document.getElementById(\'firebase-modal\').style.display=\'none\'" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       +'</div>'
@@ -1561,21 +1561,21 @@ async function fbSetupWizard(){
         +'</div>'
 
         // Instructions
-        +'<div style="background:rgba(212,175,55,.04);border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:14px;margin-bottom:18px;font-size:12px;color:#888;line-height:1.8">'
-          +'<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#1565C0;margin-bottom:8px">Comment configurer</div>'
+        +'<div style="background:rgba(253,106,3,.04);border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:14px;margin-bottom:18px;font-size:12px;color:#888;line-height:1.8">'
+          +'<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">Comment configurer</div>'
           +'<div>1. Créez un projet gratuit sur <a href="https://console.firebase.google.com" target="_blank" style="color:#60A8D0">console.firebase.google.com</a></div>'
           +'<div>2. Activez <strong style="color:#F0F0F0">Firestore Database</strong> (mode test)</div>'
-          +'<div>3. Dans Paramètres du projet → Config Web → copiez l\'objet <code style="color:#388E3C;background:#111;padding:1px 5px;border-radius:3px">firebaseConfig</code></div>'
+          +'<div>3. Dans Paramètres du projet → Config Web → copiez l\'objet <code style="color:#388E3C;background:#13273D;padding:1px 5px;border-radius:3px">firebaseConfig</code></div>'
           +'<div>4. Collez-le ci-dessous et entrez un identifiant de club unique</div>'
         +'</div>'
 
         // Config input
         +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Configuration Firebase (JSON)</div>'
-        +'<textarea id="fb-config-input" rows="7" placeholder=\'{\n  "apiKey": "AIza...",\n  "authDomain": "...",\n  "projectId": "...",\n  "storageBucket": "...",\n  "messagingSenderId": "...",\n  "appId": "..."\n}\' style="background:#0A0A0A;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:12px;color:#F0F0F0;font-family:monospace;font-size:11px;outline:none;width:100%;resize:vertical;transition:border-color .2s;margin-bottom:12px" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'+( cfg?JSON.stringify(cfg.config,null,2):'' )+'</textarea>'
+        +'<textarea id="fb-config-input" rows="7" placeholder=\'{\n  "apiKey": "AIza...",\n  "authDomain": "...",\n  "projectId": "...",\n  "storageBucket": "...",\n  "messagingSenderId": "...",\n  "appId": "..."\n}\' style="background:#0B1929;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:12px;color:#F0F0F0;font-family:monospace;font-size:11px;outline:none;width:100%;resize:vertical;transition:border-color .2s;margin-bottom:12px" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'+( cfg?JSON.stringify(cfg.config,null,2):'' )+'</textarea>'
 
         +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Identifiant du club (unique)</div>'
-        +'<input id="fb-club-id" type="text" value="'+(cfg?cfg.clubId:'')+'" placeholder="ex: ffp-monclub-2026" style="background:#1A1A1A;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:6px;transition:border-color .2s" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'
-        +'<div style="font-size:11px;color:#475569;margin-bottom:16px">Utilisez un identifiant sans espaces ni caractères spéciaux. Ex: <code style="color:#888">fc-bordeaux-u12</code></div>'
+        +'<input id="fb-club-id" type="text" value="'+(cfg?cfg.clubId:'')+'" placeholder="ex: ffp-monclub-2026" style="background:#1B3450;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:6px;transition:border-color .2s" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'
+        +'<div style="font-size:11px;color:#6F849A;margin-bottom:16px">Utilisez un identifiant sans espaces ni caractères spéciaux. Ex: <code style="color:#888">fc-bordeaux-u12</code></div>'
 
         +'<div id="fb-msg" style="min-height:20px;font-size:12px;margin-bottom:12px;font-family:Montserrat,sans-serif;font-weight:600"></div>'
 
@@ -1613,7 +1613,7 @@ async function fbConnectAndSync(){
     if(!test.ok){ msg.style.color='#E24B4A'; msg.textContent=test.msg; return; }
 
     // Push all local data to Firestore
-    msg.style.color='#D4AF37'; msg.textContent='Envoi des données...';
+    msg.style.color='#FD6A03'; msg.textContent='Envoi des données...';
     await fbPushAll();
 
     // Enable real-time interception
@@ -1668,7 +1668,7 @@ async function fbAutoInit(){
 
 // ── Palette couleurs catégories ──
 var CAT_COLORS = {
-  technique: '#D4AF37',
+  technique: '#FD6A03',
   physique:  '#60A8D0',
   tactique:  '#A060E0',
   mental:    '#C89020',
@@ -1683,7 +1683,7 @@ var CAT_LABELS = {
 function heatColor(score) {
   // 1-4: rouge, 4-6: orange, 6-7.5: jaune, 7.5-10: vert
   if(score >= 7.5) return {bg:'rgba(75,200,138,.25)',  text:'#4BC88A'};
-  if(score >= 6.0) return {bg:'rgba(212,175,55,.2)',   text:'#D4AF37'};
+  if(score >= 6.0) return {bg:'rgba(253,106,3,.2)',   text:'#FD6A03'};
   if(score >= 4.5) return {bg:'rgba(200,130,32,.18)',  text:'#C89020'};
   return                   {bg:'rgba(226,75,74,.18)',   text:'#E24B4A'};
 }
@@ -1711,9 +1711,9 @@ function renderStats() {
   var worstCat = catAvgs.reduce(function(a,b){ return a.v<b.v?a:b; });
 
   var kpiHtml = '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:20px">'
-    + kpiCard('Score moyen', avgScore+'/10', '📈', '#D4AF37')
+    + kpiCard('Score moyen', avgScore+'/10', '📈', '#FD6A03')
     + kpiCard('Effectif', PL.length+' joueurs', '👥', '#60A8D0')
-    + kpiCard('Élites ≥7.5', elite, '⭐', '#FBCB57')
+    + kpiCard('Élites ≥7.5', elite, '⭐', '#FF8630')
     + kpiCard('Score ≥6.0', improving, '📊', '#4BC88A')
     + kpiCard('Meilleur cat.', CAT_LABELS[bestCat.c], '🏆', CAT_COLORS[bestCat.c])
     + kpiCard('À renforcer', CAT_LABELS[worstCat.c], '🎯', '#E87060')
@@ -1722,7 +1722,7 @@ function renderStats() {
   // ── 2. Distribution des scores (histogram) ──
   var bins = [0,0,0,0,0]; // [1-4, 4-5.5, 5.5-6.5, 6.5-7.5, 7.5-10]
   var binLabels = ['<4','4-5.5','5.5-6.5','6.5-7.5','≥7.5'];
-  var binColors = ['#E24B4A','#C89020','#D4AF37','#60A8D0','#4BC88A'];
+  var binColors = ['#E24B4A','#C89020','#FD6A03','#60A8D0','#4BC88A'];
   PL.forEach(function(p){
     if(p.score<4) bins[0]++;
     else if(p.score<5.5) bins[1]++;
@@ -1758,7 +1758,7 @@ function renderStats() {
 }
 
 function kpiCard(label, value, icon, color) {
-  return '<div style="background:#141414;border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:14px 12px;text-align:center;position:relative;overflow:hidden;transition:all .2s" onmouseover="this.style.borderColor=\''+color.replace('#','rgba(').replace(/(..)(..)(..)/, function(m,r,g,b){ return parseInt(r,16)+','+parseInt(g,16)+','+parseInt(b,16)+','; })+'0.4)\'" onmouseout="this.style.borderColor=\'rgba(255,255,255,.05)\'">'
+  return '<div style="background:#182F48;border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:14px 12px;text-align:center;position:relative;overflow:hidden;transition:all .2s" onmouseover="this.style.borderColor=\''+color.replace('#','rgba(').replace(/(..)(..)(..)/, function(m,r,g,b){ return parseInt(r,16)+','+parseInt(g,16)+','+parseInt(b,16)+','; })+'0.4)\'" onmouseout="this.style.borderColor=\'rgba(255,255,255,.05)\'">'
     + '<div style="position:absolute;top:0;left:0;right:0;height:2px;background:'+color+'"></div>'
     + '<div style="font-size:20px;margin-bottom:6px">'+icon+'</div>'
     + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:'+color+';line-height:1;margin-bottom:4px">'+value+'</div>'
@@ -1804,7 +1804,7 @@ function buildTeamRadar(cats) {
   var angles = cats.map(function(_,i){ return -Math.PI/2 + i*2*Math.PI/cats.length; });
   var pt = function(v,i){ var r=R*(v/10); return [CX+r*Math.cos(angles[i]), CY+r*Math.sin(angles[i])]; };
   var teams = ['Équipe 1','Équipe 2','Équipe 3'];
-  var teamColors = ['#D4AF37','#60A8D0','#4BC88A'];
+  var teamColors = ['#FD6A03','#60A8D0','#4BC88A'];
   var W=320, H=290;
   var svg = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px">';
   // Grid
@@ -1851,20 +1851,20 @@ function buildHeatmap(cats) {
   var html = '<div style="overflow-x:auto;overflow-y:auto;max-height:480px">';
   html += '<table style="border-collapse:collapse;font-family:Montserrat,sans-serif;min-width:'+totalW+'px">';
   // Header
-  html += '<thead><tr><th style="width:'+labelW+'px;padding:6px 8px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:#141414;z-index:2">Joueur</th>';
+  html += '<thead><tr><th style="width:'+labelW+'px;padding:6px 8px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:#182F48;z-index:2">Joueur</th>';
   cats.forEach(function(c){
-    html += '<th style="width:'+cellW+'px;padding:6px 4px;text-align:center;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:'+CAT_COLORS[c]+';border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:#141414;z-index:2">'+CAT_LABELS[c].slice(0,4)+'</th>';
+    html += '<th style="width:'+cellW+'px;padding:6px 4px;text-align:center;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:'+CAT_COLORS[c]+';border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:#182F48;z-index:2">'+CAT_LABELS[c].slice(0,4)+'</th>';
   });
-  html += '<th style="width:52px;padding:6px 4px;text-align:center;font-size:9px;font-weight:700;color:#1565C0;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:#141414;z-index:2">Score</th></tr></thead>';
+  html += '<th style="width:52px;padding:6px 4px;text-align:center;font-size:9px;font-weight:700;color:#2E86F0;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:#182F48;z-index:2">Score</th></tr></thead>';
   // Rows
   html += '<tbody>';
   players.forEach(function(p, idx) {
     var rowBg = idx%2===0 ? 'transparent' : 'rgba(255,255,255,.015)';
-    html += '<tr style="background:'+rowBg+';cursor:pointer" onclick="goPl('+p.id+')" onmouseover="this.style.background=\'rgba(212,175,55,.05)\'" onmouseout="this.style.background=\''+rowBg+'\'">';
+    html += '<tr style="background:'+rowBg+';cursor:pointer" onclick="goPl('+p.id+')" onmouseover="this.style.background=\'rgba(253,106,3,.05)\'" onmouseout="this.style.background=\''+rowBg+'\'">';
     html += '<td style="padding:4px 8px;font-size:11px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.04)">'
       + '<span style="font-weight:600;color:#888;font-size:9px;margin-right:4px">#'+p.rank+'</span>'
       + '<span style="font-weight:600">'+p.prenom+' '+p.nom+'</span>'
-      + '<span style="font-size:9px;color:#475569;margin-left:4px">'+POS_SHORT[p.poste]+'</span>'
+      + '<span style="font-size:9px;color:#6F849A;margin-left:4px">'+POS_SHORT[p.poste]+'</span>'
       + '</td>';
     cats.forEach(function(c){
       var v = cA(p,c);
@@ -1879,7 +1879,7 @@ function buildHeatmap(cats) {
 
   // Legend
   html += '<div style="display:flex;gap:16px;margin-top:10px;font-size:10px;color:#888;font-family:Montserrat,sans-serif;flex-wrap:wrap">';
-  [{label:'≥ 7.5 Excellent',c:'#4BC88A'},{label:'6–7.5 Bon',c:'#D4AF37'},{label:'4.5–6 Prog.',c:'#C89020'},{label:'< 4.5 Faible',c:'#E24B4A'}].forEach(function(l){
+  [{label:'≥ 7.5 Excellent',c:'#4BC88A'},{label:'6–7.5 Bon',c:'#FD6A03'},{label:'4.5–6 Prog.',c:'#C89020'},{label:'< 4.5 Faible',c:'#E24B4A'}].forEach(function(l){
     html += '<div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:'+l.c+';opacity:.5"></div>'+l.label+'</div>';
   });
   html += '</div>';
@@ -1904,9 +1904,9 @@ function buildPosteStats() {
     var avgScore = pl.reduce(function(s,p){return s+p.score;},0)/pl.length;
     var best = pl.reduce(function(a,b){return a.score>b.score?a:b;});
     var hc = heatColor(avgScore);
-    html += '<div style="display:flex;align-items:center;gap:10px;padding:7px 10px;background:rgba(255,255,255,.025);border-radius:7px;transition:background .1s" onmouseover="this.style.background=\'rgba(212,175,55,.05)\'" onmouseout="this.style.background=\'rgba(255,255,255,.025)\'">'
+    html += '<div style="display:flex;align-items:center;gap:10px;padding:7px 10px;background:rgba(255,255,255,.025);border-radius:7px;transition:background .1s" onmouseover="this.style.background=\'rgba(253,106,3,.05)\'" onmouseout="this.style.background=\'rgba(255,255,255,.025)\'">'
       + '<div style="font-size:12px;font-weight:600;min-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+poste+'</div>'
-      + '<div style="font-size:10px;color:#475569;min-width:50px">'+pl.length+' joueur'+(pl.length>1?'s':'')+'</div>'
+      + '<div style="font-size:10px;color:#6F849A;min-width:50px">'+pl.length+' joueur'+(pl.length>1?'s':'')+'</div>'
       + '<div style="flex:1;height:5px;background:#222;border-radius:3px;overflow:hidden"><div style="height:100%;background:'+hc.text+';border-radius:3px;width:'+(avgScore*10)+'%;transition:width .5s"></div></div>'
       + '<div style="min-width:35px;text-align:right;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;color:'+hc.text+'">'+avgScore.toFixed(1)+'</div>'
       + '<div style="font-size:10px;color:#888;min-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Best: '+best.prenom+'</div>'
@@ -1920,7 +1920,7 @@ function buildPosteStats() {
 function buildCatBars(cats, catAvgs) {
   var html = '<div style="display:flex;flex-direction:column;gap:12px">';
   var teams = ['Équipe 1','Équipe 2','Équipe 3'];
-  var teamColors = ['#D4AF37','#60A8D0','#4BC88A'];
+  var teamColors = ['#FD6A03','#60A8D0','#4BC88A'];
   catAvgs.forEach(function(ca){
     var col = CAT_COLORS[ca.c];
     var lbl = CAT_LABELS[ca.c];
@@ -1955,7 +1955,7 @@ function buildEvoChart() {
   var px=function(i){ return PAD.l+i*(CW/(n-1)); };
   var py=function(v){ return PAD.t+CH-(v/10)*CH; };
 
-  var teamColors = {'Équipe 1':'#D4AF37','Équipe 2':'#60A8D0','Équipe 3':'#4BC88A'};
+  var teamColors = {'Équipe 1':'#FD6A03','Équipe 2':'#60A8D0','Équipe 3':'#4BC88A'};
   var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px">';
   [5,6,7,8].forEach(function(v){
     var y=py(v);

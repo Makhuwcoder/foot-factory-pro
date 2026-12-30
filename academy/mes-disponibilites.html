@@ -4,24 +4,23 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mes disponibilités — One Sport Academy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/os-fonts.css">
 <style>
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
   :root {
-    --black:#0A0A0A; --surface:#111111; --surface2:#181818; --border:#2a2a2a;
-    --text:#EEEEEE; --gold:#C9A84C; --red:#E05252; --green:#4ADE80;
+    --black:#0B1929; --surface:#13273D; --surface2:#182F48; --border:#28405A;
+    --text:#EEEEEE; --gold:#FD6A03; --red:#E05252; --green:#4ADE80;
   }
-  body { background:var(--black); color:var(--text); font-family:'Barlow',sans-serif; }
+  body { background:var(--black); color:var(--text); font-family:'Raleway',sans-serif; }
   a { color:inherit; }
-  h1,h2,h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; }
+  h1,h2,h3 { font-family:'Montserrat',sans-serif; font-weight:700; }
 
   nav { display:flex; align-items:center; justify-content:space-between; padding:16px 32px; border-bottom:1px solid var(--border); }
   .nav-logo img { height:36px; filter:invert(1); }
   .nav-links { display:flex; gap:20px; align-items:center; }
-  .nav-links a { font-family:'Barlow Condensed',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; text-decoration:none; }
+  .nav-links a { font-family:'Montserrat',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; text-decoration:none; }
   .nav-links a:hover, .nav-links a.active { color:var(--gold); }
-  .nav-logout { font-family:'Barlow Condensed',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; background:none; border:1.5px solid var(--border); border-radius:4px; padding:6px 12px; cursor:pointer; }
+  .nav-logout { font-family:'Montserrat',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; background:none; border:1.5px solid var(--border); border-radius:4px; padding:6px 12px; cursor:pointer; }
   .nav-logout:hover { border-color:var(--gold); color:var(--gold); }
 
   .container { max-width:900px; margin:0 auto; padding:36px 20px 90px; }
@@ -34,10 +33,10 @@
   .page-header .sub { color:#999; font-size:0.88rem; margin-top:4px; }
 
   .panel { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:28px; margin-bottom:24px; }
-  label { display:block; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:8px; }
+  label { display:block; font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:8px; }
   select, input[type=date], input[type=time], input[type=number] {
     width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:3px;
-    background:var(--surface2); color:#FFF; font-family:'Barlow',sans-serif; font-size:0.9rem;
+    background:var(--surface2); color:#FFF; font-family:'Raleway',sans-serif; font-size:0.9rem;
   }
   select:focus, input:focus { outline:none; border-color:var(--gold); }
   .field-group { margin-bottom:18px; }
@@ -45,24 +44,24 @@
   .checkbox-row { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
   .checkbox-row input { width:auto; }
 
-  .btn { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.84rem; letter-spacing:0.05em; text-transform:uppercase; padding:12px 22px; border-radius:3px; cursor:pointer; border:none; }
-  .btn-primary { background:var(--gold); color:#0A0A0A; }
-  .btn-primary:hover { background:#DDBC5C; }
+  .btn { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.84rem; letter-spacing:0.05em; text-transform:uppercase; padding:12px 22px; border-radius:3px; cursor:pointer; border:none; }
+  .btn-primary { background:var(--gold); color:#0B1929; }
+  .btn-primary:hover { background:#FF8630; }
   .btn-primary:disabled { background:#444; color:#888; cursor:not-allowed; }
   .btn-danger { background:none; color:var(--red); border:1.5px solid rgba(224,82,82,0.4); font-size:0.76rem; padding:6px 12px; }
   .btn-danger:hover { background:rgba(224,82,82,0.1); }
 
-  .section-title { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; color:#777; margin:28px 0 14px; }
+  .section-title { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; color:#777; margin:28px 0 14px; }
 
   .slot-row {
     display:flex; align-items:center; justify-content:space-between; background:var(--surface);
     border:1px solid var(--border); border-radius:6px; padding:14px 18px; margin-bottom:8px;
   }
-  .slot-date { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.92rem; }
+  .slot-date { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.92rem; }
   .slot-time { color:#999; font-size:0.84rem; margin-top:1px; }
   .status-pill { font-size:0.74rem; font-weight:600; padding:4px 11px; border-radius:11px; }
   .status-free { background:rgba(74,222,128,0.12); color:var(--green); }
-  .status-booked { background:rgba(201,168,76,0.12); color:var(--gold); }
+  .status-booked { background:rgba(253,106,3,0.12); color:var(--gold); }
 </style>
 </head>
 <body>

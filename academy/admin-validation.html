@@ -4,17 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Console Super Admin — Academy One Sport</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/os-fonts.css">
 <style>
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
   :root {
-    --black:#0A0A0A; --surface:#111111; --surface2:#181818; --border:#2a2a2a;
-    --text:#EEEEEE; --gold:#C9A84C; --red:#E05252; --green:#4ADE80; --blue:#5EA8E0; --gray:#8A8A8A;
+    --black:#0B1929; --surface:#13273D; --surface2:#182F48; --border:#28405A;
+    --text:#EEEEEE; --gold:#FD6A03; --red:#E05252; --green:#4ADE80; --blue:#5EA8E0; --gray:#8A8A8A;
   }
-  body { background:var(--black); color:var(--text); font-family:'Barlow',sans-serif; }
+  body { background:var(--black); color:var(--text); font-family:'Raleway',sans-serif; }
   a { color:inherit; }
-  h1,h2,h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; }
+  h1,h2,h3 { font-family:'Montserrat',sans-serif; font-weight:700; }
 
   nav { display:flex; align-items:center; justify-content:space-between; padding:16px 32px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--black); z-index:20; }
   .nav-logo img { height:36px; filter:invert(1); }
@@ -30,33 +29,33 @@
   /* ── Tabs ── */
   .tabbar { display:flex; gap:6px; border-bottom:1px solid var(--border); margin-bottom:22px; flex-wrap:wrap; }
   .tab-btn {
-    background:none; border:none; color:#999; font-family:'Barlow Condensed',sans-serif; font-weight:700;
+    background:none; border:none; color:#999; font-family:'Montserrat',sans-serif; font-weight:700;
     font-size:0.92rem; text-transform:uppercase; letter-spacing:0.03em; padding:12px 16px; cursor:pointer;
     border-bottom:2px solid transparent; display:flex; align-items:center; gap:8px;
   }
   .tab-btn:hover { color:var(--text); }
   .tab-btn.active { color:var(--gold); border-bottom-color:var(--gold); }
   .tab-btn .count-badge { background:#333; color:#ccc; }
-  .tab-btn.active .count-badge { background:var(--gold); color:#0A0A0A; }
-  .tab-btn .count-badge.warn { background:var(--gold); color:#0A0A0A; }
+  .tab-btn.active .count-badge { background:var(--gold); color:#0B1929; }
+  .tab-btn .count-badge.warn { background:var(--gold); color:#0B1929; }
 
   /* ── Filter bar ── */
   .filter-bar { display:flex; gap:10px; align-items:center; margin-bottom:18px; flex-wrap:wrap; }
   .filter-bar input[type=text] { flex:1; min-width:180px; }
   .filter-bar .spacer { flex:1; }
-  .refresh-btn { background:var(--surface2); border:1px solid var(--border); color:#ccc; border-radius:3px; padding:8px 14px; font-size:0.82rem; cursor:pointer; font-family:'Barlow',sans-serif; }
+  .refresh-btn { background:var(--surface2); border:1px solid var(--border); color:#ccc; border-radius:3px; padding:8px 14px; font-size:0.82rem; cursor:pointer; font-family:'Raleway',sans-serif; }
   .refresh-btn:hover { border-color:var(--gold); color:var(--gold); }
 
   .section-title {
-    font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.85rem;
+    font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.85rem;
     text-transform:uppercase; letter-spacing:0.06em; color:var(--gold); margin:34px 0 16px;
     display:flex; align-items:center; gap:10px;
   }
-  .count-badge { background:var(--gold); color:#0A0A0A; border-radius:10px; padding:1px 9px; font-size:0.78rem; font-family:'Barlow',sans-serif; font-weight:600; }
+  .count-badge { background:var(--gold); color:#0B1929; border-radius:10px; padding:1px 9px; font-size:0.78rem; font-family:'Raleway',sans-serif; font-weight:600; }
 
   .review-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:22px; margin-bottom:16px; }
   .review-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; flex-wrap:wrap; }
-  .review-title { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:1.1rem; }
+  .review-title { font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.1rem; }
   .review-meta { font-size:0.84rem; color:#999; margin-top:4px; }
   .review-meta div { margin-top:2px; }
   .review-top-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
@@ -79,7 +78,7 @@
 
   input[type=text], input[type=search], textarea, select {
     width:100%; padding:9px 11px; border:1.5px solid var(--border); border-radius:3px;
-    background:var(--surface2); color:#FFF; font-family:'Barlow',sans-serif; font-size:0.88rem;
+    background:var(--surface2); color:#FFF; font-family:'Raleway',sans-serif; font-size:0.88rem;
   }
   textarea { min-height:56px; resize:vertical; }
   input:focus, textarea:focus, select:focus { outline:none; border-color:var(--gold); }
@@ -89,21 +88,21 @@
   .inline-status select { width:auto; min-width:150px; }
 
   .actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
-  .btn { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.82rem; letter-spacing:0.05em; text-transform:uppercase; padding:10px 18px; border-radius:3px; cursor:pointer; border:none; }
-  .btn-save { background:var(--blue); color:#0A0A0A; }
+  .btn { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.82rem; letter-spacing:0.05em; text-transform:uppercase; padding:10px 18px; border-radius:3px; cursor:pointer; border:none; }
+  .btn-save { background:var(--blue); color:#0B1929; }
   .btn-save:hover { background:#7EC0F0; }
-  .btn-approve { background:var(--green); color:#0A0A0A; }
+  .btn-approve { background:var(--green); color:#0B1929; }
   .btn-approve:hover { background:#6EE89A; }
   .btn-reject { background:none; color:var(--red); border:1.5px solid rgba(224,82,82,0.4); }
   .btn-reject:hover { background:rgba(224,82,82,0.1); }
   .btn-ghost { background:none; color:#ccc; border:1.5px solid var(--border); }
   .btn-ghost:hover { border-color:#888; color:#fff; }
   .btn-danger { background:none; color:var(--red); border:1.5px solid rgba(224,82,82,0.4); }
-  .btn-danger:hover { background:var(--red); color:#0A0A0A; }
+  .btn-danger:hover { background:var(--red); color:#0B1929; }
   .btn:disabled { opacity:0.5; cursor:not-allowed; }
 
   .status-pill { font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:10px; text-transform:uppercase; white-space:nowrap; }
-  .status-pending { background:rgba(201,168,76,0.15); color:var(--gold); }
+  .status-pending { background:rgba(253,106,3,0.15); color:var(--gold); }
   .status-verified, .status-approved, .status-confirmed, .status-paid, .status-completed { background:rgba(74,222,128,0.13); color:var(--green); }
   .status-rejected, .status-failed, .status-cancelled_by_parent, .status-cancelled_by_coach { background:rgba(224,82,82,0.13); color:var(--red); }
   .status-suspended, .status-no_show, .status-refunded { background:rgba(94,168,224,0.13); color:var(--blue); }

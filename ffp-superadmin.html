@@ -7,33 +7,33 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>One Sport — Superadmin</title>
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/os-fonts.css">
 <style>
-:root{--os-blue:#1565C0;--gold-l:#388E3C;--bg:#FFFFFF;--bg2:#F5F7FA;--bg3:#EAEDF2;--text:#0D1B3E;--muted:#64748B;--border:rgba(0,0,0,.1);--red:#E24B4A;--green:#4BC88A;--blue:#60A8D0}
+:root{--os-blue:#2E86F0;--gold-l:#388E3C;--bg:#FFFFFF;--bg2:#F5F7FA;--bg3:#EAEDF2;--text:#0B1929;--muted:#64748B;--border:rgba(0,0,0,.1);--red:#E24B4A;--green:#4BC88A;--blue:#60A8D0}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:var(--bg);color:var(--text)}
 /* LOGIN */
-.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(21,101,192,.04),transparent 60%)}
-.login-card{background:var(--bg2);border:1px solid rgba(21,101,192,.4);border-radius:16px;padding:40px;width:min(400px,92vw);text-align:center}
-.inp{width:100%;background:#111;border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:12px 14px;color:var(--text);font-family:'Raleway',sans-serif;font-size:13px;outline:none;margin-bottom:10px;transition:border-color .2s}
-.inp:focus{border-color:rgba(212,175,55,.5)}
-.btn-gold{width:100%;background:linear-gradient(135deg,#0D1B3E,#1565C0);color:#000;border:none;border-radius:8px;padding:13px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .25s}
-.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,175,55,.3)}
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(46,134,240,.04),transparent 60%)}
+.login-card{background:var(--bg2);border:1px solid rgba(46,134,240,.4);border-radius:16px;padding:40px;width:min(400px,92vw);text-align:center}
+.inp{width:100%;background:#13273D;border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:12px 14px;color:var(--text);font-family:'Raleway',sans-serif;font-size:13px;outline:none;margin-bottom:10px;transition:border-color .2s}
+.inp:focus{border-color:rgba(253,106,3,.5)}
+.btn-gold{width:100%;background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:13px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .25s}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(253,106,3,.3)}
 /* LAYOUT */
 .app{display:none;min-height:100vh}
 .sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50}
 .sidebar-logo{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
-.sidebar-brand{font-family:'Montserrat',sans-serif;font-weight:900;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(135deg,#1565C0,#0D1B3E);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sidebar-brand{font-family:'Montserrat',sans-serif;font-weight:900;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .sidebar-sub{font-size:8px;color:var(--red);font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 .nav-items{flex:1;padding:12px 8px;overflow-y:auto}
 .nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px;transition:all .2s;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
-.nav-item:hover{background:rgba(21,101,192,.04);color:var(--text)}
-.nav-item.active{background:rgba(21,101,192,.08);color:var(--gold);border:1px solid rgba(0,0,0,.15)}
+.nav-item:hover{background:rgba(46,134,240,.04);color:var(--text)}
+.nav-item.active{background:rgba(46,134,240,.08);color:var(--gold);border:1px solid rgba(0,0,0,.15)}
 .nav-ico{width:20px;text-align:center;font-size:14px}
 .sidebar-footer{padding:12px;border-top:1px solid var(--border)}
 .main{margin-left:220px;padding:24px;min-height:100vh}
 .top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px}
-.page-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;background:linear-gradient(135deg,#1565C0,#0D1B3E);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;text-transform:uppercase}
+.page-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;text-transform:uppercase}
 .live-badge{display:flex;align-items:center;gap:6px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green);background:rgba(75,200,138,.1);border:1px solid rgba(75,200,138,.3);border-radius:5px;padding:4px 10px}
 .dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
@@ -52,12 +52,12 @@ html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:var(--bg)
 table{width:100%;border-collapse:collapse}
 th{padding:10px 14px;text-align:left;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:11px 14px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.03)}
-tr:hover td{background:rgba(212,175,55,.02)}
+tr:hover td{background:rgba(253,106,3,.02)}
 tr:last-child td{border-bottom:none}
 /* BADGES */
 .badge{display:inline-flex;align-items:center;gap:4px;border-radius:5px;padding:2px 8px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
 .badge-green{background:rgba(75,200,138,.12);color:var(--green);border:1px solid rgba(75,200,138,.3)}
-.badge-gold{background:rgba(212,175,55,.12);color:var(--gold);border:1px solid rgba(21,101,192,.4)}
+.badge-gold{background:rgba(253,106,3,.12);color:var(--gold);border:1px solid rgba(46,134,240,.4)}
 .badge-red{background:rgba(226,75,74,.12);color:var(--red);border:1px solid rgba(226,75,74,.3)}
 .badge-blue{background:rgba(96,168,208,.12);color:var(--blue);border:1px solid rgba(96,168,208,.3)}
 .badge-gray{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid rgba(255,255,255,.1)}
@@ -65,25 +65,25 @@ tr:last-child td{border-bottom:none}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .form-group{display:flex;flex-direction:column;gap:5px}
 .form-label{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.form-input{background:#111;border:1px solid rgba(0,0,0,.15);border-radius:7px;padding:9px 12px;color:var(--text);font-size:12px;outline:none;transition:border-color .2s}
-.form-input:focus{border-color:rgba(212,175,55,.5)}
+.form-input{background:#13273D;border:1px solid rgba(0,0,0,.15);border-radius:7px;padding:9px 12px;color:var(--text);font-size:12px;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:rgba(253,106,3,.5)}
 .btn-sm{padding:6px 12px;border:none;border-radius:6px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;transition:all .2s}
-.btn-primary{background:linear-gradient(135deg,#0D1B3E,#1565C0);color:#000}
+.btn-primary{background:#FD6A03;color:#0B1929}
 .btn-danger{background:rgba(226,75,74,.15);color:var(--red);border:1px solid rgba(226,75,74,.3)}
 .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
 /* SEARCH */
 .search-bar{display:flex;gap:8px;align-items:center}
-.search-inp{background:#111;border:1px solid var(--border);border-radius:7px;padding:7px 12px;color:var(--text);font-size:12px;outline:none;min-width:200px}
-.search-inp:focus{border-color:rgba(212,175,55,.3)}
+.search-inp{background:#13273D;border:1px solid var(--border);border-radius:7px;padding:7px 12px;color:var(--text);font-size:12px;outline:none;min-width:200px}
+.search-inp:focus{border-color:rgba(253,106,3,.3)}
 /* CHART placeholder */
 .chart-bar-wrap{display:flex;align-items:flex-end;gap:4px;height:80px;padding:0 4px}
-.chart-bar{flex:1;background:rgba(212,175,55,.2);border-radius:3px 3px 0 0;transition:all .3s;cursor:pointer;position:relative}
-.chart-bar:hover{background:rgba(212,175,55,.5)}
-.chart-bar .tooltip{display:none;position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#000;color:var(--gold);padding:2px 6px;border-radius:4px;font-size:9px;white-space:nowrap;font-family:'Montserrat',sans-serif;font-weight:700}
+.chart-bar{flex:1;background:rgba(253,106,3,.2);border-radius:3px 3px 0 0;transition:all .3s;cursor:pointer;position:relative}
+.chart-bar:hover{background:rgba(253,106,3,.5)}
+.chart-bar .tooltip{display:none;position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#0B1929;color:var(--gold);padding:2px 6px;border-radius:4px;font-size:9px;white-space:nowrap;font-family:'Montserrat',sans-serif;font-weight:700}
 .chart-bar:hover .tooltip{display:block}
 /* RESPONSIVE */
 @media(max-width:768px){.sidebar{width:60px}.sidebar-brand,.sidebar-sub,.nav-item span{display:none}.main{margin-left:60px}.form-row{grid-template-columns:1fr}}
-::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#F0F4F8}::-webkit-scrollbar-thumb{background:rgba(212,175,55,.2);border-radius:2px}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#F0F4F8}::-webkit-scrollbar-thumb{background:rgba(253,106,3,.2);border-radius:2px}
 .page{display:none}.page.active{display:block}
 </style>
 </head>
@@ -92,8 +92,8 @@ tr:last-child td{border-bottom:none}
 <!-- LOGIN -->
 <div id="login-wrap" class="login-wrap">
   <div class="login-card">
-    <img src="/logo-one-sport-football-white.png" style="height:50px;filter:drop-shadow(0 0 12px rgba(212,175,55,.5));margin-bottom:16px">
-    <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#1565C0;margin-bottom:4px">Superadmin</div>
+    <img src="/logo-one-sport-football-white.png" style="height:50px;filter:drop-shadow(0 0 12px rgba(253,106,3,.5));margin-bottom:16px">
+    <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#2E86F0;margin-bottom:4px">Superadmin</div>
     <div style="font-size:11px;color:#64748B;font-family:Montserrat,sans-serif;margin-bottom:24px;letter-spacing:1px;text-transform:uppercase">Accès restreint — Propriétaire uniquement</div>
     <input class="inp" id="admin-pass" type="password" placeholder="Mot de passe administrateur" autocomplete="current-password">
     <div id="login-err" style="min-height:16px;font-size:11px;margin-bottom:8px"></div>
@@ -107,7 +107,7 @@ tr:last-child td{border-bottom:none}
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <img src="/logo-one-sport-football-white.png" style="height:26px;filter:drop-shadow(0 0 6px rgba(21,101,192,.5))">
+      <img src="/logo-one-sport-football-white.png" style="height:26px;filter:drop-shadow(0 0 6px rgba(46,134,240,.5))">
       <div>
         <div class="sidebar-brand">FFP Admin</div>
         <div class="sidebar-sub">Superadmin</div>
@@ -267,11 +267,11 @@ async function loadDashboard() {
   
   el.innerHTML = `
     <div class="kpi-grid">
-      ${kpi('Clubs actifs', clubs.length, '#D4AF37', '🏟️', '+2 ce mois')}
+      ${kpi('Clubs actifs', clubs.length, '#FD6A03', '🏟️', '+2 ce mois')}
       ${kpi('Coaches', coaches.length, '#4BC88A', '🏅', '')}
       ${kpi('Parents', parents.length, '#A060E0', '🫂', '')}
       ${kpi('Recruteurs', scouts.length, '#60A8D0', '🔍', '')}
-      ${kpi('Profils total', profiles.length, '#FBCB57', '👥', '')}
+      ${kpi('Profils total', profiles.length, '#FF8630', '👥', '')}
       ${kpi('MRR estimé', '–', '#4BC88A', '💶', 'Stripe à config.')}
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
@@ -415,7 +415,7 @@ async function loadStats() {
   
   el.innerHTML = `
     <div class="kpi-grid">
-      ${Object.keys(roles).map(function(r){return kpi(r, roles[r], '#D4AF37', '👤', '');}).join('')}
+      ${Object.keys(roles).map(function(r){return kpi(r, roles[r], '#FD6A03', '👤', '');}).join('')}
       ${kpi('Joueurs total', joueurs.length, '#4BC88A', '⚽', '')}
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
@@ -429,8 +429,8 @@ async function loadStats() {
               +'<span style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">'+r+'</span>'
               +'<span style="font-family:Montserrat,sans-serif;font-size:10px;color:var(--gold)">'+roles[r]+' ('+pct+'%)</span>'
               +'</div>'
-              +'<div style="height:4px;background:#1A1A1A;border-radius:2px">'
-              +'<div style="height:100%;background:linear-gradient(90deg,#D4AF37,#FBCB57);border-radius:2px;width:'+pct+'%"></div>'
+              +'<div style="height:4px;background:#1B3450;border-radius:2px">'
+              +'<div style="height:100%;background:linear-gradient(90deg,#FD6A03,#FF8630);border-radius:2px;width:'+pct+'%"></div>'
               +'</div></div>';
           }).join('')||'<p style="color:var(--muted);font-size:12px">Aucune donnée</p>'}
         </div>

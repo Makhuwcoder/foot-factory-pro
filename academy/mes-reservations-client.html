@@ -5,18 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mes réservations — One Sport Academy</title>
 <meta name="description" content="Consultez vos réservations de coaching privé One Sport Academy." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/os-fonts.css">
 <style>
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-  :root { --black:#0A0A0A; --surface:#111111; --surface2:#181818; --border:#2a2a2a; --text:#EEEEEE; --gold:#C9A84C; --red:#E05252; --green:#4ADE80; --amber:#D4A857; }
-  body { background:var(--black); color:var(--text); font-family:'Barlow',sans-serif; min-height:100vh; }
+  :root { --black:#0B1929; --surface:#13273D; --surface2:#182F48; --border:#28405A; --text:#EEEEEE; --gold:#FD6A03; --red:#E05252; --green:#4ADE80; --amber:#FD6A03; }
+  body { background:var(--black); color:var(--text); font-family:'Raleway',sans-serif; min-height:100vh; }
   a { color:inherit; }
-  h1,h2,h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; }
+  h1,h2,h3 { font-family:'Montserrat',sans-serif; font-weight:700; }
 
   nav { display:flex; align-items:center; justify-content:space-between; padding:16px 32px; border-bottom:1px solid var(--border); }
   .nav-logo img { height:36px; filter:invert(1); }
-  .nav-back { font-family:'Barlow Condensed',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; text-decoration:none; }
+  .nav-back { font-family:'Montserrat',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:#999; text-decoration:none; }
   .nav-back:hover { color:var(--gold); }
 
   .container { max-width:760px; margin:0 auto; padding:40px 20px 90px; }
@@ -27,12 +26,12 @@
   .auth-wrapper h1 { font-size:1.4rem; text-transform:uppercase; margin-bottom:6px; }
   .auth-wrapper p.sub { color:#999; font-size:0.88rem; margin-bottom:26px; }
   .field-group { margin-bottom:14px; }
-  .field-group label { display:block; font-size:0.78rem; color:#999; margin-bottom:5px; font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.04em; }
-  .field-group input { width:100%; padding:11px 12px; background:var(--surface2); border:1px solid var(--border); border-radius:4px; color:var(--text); font-family:'Barlow',sans-serif; font-size:0.9rem; }
-  .btn { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.84rem; letter-spacing:0.05em; text-transform:uppercase; padding:12px 22px; border-radius:3px; cursor:pointer; border:none; text-decoration:none; display:inline-block; width:100%; text-align:center; }
-  .btn-primary { background:var(--gold); color:#0A0A0A; }
-  .btn-primary:hover { background:#DDBC5C; }
-  .link-btn { background:none; border:none; color:#999; font-size:0.82rem; cursor:pointer; text-decoration:underline; padding:0; font-family:'Barlow',sans-serif; }
+  .field-group label { display:block; font-size:0.78rem; color:#999; margin-bottom:5px; font-family:'Montserrat',sans-serif; text-transform:uppercase; letter-spacing:0.04em; }
+  .field-group input { width:100%; padding:11px 12px; background:var(--surface2); border:1px solid var(--border); border-radius:4px; color:var(--text); font-family:'Raleway',sans-serif; font-size:0.9rem; }
+  .btn { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.84rem; letter-spacing:0.05em; text-transform:uppercase; padding:12px 22px; border-radius:3px; cursor:pointer; border:none; text-decoration:none; display:inline-block; width:100%; text-align:center; }
+  .btn-primary { background:var(--gold); color:#0B1929; }
+  .btn-primary:hover { background:#FF8630; }
+  .link-btn { background:none; border:none; color:#999; font-size:0.82rem; cursor:pointer; text-decoration:underline; padding:0; font-family:'Raleway',sans-serif; }
   .msg { margin-top:14px; font-size:0.85rem; }
   .msg.error { color:#F5A3A3; }
   .msg.ok { color:var(--green); }
@@ -40,54 +39,54 @@
   .top-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; flex-wrap:wrap; gap:10px; }
   .top-header h1 { font-size:1.3rem; text-transform:uppercase; }
   .top-header .user-chip { font-size:0.82rem; color:#999; }
-  .top-header .logout { font-size:0.78rem; color:#999; background:none; border:1px solid var(--border); border-radius:4px; padding:6px 12px; cursor:pointer; font-family:'Barlow',sans-serif; }
+  .top-header .logout { font-size:0.78rem; color:#999; background:none; border:1px solid var(--border); border-radius:4px; padding:6px 12px; cursor:pointer; font-family:'Raleway',sans-serif; }
   .top-header .logout:hover { border-color:var(--gold); color:var(--gold); }
   .notif-wrap { position:relative; }
   .notif-bell { background:none; border:none; color:var(--text); font-size:1.1rem; cursor:pointer; position:relative; padding:4px; }
-  .notif-badge { position:absolute; top:-2px; right:-2px; background:var(--gold); color:#0A0A0A; font-size:0.6rem; font-weight:800; border-radius:9px; min-width:16px; height:16px; display:flex; align-items:center; justify-content:center; padding:0 3px; font-family:'Barlow Condensed',sans-serif; }
+  .notif-badge { position:absolute; top:-2px; right:-2px; background:var(--gold); color:#0B1929; font-size:0.6rem; font-weight:800; border-radius:9px; min-width:16px; height:16px; display:flex; align-items:center; justify-content:center; padding:0 3px; font-family:'Montserrat',sans-serif; }
   .notif-dropdown { display:none; position:absolute; top:34px; right:0; width:300px; max-height:380px; overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,0.4); z-index:100; }
   .notif-dropdown.open { display:block; }
   .notif-item { padding:12px 16px; border-bottom:1px solid var(--border); font-size:0.82rem; color:var(--text); }
   .notif-item:last-child { border-bottom:none; }
-  .notif-item.unread { background:rgba(201,168,76,0.08); }
+  .notif-item.unread { background:rgba(253,106,3,0.08); }
   .notif-time { font-size:0.7rem; color:#777; margin-top:3px; }
   .notif-empty { padding:24px 16px; text-align:center; color:#777; font-size:0.84rem; }
 
-  .section-title { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; color:#777; margin:26px 0 12px; }
+  .section-title { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em; color:#777; margin:26px 0 12px; }
 
   .empty-state { text-align:center; padding:36px 20px; color:#777; font-size:0.9rem; }
 
   .booking-row { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:18px 20px; display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:16px; flex-wrap:wrap; }
   .booking-left { display:flex; align-items:center; gap:14px; }
   .booking-date-box { width:54px; height:54px; border-radius:6px; background:var(--surface2); flex-shrink:0; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid var(--border); }
-  .booking-date-box .day { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:1.15rem; color:var(--text); line-height:1; }
+  .booking-date-box .day { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.15rem; color:var(--text); line-height:1; }
   .booking-date-box .month { font-size:0.62rem; color:#999; text-transform:uppercase; }
-  .booking-title { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.95rem; }
+  .booking-title { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.95rem; }
   .booking-meta { font-size:0.8rem; color:#999; margin-top:3px; }
   .booking-right { display:flex; align-items:center; gap:16px; }
-  .booking-amount { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:1rem; text-align:right; }
+  .booking-amount { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1rem; text-align:right; }
   .booking-amount .sub { font-size:0.7rem; color:#777; font-weight:400; display:block; text-transform:none; letter-spacing:0; }
-  .status-pill { font-size:0.72rem; font-weight:600; padding:4px 11px; border-radius:11px; white-space:nowrap; font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.03em; }
+  .status-pill { font-size:0.72rem; font-weight:600; padding:4px 11px; border-radius:11px; white-space:nowrap; font-family:'Montserrat',sans-serif; text-transform:uppercase; letter-spacing:0.03em; }
   .status-confirmed { background:rgba(74,222,128,0.12); color:var(--green); }
   .status-completed { background:var(--surface2); color:#999; }
   .status-cancelled { background:rgba(224,82,82,0.12); color:var(--red); }
-  .status-noshow { background:rgba(212,168,87,0.12); color:var(--amber); }
-  .btn-cancel { font-size:0.74rem; font-family:'Barlow Condensed',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; color:#999; background:none; border:1px solid var(--border); border-radius:4px; padding:6px 12px; cursor:pointer; margin-top:6px; }
+  .status-noshow { background:rgba(253,106,3,0.12); color:var(--amber); }
+  .btn-cancel { font-size:0.74rem; font-family:'Montserrat',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; color:#999; background:none; border:1px solid var(--border); border-radius:4px; padding:6px 12px; cursor:pointer; margin-top:6px; }
   .btn-cancel:hover { border-color:var(--red); color:var(--red); }
   .btn-cancel:disabled { opacity:0.5; cursor:not-allowed; }
   .cancel-msg { font-size:0.76rem; margin-top:6px; }
   .cancel-msg.ok { color:var(--green); }
   .cancel-msg.error { color:#F5A3A3; }
 
-  .btn-review { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.03em; color:var(--gold); background:none; border:1px solid var(--gold); border-radius:4px; padding:6px 12px; cursor:pointer; margin-top:8px; }
-  .btn-review:hover { background:rgba(201,168,76,0.1); }
+  .btn-review { font-family:'Montserrat',sans-serif; font-weight:600; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.03em; color:var(--gold); background:none; border:1px solid var(--gold); border-radius:4px; padding:6px 12px; cursor:pointer; margin-top:8px; }
+  .btn-review:hover { background:rgba(253,106,3,0.1); }
   .review-form { margin-top:10px; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:14px; max-width:340px; }
   .star-picker { font-size:1.4rem; letter-spacing:4px; margin-bottom:10px; }
   .star-choice { color:#444; cursor:pointer; transition:color 0.15s; }
   .star-choice.selected { color:var(--gold); }
-  .review-form textarea { width:100%; min-height:60px; background:var(--surface); border:1px solid var(--border); border-radius:4px; color:var(--text); font-family:'Barlow',sans-serif; font-size:0.85rem; padding:8px; resize:vertical; margin-bottom:10px; }
-  .btn-primary-sm { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; background:var(--gold); color:#0A0A0A; border:none; border-radius:4px; padding:8px 16px; cursor:pointer; }
-  .btn-primary-sm:hover { background:#DDBC5C; }
+  .review-form textarea { width:100%; min-height:60px; background:var(--surface); border:1px solid var(--border); border-radius:4px; color:var(--text); font-family:'Raleway',sans-serif; font-size:0.85rem; padding:8px; resize:vertical; margin-bottom:10px; }
+  .btn-primary-sm { font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; background:var(--gold); color:#0B1929; border:none; border-radius:4px; padding:8px 16px; cursor:pointer; }
+  .btn-primary-sm:hover { background:#FF8630; }
   .btn-primary-sm:disabled { background:#444; color:#888; cursor:not-allowed; }
   .review-display { margin-top:8px; }
   .review-display .stars-shown { color:var(--gold); font-size:0.95rem; letter-spacing:2px; }
