@@ -8,4 +8,4 @@
 
 Fichiers communs : `os-theme.css` (styles), `os-shell.js` (en-tête, pied de page, langue), `os-i18n.js` (textes traduits).
 Nouvelle page publique : charger `os-theme.css`, puis `os-i18n.js` et `os-shell.js` juste après `<body>`, et marquer les textes `data-t`.
-À chaque mise en ligne : augmenter `CACHE_NAME` dans `ffp-sw.js`.
+À chaque mise en ligne : augmenter `?v=` des liens vers `os-theme.css` et `os-fonts.css` s’ils ont changé, et `CACHE_NAME` dans `ffp-sw.js`.
