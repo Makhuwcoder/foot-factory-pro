@@ -37,6 +37,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>L’appareil photo sert uniquement à scanner votre carte bancaire au moment du paiement.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Votre position sert uniquement à trouver les coachs proches de vous. Elle n’est pas enregistrée.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -1,4 +1,4 @@
-import L from 'leaflet';
+import { createFinder } from './finder.js';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { live, db } from './api.js';
 import { demo } from './demo.js';
@@ -8,11 +8,10 @@ const NATIVE = Capacitor.isNativePlatform();
 const api = DEMO ? demo : live;
 const SITE = 'https://www.onesport.fr';
 const STRIPE_PK = 'pk_live_51NIpIDFrZ51E91QlnREDH6F18d0S02ZO5QL9NnXQiwLOBDcEhxbzZJoSJSDByxpdz7mfWY7LEZDzRaSxnbWSiXsz00K7MCvKRK';
-const Stripe = registerPlugin('Stripe'), Browser = registerPlugin('Browser'), App = registerPlugin('App');
-const PARIS = [48.8566, 2.3522];
+const Stripe = registerPlugin('Stripe'), Browser = registerPlugin('Browser'), App = registerPlugin('App'), Geo = registerPlugin('Geolocation');
 
 // ───────── état ─────────
-const st = { session: null, coach: null, space: 'famille', tab: 'trouver', stack: [], sessions: null, q: '', disc: '', map: false, book: null, bookings: null, seg: 'avenir', notifs: [], mySessions: null, slotSession: null, after: null };
+const st = { session: null, coach: null, space: 'famille', tab: 'trouver', stack: [], find: {}, book: null, bookings: null, seg: 'avenir', notifs: [], mySessions: null, slotSession: null, after: null };
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view'), bar = $('#bar'), tabs = $('#tabs'), dlg = $('#dlg');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -54,7 +53,7 @@ function ask(title, body, yes, danger) {
 
 // ───────── navigation ─────────
 const TABS = { famille: [['trouver', 'Trouver'], ['seances', 'Séances'], ['compte', 'Compte']], coach: [['seances', 'Séances'], ['creneaux', 'Créneaux'], ['compte', 'Compte']] };
-let ticket = 0, mapObj = null;
+let ticket = 0, finder = null;
 function go(name, arg) { st.stack.push([name, arg]); draw(); }
 function back() { if (dlg.open) return dlg.close(); if (st.stack.length) { st.stack.pop(); draw(); return true; } if (st.tab !== TABS[st.space][0][0]) { setTab(TABS[st.space][0][0]); return true; } return false; }
 function setTab(t) { st.tab = t; st.stack = []; st.seg = 'avenir'; draw(); }
@@ -65,7 +64,7 @@ function chrome(title) {
 }
 async function draw() {
   const me = ++ticket, top = st.stack[st.stack.length - 1], name = top ? top[0] : (st.space === 'coach' ? 'coach_' : '') + st.tab, s = SCREENS[name];
-  if (mapObj) { mapObj.remove(); mapObj = null; }
+  if (finder) { finder.destroy(); finder = null; }
   chrome(s.title); view.className = 'v-' + name; view.innerHTML = load; scrollTo(0, 0);
   try { const html = await s.html(top && top[1]); if (me !== ticket) return; view.innerHTML = html; if (s.after) s.after(top && top[1]); }
   catch (e) { console.error(e); if (me === ticket) view.innerHTML = empty('Impossible d’afficher cette page', esc(human(e)), '<button class="btn b1" data-a="retry">Réessayer</button>'); }
@@ -73,32 +72,19 @@ async function draw() {
 const needLogin = txt => empty('Connectez-vous', txt, '<button class="btn b1" data-a="login">Se connecter ou créer un compte</button>');
 
 // ───────── écrans famille ─────────
-function coachesOf(rows) { const m = new Map(); rows.forEach(r => { const c = r.academy_coaches; if (!c) return; if (!m.has(c.id)) m.set(c.id, { ...c, ses: [] }); m.get(c.id).ses.push(r); }); return [...m.values()]; }
-const discs = c => [...new Set([...(c.disciplines || []), ...c.ses.map(s => s.discipline)].filter(Boolean))];
-function found() { const q = fold(st.q).split(/\s+/).filter(Boolean); return coachesOf(st.sessions).filter(c => (!st.disc || discs(c).includes(st.disc)) && q.every(w => fold([c.display_name, ...discs(c), ...c.ses.map(s => s.location_label + ' ' + s.title)].join(' ')).includes(w))); }
-const card = c => `<button class="card coach" data-a="coach" data-v="${esc(c.id)}">${photo(c)}<span class="tx"><b>${esc(c.display_name)}</b><span class="or">${esc(discs(c).join(', '))}</span><span class="pl">${ic('lieu')}${esc([...new Set(c.ses.map(s => s.location_label).filter(Boolean))].join(', '))}</span><span class="ft">${c.total_reviews ? `${stars(c.average_rating)} ${String(c.average_rating).replace('.', ',')} (${c.total_reviews} avis)` : 'Pas encore d’avis'}<strong>dès ${eur(Math.min(...c.ses.map(minPrice)))}</strong></span></span></button>`;
-function results() {
-  const l = found(), box = $('#res'); if (!box) return;
-  if (mapObj) { mapObj.remove(); mapObj = null; }
-  if (!l.length) { box.innerHTML = empty('Aucun coach trouvé', 'Essayez une autre discipline ou un autre arrondissement.', '<button class="btn b2" data-a="clear">Effacer la recherche</button>'); return; }
-  if (!st.map) { box.innerHTML = `<p class="cnt">${plural(l.length, 'coach')}</p>` + l.map(card).join(''); return; }
-  box.innerHTML = '<div id="map" aria-label="Carte des coachs"></div><p class="hint">Touchez un point pour voir le coach.</p><div id="pick"></div>';
-  mapObj = L.map('map').setView(PARIS, 11);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(mapObj);
-  const pts = []; l.forEach(c => c.ses.forEach(s => { if (s.location_lat == null) return; pts.push([s.location_lat, s.location_lng]); L.marker([s.location_lat, s.location_lng], { title: c.display_name, icon: L.divIcon({ className: 'pin', iconSize: [30, 30] }) }).addTo(mapObj).on('click', () => { $('#pick').innerHTML = card(c); $('#pick').scrollIntoView({ block: 'nearest' }); }); }));
-  if (pts.length) mapObj.fitBounds(pts, { padding: [40, 40], maxZoom: 13 });
-}
 const SCREENS = {
   trouver: {
     title: 'Trouver un coach',
-    async html() {
-      st.sessions = await api.sessions();
-      if (!st.sessions.length) return empty('L’ouverture commence à Paris', 'Les premiers coachs sont en cours de vérification. Laissez votre e-mail pour être prévenu dès qu’un coach est disponible.', `<form data-f="wait">${field('we', 'E-mail', 'email', 'autocomplete="email" required')}<button class="btn b1">Me prévenir</button></form>`);
-      const d = [...new Set(coachesOf(st.sessions).flatMap(discs))].sort((a, b) => a.localeCompare(b));
-      return `<div class="find"><label class="sr" for="q">Rechercher</label><input class="in" id="q" type="search" placeholder="Discipline, coach, arrondissement" value="${esc(st.q)}"><button class="btn b2 sq" data-a="map" aria-label="${st.map ? 'Voir la liste' : 'Voir la carte'}">${ic(st.map ? 'liste' : 'carte')}</button></div>
-        <div class="chips">${['', ...d].map(x => `<button class="chip" data-a="disc" data-v="${esc(x)}" aria-pressed="${st.disc === x}">${esc(x) || 'Toutes'}</button>`).join('')}</div><div id="res"></div>`;
-    },
-    after() { results(); }
+    html: () => '<div id="find">' + load + '</div>',
+    after() {
+      const z = document.createElement('div');
+      z.innerHTML = empty('L’ouverture commence à Paris', 'Les premiers coachs sont en cours de vérification. Laissez votre e-mail pour être prévenu dès qu’un coach est disponible.', `<form data-f="wait">${field('we', 'E-mail', 'email', 'autocomplete="email" required')}<button class="btn b1">Me prévenir</button></form>`);
+      finder = createFinder($('#find'), {
+        memory: st.find, zero: z, load: () => api.search(), open: c => go('coach', c.id),
+        locate: NATIVE ? async () => { const p = await Geo.getCurrentPosition({ enableHighAccuracy: false, timeout: 12000, maximumAge: 3e5 }); return [p.coords.latitude, p.coords.longitude]; } : undefined,
+        onState: e => { if (e === 'erreur') view.innerHTML = empty('Recherche momentanément indisponible', 'Vérifiez votre connexion, puis réessayez dans quelques minutes.', '<button class="btn b1" data-a="retry">Réessayer</button>'); }
+      });
+    }
   },
   coach: {
     title: 'Profil du coach',
@@ -264,7 +250,6 @@ const mail = (sub, body) => location.href = 'mailto:contact@onesport.fr?subject=
 const ACT = {
   back, retry: draw, tab: v => setTab(v), notifs: () => go('notifs'), login: () => go('connexion'), url: v => openUrl(SITE + v), mail: v => mail(v),
   auth: v => { st.stack[st.stack.length - 1][1] = v; draw(); }, seg: v => { st.seg = v; draw(); }, space: v => { st.space = v; setTab(v === 'coach' ? 'seances' : 'trouver'); },
-  disc: v => { st.disc = v; document.querySelectorAll('[data-a=disc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); results(); }, map: () => { st.map = !st.map; draw(); }, clear: () => { st.q = st.disc = ''; draw(); },
   coach: v => go('coach', v), report: v => mail('Signalement', 'Profil concerné : ' + v + '\n\nDécrivez le problème :\n'),
   book: v => { const s = st.cur.sessions.find(s => s.id === v); st.book = { c: st.cur, s, n: s.min_participants || 1, slot: null }; go('reserver'); },
   bday: v => { st.book.day = v; st.book.slot = null; bookForm(); }, bslot: v => { st.book.slot = st.book.slots.find(s => s.id === v); bookForm(); }, bn: v => { st.book.n += +v; bookForm(); }, bgo: (v, b) => startPay(b), paynow: (v, b) => payNow(b),
@@ -281,7 +266,7 @@ const ACT = {
   async forgot() { const e = $('#em'); if (!e.value || !e.checkValidity()) { $('.msg').textContent = 'Indiquez d’abord votre e-mail.'; return e.focus(); } try { await api.forgot(e.value.trim()); toast('Si un compte existe, un e-mail vient de partir.'); } catch (x) { $('.msg').textContent = human(x); } }
 };
 const FORM = {
-  async wait() { await api.waitlist($('#we').value.trim()); view.innerHTML = empty('C’est noté', 'Vous recevrez un e-mail dès qu’un coach est disponible à Paris.'); },
+  async wait() { await api.waitlist($('#we').value.trim()); $('#we').closest('.empty').outerHTML = empty('C’est noté', 'Vous recevrez un e-mail dès qu’un coach est disponible à Paris.'); },
   async login() { await logged(await api.signIn($('#em').value.trim(), $('#pw').value)); },
   async signup() { const e = $('#em').value.trim(), s = await api.signUp($('#pr').value.trim(), $('#no').value.trim(), e, $('#pw').value); if (s) return logged(s); st.stack[st.stack.length - 1][1] = ''; await draw(); $('#em').value = e; toast('Confirmez votre e-mail avec le lien reçu, puis connectez-vous.'); },
   async newpw() { await api.setPassword($('#np').value); toast('Mot de passe enregistré.'); setTab('trouver'); },
@@ -293,7 +278,6 @@ const FORM = {
   }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACT[b.dataset.a](b.dataset.v, b); });
-document.addEventListener('input', e => { if (e.target.id === 'q') { st.q = e.target.value; results(); } });
 document.addEventListener('submit', async e => {
   const f = e.target; if (!f.dataset.f) return; e.preventDefault();
   const b = $('button:not([type=button])', f), m = $('.msg', f); b.disabled = true; if (m) m.textContent = '';
@@ -313,6 +297,7 @@ document.addEventListener('submit', async e => {
   }
   chrome('One Coach'); view.innerHTML = load;
   try { await useSession(await api.session()); } catch (e) { console.error(e); }
-  if (reset && st.session) st.stack = [['motdepasse']]; else if (st.coach) { st.space = 'coach'; st.tab = 'seances'; }
+  if (reset && st.session) st.stack = [['motdepasse']]; else if (st.coach && !new URLSearchParams(location.search).has('coach')) { st.space = 'coach'; st.tab = 'seances'; }
+  const lien = new URLSearchParams(location.search).get('coach'); if (lien && st.space === 'famille') st.stack = [['coach', lien]];
   draw();
 })();

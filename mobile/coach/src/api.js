@@ -38,6 +38,11 @@ export const live = {
       .select('*, academy_coaches(id, display_name, photo_url, bio, disciplines, average_rating, total_reviews, academy_academies(academy_name))')
       .eq('is_active', true).limit(200)) || [];
   },
+  // Séances ouvertes et créneaux libres des 30 prochains jours, pour la carte et les filtres.
+  async search() {
+    const now = new Date(), [rows, free] = await Promise.all([this.sessions(), db.from('academy_availabilities').select('id, session_id, start_time').eq('is_booked', false).gte('start_time', now.toISOString()).lte('start_time', new Date(+now + 30 * 864e5).toISOString()).order('start_time').limit(1000)]);
+    return { rows, slots: free.data || [] };
+  },
   async coach(id) {
     const c = ok(await db.from('academy_coaches')
       .select('id, display_name, bio, sport_cv, photo_url, disciplines, average_rating, total_reviews, is_active, documents_status, academy_academies(id, academy_name, verification_status, is_active)')

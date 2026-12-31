@@ -11,8 +11,7 @@
 <link rel="manifest" href="/ffp-manifest.json">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/os-theme.css?v=52">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="/academy/coach-finder.css?v=53">
 <style>
 .checks4{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;font-family:var(--display);font-weight:600;font-size:15px}
 .checks4 li::before{content:'';display:inline-block;width:11px;height:6px;border:solid var(--orange);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-3px);margin-inline-end:10px}
@@ -22,16 +21,8 @@
 .path .btn{margin-top:26px}
 .waitlist-panel{display:none;margin-top:24px}.waitlist-panel.active{display:block}
 .waitlist-form{display:flex;gap:12px;max-width:560px;margin-top:14px}.waitlist-form .in{margin:0}.waitlist-form .btn{white-space:nowrap}
-.coach-card{flex:0 0 270px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;opacity:0;transition:opacity .4s}
-.coach-card.shown{opacity:1}.coach-card:hover,.coach-card.highlighted{border-color:var(--orange)}
-.coach-card-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.coach-card-photo,.coach-popup img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--bg-2);flex-shrink:0}
-.coach-card-name,.coach-popup-name{font:800 16px var(--display)}
-.coach-card-academy{font-size:14px;color:var(--ink-2)}
-.coach-card-disc,.coach-popup-disc{font-size:14px;font-weight:600;color:var(--orange-ink)}
-.coach-card-bio{font-size:14.5px;color:var(--ink-2);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.coach-popup{display:flex;gap:10px}.coach-popup a{color:var(--orange-ink);font-weight:700}
-.coach-filter-count{margin-inline-start:5px;opacity:.75}
+.demo-note{background:var(--orange-soft);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-weight:600}
+#finder{margin-top:8px}
 @media(max-width:680px){.why{grid-template-columns:1fr}.waitlist-form{flex-direction:column}}
 </style>
 </head>
@@ -50,13 +41,10 @@
   <h2 id="findTitle" data-t>Bientôt près de chez vous</h2><h2 id="findTitleLive" hidden data-t>Les coachs disponibles</h2>
   <div class="chips" style="margin-top:24px"><button class="chip active" id="tab-parent" onclick="showWaitlist('parent')" data-t>Je cherche un coach</button><button class="chip" id="tab-coach" onclick="showWaitlist('coach')" data-t>Je suis coach</button></div>
   <div class="waitlist-panel active" id="panel-parent">
-    <div id="coachMapWrapper" style="display:none">
-      <div id="coachFilterBar" class="chips" style="display:none"></div>
-      <div id="coachMap" class="map"></div>
-      <div id="coachCardsTrack" class="track"></div>
-    </div>
+    <p class="demo-note" id="demoNote" hidden data-t>Démonstration : coachs, prix et avis fictifs.</p>
+    <div id="finder"></div>
     <div id="noCoachYet">
-      <p data-t>Laissez votre e-mail pour être prévenu dès qu'un coach est disponible près de chez vous.</p>
+      <p id="zeroText" data-t>Laissez votre e-mail pour être prévenu dès qu'un coach est disponible près de chez vous.</p>
       <form class="waitlist-form" onsubmit="submitWaitlist(event,'parent')"><input class="in" type="email" placeholder="votre@email.com" aria-label="E-mail" required><button class="btn btn-p" type="submit" data-t>Me prévenir</button></form>
       <div class="msg" id="msg-parent" role="status"></div>
     </div>
@@ -79,7 +67,7 @@
   <h2 data-t>Comment ça marche</h2>
   <div class="grid g2">
     <div class="card path"><h3 data-t>Pour les familles et les joueurs</h3><ol class="steps">
-      <li><b data-t>Cherchez un coach</b><span data-t>Par discipline et par ville.</span></li>
+      <li><b data-t>Cherchez un coach</b><span data-t>Par distance, prix, note et discipline.</span></li>
       <li><b data-t>Réservez un créneau</b><span data-t>En individuel ou en petit groupe.</span></li>
       <li><b data-t>Payez en ligne</b><span data-t>La réservation est confirmée aussitôt.</span></li></ol>
       <a class="btn btn-s btn-sm" href="/academy/mes-reservations-client.html" data-t>Mes réservations</a></div>
@@ -93,187 +81,30 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/ffp-supabase.js"></script>
+<script src="/academy/coach-finder.js?v=53"></script>
 <script>
     if (typeof initSupabase === 'function') { initSupabase(); }
-    loadCoachMap();
-
-    var COACH_MAP = null;
-    var COACH_MARKERS = {};
-    var ALL_COACH_ROWS = [];
-    var CURRENT_DISCIPLINE_FILTER = 'all';
-
-    async function loadCoachMap() {
-      try {
-        if (!FFP_DB) return;
-
-        var { data: rows, error } = await FFP_DB
-          .from('academy_sessions')
-          .select('id, title, discipline, location_label, location_lat, location_lng, coach_id, academy_coaches(id, display_name, photo_url, bio, disciplines, academy_academies(academy_name))')
-          .eq('is_active', true)
-          .not('location_lat', 'is', null)
-          .limit(30);
-
-        if (error || !rows || !rows.length) return; // reste sur le formulaire d'attente
-
-        // Classement par défaut : discipline (alphabétique), puis nom du coach
-        rows.sort(function(a, b) {
-          var da = (a.discipline || '').localeCompare(b.discipline || '');
-          if (da !== 0) return da;
-          var na = (a.academy_coaches && a.academy_coaches.display_name) || '';
-          var nb = (b.academy_coaches && b.academy_coaches.display_name) || '';
-          return na.localeCompare(nb);
-        });
-        ALL_COACH_ROWS = rows;
-
-        document.getElementById('noCoachYet').style.display = 'none';
-        document.getElementById('findTitle').hidden = true; document.getElementById('findTitleLive').hidden = false;
-        var wrapper = document.getElementById('coachMapWrapper');
-        wrapper.style.display = 'block';
-
-        COACH_MAP = L.map('coachMap', { scrollWheelZoom: false }).setView([46.6, 2.4], 6);
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap contributors',
-          maxZoom: 19
-        }).addTo(COACH_MAP);
-
-        buildDisciplineFilterBar(rows);
-        renderCoaches('all');
-      } catch (err) {
-        console.warn('Carte coachs non chargee:', err);
+    // Carte, liste et filtres : module commun avec l'application (source : mobile/coach/src/finder.js).
+    (function () {
+      var demo = /[?&]demo/.test(location.search), LOC = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', it: 'it-IT', ar: 'ar', zh: 'zh-CN' };
+      document.getElementById('demoNote').hidden = !demo;
+      async function load() {
+        if (demo) return CoachFinder.demo();
+        if (!FFP_DB) throw new Error('base indisponible');
+        var now = new Date(), end = new Date(+now + 30 * 864e5);
+        var r = await Promise.all([
+          FFP_DB.from('academy_sessions').select('*, academy_coaches(id, display_name, photo_url, disciplines, average_rating, total_reviews, academy_academies(academy_name))').eq('is_active', true).limit(200),
+          FFP_DB.from('academy_availabilities').select('id, session_id, start_time').eq('is_booked', false).gte('start_time', now.toISOString()).lte('start_time', end.toISOString()).order('start_time').limit(1000)]);
+        if (r[0].error) throw r[0].error;
+        return { rows: r[0].data || [], slots: r[1].data || [] };
       }
-    }
-
-    // Un coach peut proposer plusieurs disciplines (coach.disciplines) même si une session
-    // donnée n'en affiche qu'une (row.discipline) : on prend l'union des deux pour le filtrage,
-    // afin qu'un coach Football+Basketball apparaisse bien dans les deux filtres.
-    function rowDisciplines(row) {
-      var set = {};
-      if (row.discipline) set[row.discipline] = true;
-      var coach = row.academy_coaches;
-      (coach && coach.disciplines || []).forEach(function(d) { if (d) set[d] = true; });
-      return Object.keys(set);
-    }
-
-    // Construit la barre de filtres à partir des disciplines réellement proposées
-    function buildDisciplineFilterBar(rows) {
-      var counts = {};
-      rows.forEach(function(row) {
-        rowDisciplines(row).forEach(function(d) {
-          counts[d] = (counts[d] || 0) + 1;
-        });
+      var finder = CoachFinder.create(document.getElementById('finder'), {
+        load: load, t: OS.t, locale: function () { return LOC[OS.lang()] || 'fr-FR'; }, zero: document.getElementById('noCoachYet'),
+        open: function (c) { location.href = demo ? '/coach-app/?demo=1&coach=' + c.id : '/academy/coach.html?id=' + encodeURIComponent(c.id); },
+        onState: function (e) { document.getElementById('findTitle').hidden = e === 'ok'; document.getElementById('findTitleLive').hidden = e !== 'ok'; }
       });
-      var disciplines = Object.keys(counts).sort(function(a, b) { return a.localeCompare(b); });
-
-      var bar = document.getElementById('coachFilterBar');
-      bar.style.display = 'flex';
-      bar.innerHTML = '';
-
-      var allChip = document.createElement('button');
-      allChip.className = 'coach-filter-chip active';
-      allChip.textContent = OS.t('Toutes les disciplines');
-      allChip.setAttribute('data-filter', 'all');
-      allChip.onclick = function() { selectDisciplineFilter('all'); };
-      bar.appendChild(allChip);
-
-      disciplines.forEach(function(d) {
-        var chip = document.createElement('button');
-        chip.className = 'coach-filter-chip';
-        chip.setAttribute('data-filter', d);
-        chip.innerHTML = escapeHtml(d) + '<span class="coach-filter-count">(' + counts[d] + ')</span>';
-        chip.onclick = function() { selectDisciplineFilter(d); };
-        bar.appendChild(chip);
-      });
-    }
-
-    function selectDisciplineFilter(discipline) {
-      CURRENT_DISCIPLINE_FILTER = discipline;
-      document.querySelectorAll('.coach-filter-chip').forEach(function(c) {
-        c.classList.toggle('active', c.getAttribute('data-filter') === discipline);
-      });
-      renderCoaches(discipline);
-    }
-
-    // (Re)construit marqueurs + cartes pour la discipline sélectionnée ('all' = tout afficher)
-    function renderCoaches(discipline) {
-      // Nettoyage : marqueurs et cartes précédents
-      Object.keys(COACH_MARKERS).forEach(function(id) { COACH_MAP.removeLayer(COACH_MARKERS[id]); });
-      COACH_MARKERS = {};
-      var cardsTrack = document.getElementById('coachCardsTrack');
-      cardsTrack.innerHTML = '';
-
-      var filtered = discipline === 'all' ? ALL_COACH_ROWS : ALL_COACH_ROWS.filter(function(r) { return rowDisciplines(r).indexOf(discipline) >= 0; });
-
-      if (!filtered.length) {
-        cardsTrack.innerHTML = '<p>' + OS.t('Aucun coach pour cette discipline pour le moment.') + '</p>';
-        return;
-      }
-
-      filtered.forEach(function(row, i) {
-        var coach = row.academy_coaches;
-        if (!coach) return;
-        var academyName = coach.academy_academies ? coach.academy_academies.academy_name : '';
-        var photo = coach.photo_url || '';
-        var bio = coach.bio || '';
-
-        // ── Marqueur (icone custom, animation d'apparition en cascade) ──
-        var icon = L.divIcon({
-          className: '',
-          html: '<div class="pin" id="marker-' + row.id + '"></div>',
-          iconSize: [34, 34],
-          iconAnchor: [17, 17]
-        });
-        var marker = L.marker([row.location_lat, row.location_lng], { icon: icon }).addTo(COACH_MAP);
-        marker.bindPopup(
-          '<div class="coach-popup">' +
-            (photo ? '<img src="' + photo + '">' : '') +
-            '<div>' +
-              '<div class="coach-popup-name">' + escapeHtml(coach.display_name) + '</div>' +
-              '<div class="coach-popup-disc">' + escapeHtml((coach.disciplines||[]).join(', ')) + '</div>' +
-              '<a class="coach-popup-link" href="/academy/coach.html?id=' + coach.id + '">' + OS.t('Voir le profil') + '</a>' +
-            '</div>' +
-          '</div>'
-        );
-        COACH_MARKERS[row.id] = marker;
-
-        // ── Carte coach (apparition en cascade synchronisee) ──
-        var card = document.createElement('div');
-        card.className = 'coach-card';
-        card.id = 'card-' + row.id;
-        card.innerHTML =
-          '<div class="coach-card-top">' +
-            (photo ? '<img class="coach-card-photo" src="' + photo + '">' : '<div class="coach-card-photo"></div>') +
-            '<div><div class="coach-card-name">' + escapeHtml(coach.display_name) + '</div><div class="coach-card-academy">' + escapeHtml(academyName) + '</div></div>' +
-          '</div>' +
-          '<div class="coach-card-disc">' + escapeHtml((coach.disciplines||[]).join(' · ')) + ' — ' + escapeHtml(row.location_label || '') + '</div>' +
-          '<div class="coach-card-bio">' + escapeHtml(bio) + '</div>';
-
-        card.addEventListener('click', function() {
-          document.querySelectorAll('.coach-card').forEach(function(c) { c.classList.remove('highlighted'); });
-          card.classList.add('highlighted');
-          COACH_MAP.flyTo([row.location_lat, row.location_lng], 11, { duration: 0.8 });
-          COACH_MARKERS[row.id].openPopup();
-          pulseMarker(row.id);
-        });
-        cardsTrack.appendChild(card);
-
-        // ── Sequencement de l'animation (marqueurs + cartes en cascade) ──
-        setTimeout(function() {
-          var el = document.getElementById('marker-' + row.id);
-          if (el) el.classList.add('dropped');
-          card.classList.add('shown');
-        }, 120 * i);
-      });
-    }
-
-    function pulseMarker(id) {
-      var el = document.getElementById('marker-' + id);
-      if (!el) return;
-      el.classList.remove('pulse');
-      void el.offsetWidth; // reset animation
-      el.classList.add('pulse');
-    }
-
-    function escapeHtml(str) { var d = document.createElement('div'); d.textContent = str ?? ''; return d.innerHTML; }
+      finder.ready.then(function () { document.addEventListener('os:lang', function () { finder.relabel(); }); });
+    })();
 
     function showWaitlist(which) {
       document.getElementById('tab-parent').classList.toggle('active', which === 'parent');
