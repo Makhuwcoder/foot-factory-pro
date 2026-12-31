@@ -12,7 +12,7 @@
 <style>
 :root{--blue:#2E86F0;--navy:#0B1929}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#05070C;color:#F0F0F0}
+html,body{min-height:100vh;font-family:'Archivo',sans-serif;background:#05070C;color:#F0F0F0}
 a{color:inherit}
 .app{display:flex;flex-direction:column;min-height:100vh}
 
@@ -21,14 +21,14 @@ header{background:#0B1929;border-bottom:1px solid rgba(46,134,240,.15);padding:0
 .hdr-logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0}
 .hdr-logo img{height:30px}
 .hdr-title{line-height:1}
-.hdr-title .t1{font-family:Montserrat,sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,var(--blue),var(--navy));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hdr-title .t2{font-size:8px;color:#A060E0;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.hdr-title .t1{font-family:Archivo,sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,var(--blue),var(--navy));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr-title .t2{font-size:8px;color:#A060E0;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 .hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px}
-.hdr-btn{font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;text-decoration:none;border-radius:4px;padding:5px 10px;border:1px solid rgba(255,255,255,.1);color:#888;cursor:pointer;background:none}
+.hdr-btn{font-family:Archivo,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;text-decoration:none;border-radius:4px;padding:5px 10px;border:1px solid rgba(255,255,255,.1);color:#888;cursor:pointer;background:none}
 
 /* Nav tabs */
 .tabs{display:flex;gap:4px;background:#080A10;border-bottom:1px solid rgba(46,134,240,.1);padding:0 16px;overflow-x:auto}
-.tab{padding:13px 16px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#666;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+.tab{padding:13px 16px;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#666;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
 .tab.active{color:var(--blue);border-bottom-color:var(--blue)}
 .tab:hover{color:#aaa}
 
@@ -41,17 +41,17 @@ main{flex:1;padding:24px 16px;max-width:1000px;margin:0 auto;width:100%}
 .profile-card{background:#FD6A03;border-radius:16px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden}
 .profile-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.08),transparent 60%)}
 .profile-row{display:flex;align-items:center;gap:18px;position:relative;z-index:1;flex-wrap:wrap}
-.profile-avatar{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;font-family:Montserrat,sans-serif;color:#fff;flex-shrink:0;border:2px solid rgba(255,255,255,.3)}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;font-family:Archivo,sans-serif;color:#fff;flex-shrink:0;border:2px solid rgba(255,255,255,.3)}
 .profile-info{flex:1;min-width:180px}
-.profile-name{font-family:Montserrat,sans-serif;font-weight:900;font-size:22px;color:#fff}
+.profile-name{font-family:Archivo,sans-serif;font-weight:900;font-size:22px;color:#fff}
 .profile-meta{font-size:12px;color:rgba(255,255,255,.75);margin-top:2px}
 .profile-score{text-align:center}
-.profile-score .num{font-family:Montserrat,sans-serif;font-weight:900;font-size:32px;color:#fff;line-height:1}
+.profile-score .num{font-family:Archivo,sans-serif;font-weight:900;font-size:32px;color:#fff;line-height:1}
 .profile-score .lbl{font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
 
 /* Cards */
 .card{background:#13273D;border:1px solid rgba(46,134,240,.15);border-radius:12px;padding:20px;margin-bottom:16px}
-.card-title{font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title{font-family:Archivo,sans-serif;font-weight:800;font-size:13px;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 
 /* Radar stats */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
@@ -59,7 +59,7 @@ main{flex:1;padding:24px 16px;max-width:1000px;margin:0 auto;width:100%}
 .stat-item .lbl{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
 .stat-item .bar-wrap{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-bottom:4px}
 .stat-item .bar{height:100%;border-radius:3px;transition:width .6s ease}
-.stat-item .val{font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:#fff}
+.stat-item .val{font-family:Archivo,sans-serif;font-weight:800;font-size:13px;color:#fff}
 
 /* Events */
 .event-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)}
@@ -77,8 +77,8 @@ main{flex:1;padding:24px 16px;max-width:1000px;margin:0 auto;width:100%}
 .msg-bubble.me{background:#FD6A03;color:#0B1929;align-self:flex-end;border-bottom-right-radius:3px}
 .msg-meta{font-size:9px;color:#666;margin-top:4px}
 .msg-input-row{display:flex;gap:8px}
-.msg-input{flex:1;background:#111318;border:1px solid rgba(46,134,240,.2);border-radius:8px;padding:11px 14px;color:#fff;font-family:Raleway,sans-serif;font-size:13px;outline:none}
-.msg-send{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:0 18px;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;cursor:pointer;text-transform:uppercase}
+.msg-input{flex:1;background:#111318;border:1px solid rgba(46,134,240,.2);border-radius:8px;padding:11px 14px;color:#fff;font-family:Archivo,sans-serif;font-size:13px;outline:none}
+.msg-send{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:0 18px;font-family:Archivo,sans-serif;font-weight:700;font-size:12px;cursor:pointer;text-transform:uppercase}
 
 .empty-state{text-align:center;padding:40px 20px;color:#666;font-size:13px}
 
@@ -117,7 +117,7 @@ main{flex:1;padding:24px 16px;max-width:1000px;margin:0 auto;width:100%}
       <div class="hdr-title"><div class="t1">One Sport</div><div class="t2">Espace Joueur</div></div>
     </a>
     <div class="hdr-right">
-      <span id="player-name-pill" style="font-size:10px;color:#888;font-family:Montserrat,sans-serif"></span>
+      <span id="player-name-pill" style="font-size:10px;color:#888;font-family:Archivo,sans-serif"></span>
       <button class="hdr-btn" onclick="playerLogout()">Déconnexion ✕</button>
     </div>
   </header>

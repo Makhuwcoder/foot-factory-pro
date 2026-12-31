@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="/os-fonts.css">
 <style>:root{--os-blue:#2E86F0}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;color:#f0f0f0;overflow-x:hidden}
+html,body{min-height:100vh;font-family:'Archivo',sans-serif;background:#0B1929;color:#f0f0f0;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(253,106,3,.07),transparent 60%);z-index:0}
 .header{position:sticky;top:0;z-index:100;background:rgba(11,25,41,.97);border-bottom:1px solid rgba(253,106,3,.15);backdrop-filter:blur(10px);padding:0 20px;display:flex;align-items:center;gap:10px;min-height:52px}
-.logo-txt{font-family:'Montserrat',sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.logo-sub{font-size:8px;color:#4BC88A;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.logo-txt{font-family:'Archivo',sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:8px;color:#4BC88A;font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 .hero{text-align:center;padding:50px 20px 36px;position:relative;z-index:1}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(75,200,138,.1);border:1px solid rgba(75,200,138,.3);border-radius:20px;padding:5px 16px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#4BC88A;margin-bottom:20px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(75,200,138,.1);border:1px solid rgba(75,200,138,.3);border-radius:20px;padding:5px 16px;font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#4BC88A;margin-bottom:20px}
 .dot{width:7px;height:7px;border-radius:50%;background:#4BC88A;box-shadow:0 0 8px #4BC88A;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.4)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1280px;margin:0 auto 50px;padding:0 20px}
@@ -26,21 +26,21 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;background:ra
 .card.recruteur:hover{border-color:rgba(96,168,208,.5);box-shadow:0 16px 50px rgba(96,168,208,.1)}
 .card.directeur:hover{border-color:rgba(75,200,138,.5);box-shadow:0 16px 50px rgba(75,200,138,.1)}
 .avatar{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;border:2px solid rgba(253,106,3,.2)}
-.card-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;margin-bottom:4px;color:#13273D}
-.card-role{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.card-name{font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;margin-bottom:4px;color:#13273D}
+.card-role{font-family:'Archivo',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
 .card-desc{font-size:11px;color:#666;line-height:1.7;margin-bottom:16px}
 .card-features{list-style:none;text-align:left;margin-bottom:20px}
 .card-features li{font-size:11px;color:#999;padding:3px 0;display:flex;align-items:center;gap:6px}
 .card-features li::before{content:'→';color:#2E86F0;font-weight:700}
-.btn{width:100%;padding:11px;border:none;border-radius:8px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:all .25s}
+.btn{width:100%;padding:11px;border:none;border-radius:8px;cursor:pointer;font-family:'Archivo',sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:all .25s}
 .btn-gold{background:#FD6A03;color:#0B1929}
 .btn-purple{background:linear-gradient(135deg,#A060E0,#C080FF);color:#fff}
 .btn-blue{background:linear-gradient(135deg,#4080C0,#60A8D0);color:#fff}
 .btn-green{background:linear-gradient(135deg,#2A9060,#4BC88A);color:#fff}
 .stats{background:#F5F7FA;border-top:1px solid rgba(253,106,3,.1);border-bottom:1px solid rgba(0,0,0,.08);padding:16px 20px;display:flex;justify-content:center;gap:50px;flex-wrap:wrap;margin-bottom:40px}
 .stat{text-align:center}
-.stat-val{font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;color:#2E86F0;display:block}
-.stat-lbl{font-size:9px;color:#666;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.stat-val{font-family:'Archivo',sans-serif;font-weight:900;font-size:22px;color:#2E86F0;display:block}
+.stat-lbl{font-size:9px;color:#666;font-family:'Archivo',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase}
 .warning{background:#F5F7FA;border:1px solid rgba(0,0,0,.1);border-radius:10px;padding:16px 22px;display:inline-block;margin-bottom:20px;font-size:11px;color:#64748B;line-height:1.7;max-width:520px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:500px){.grid{grid-template-columns:1fr}}</style>
@@ -53,15 +53,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;background:ra
     <div><div class="logo-txt">One Sport</div><div class="logo-sub">Espace Démo</div></div>
   </a>
   <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
-    <div style="background:rgba(75,200,138,.1);border:1px solid rgba(75,200,138,.3);border-radius:7px;padding:4px 12px;font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#4BC88A;letter-spacing:1px;text-transform:uppercase">⚡ DÉMO LIVE</div>
-    <a href="ffp-pricing.html" style="background:#FD6A03;color:#0B1929;border-radius:6px;padding:6px 13px;font-family:Montserrat,sans-serif;font-size:10px;font-weight:800;text-decoration:none;text-transform:uppercase">Créer un compte</a>
+    <div style="background:rgba(75,200,138,.1);border:1px solid rgba(75,200,138,.3);border-radius:7px;padding:4px 12px;font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#4BC88A;letter-spacing:1px;text-transform:uppercase">⚡ DÉMO LIVE</div>
+    <a href="ffp-pricing.html" style="background:#FD6A03;color:#0B1929;border-radius:6px;padding:6px 13px;font-family:Archivo,sans-serif;font-size:10px;font-weight:800;text-decoration:none;text-transform:uppercase">Créer un compte</a>
   </div>
 </header>
 
 <div class="hero">
   <div class="badge"><span class="dot"></span>Mode Démo Interactif</div>
-  <h1 style="font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(22px,4vw,40px);background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">One Sport</h1>
-  <p style="font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(46,134,240,.5);margin-bottom:12px">ANALYSER · DÉVELOPPER · PERFORMER</p>
+  <h1 style="font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(22px,4vw,40px);background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">One Sport</h1>
+  <p style="font-family:Archivo,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(46,134,240,.5);margin-bottom:12px">ANALYSER · DÉVELOPPER · PERFORMER</p>
   <p style="font-size:13px;color:#666;max-width:520px;margin:0 auto 40px;line-height:1.9">Choisissez un profil pour explorer la plateforme.<br>Accès direct — aucun compte requis — données fictives.</p>
 </div>
 
@@ -157,8 +157,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;background:ra
   </div>
   <br>
   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    <a href="ffp-pricing.html" style="background:#FD6A03;color:#0B1929;border-radius:8px;padding:12px 24px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none">🚀 Créer mon compte →</a>
-    <a href="ffp-accueil.html" style="background:transparent;color:#666;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:12px 20px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;text-decoration:none">← Retour accueil</a>
+    <a href="ffp-pricing.html" style="background:#FD6A03;color:#0B1929;border-radius:8px;padding:12px 24px;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none">🚀 Créer mon compte →</a>
+    <a href="ffp-accueil.html" style="background:transparent;color:#666;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:12px 20px;font-family:Archivo,sans-serif;font-size:11px;font-weight:600;text-decoration:none">← Retour accueil</a>
   </div>
 </div>
 
@@ -281,7 +281,7 @@ function exitDemo() {
     <button onclick="closeDemoModal()" style="position:absolute;top:12px;right:14px;background:none;border:none;color:#888;font-size:20px;cursor:pointer">✕</button>
     <div style="text-align:center;margin-bottom:20px">
       <img src="/logo-one-sport-football-white.png" style="height:56px;margin-bottom:12px"/>
-      <div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;color:#fff">Espace Démo</div>
+      <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:16px;color:#fff">Espace Démo</div>
       <div id="demo-modal-role" style="font-size:11px;color:#64B5F6;letter-spacing:.15em;text-transform:uppercase;margin-top:4px"></div>
     </div>
     <div style="background:#0B1929;border-radius:8px;padding:14px;margin-bottom:20px">
@@ -297,14 +297,14 @@ function exitDemo() {
     </div>
     <div style="margin-bottom:16px">
       <label style="font-size:11px;color:#888;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Identifiant</label>
-      <input id="demo-modal-input-user" type="text" style="width:100%;background:#13273D;border:1px solid #333;border-radius:6px;padding:10px 12px;color:#fff;font-family:Montserrat,sans-serif;font-size:13px;outline:none;box-sizing:border-box"/>
+      <input id="demo-modal-input-user" type="text" style="width:100%;background:#13273D;border:1px solid #333;border-radius:6px;padding:10px 12px;color:#fff;font-family:Archivo,sans-serif;font-size:13px;outline:none;box-sizing:border-box"/>
     </div>
     <div style="margin-bottom:20px">
       <label style="font-size:11px;color:#888;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Mot de passe</label>
-      <input id="demo-modal-input-pwd" type="password" style="width:100%;background:#13273D;border:1px solid #333;border-radius:6px;padding:10px 12px;color:#fff;font-family:Montserrat,sans-serif;font-size:13px;outline:none;box-sizing:border-box"/>
+      <input id="demo-modal-input-pwd" type="password" style="width:100%;background:#13273D;border:1px solid #333;border-radius:6px;padding:10px 12px;color:#fff;font-family:Archivo,sans-serif;font-size:13px;outline:none;box-sizing:border-box"/>
     </div>
     <div id="demo-modal-error" style="display:none;color:#E57373;font-size:12px;margin-bottom:12px;text-align:center"></div>
-    <button onclick="confirmDemoLogin()" style="width:100%;background:#2E86F0;color:#fff;border:none;border-radius:8px;padding:14px;font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#1976D2'" onmouseout="this.style.background='#2E86F0'">
+    <button onclick="confirmDemoLogin()" style="width:100%;background:#2E86F0;color:#fff;border:none;border-radius:8px;padding:14px;font-family:Archivo,sans-serif;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#1976D2'" onmouseout="this.style.background='#2E86F0'">
       Accéder à la plateforme →
     </button>
     <p style="text-align:center;font-size:10px;color:#555;margin-top:12px">Données fictives · Session 2h · Aucune donnée réelle</p>

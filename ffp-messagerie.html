@@ -11,29 +11,29 @@
 <style>
 :root{--os-blue:#2E86F0;--gl:#FF8630}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:'Raleway',sans-serif;background:#0B1929;color:#F0F0F0;overflow:hidden}
+html,body{height:100%;font-family:'Archivo',sans-serif;background:#0B1929;color:#F0F0F0;overflow:hidden}
 .app{display:flex;flex-direction:column;height:100vh}
 .main{flex:1;display:grid;grid-template-columns:260px 340px 1fr;overflow:hidden;min-height:0}
 /* Sidebar */
 .sidebar{border-right:1px solid rgba(253,106,3,.1);display:flex;flex-direction:column;background:#050402}
 .sidebar-hdr{padding:14px 14px 10px;border-bottom:1px solid rgba(253,106,3,.08)}
-.msg-tab{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;background:transparent;border:none;color:#888;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:all .2s;text-align:left;border-radius:6px;margin-bottom:3px}
+.msg-tab{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;background:transparent;border:none;color:#888;cursor:pointer;font-family:'Archivo',sans-serif;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:all .2s;text-align:left;border-radius:6px;margin-bottom:3px}
 .msg-tab:hover{background:rgba(253,106,3,.05);color:#388E3C}
 .msg-tab.on{background:rgba(46,134,240,.08);color:#2E86F0}
-.compose-btn{width:calc(100% - 28px);margin:0 14px 10px;background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:11px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.compose-btn{width:calc(100% - 28px);margin:0 14px 10px;background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:11px;cursor:pointer;font-family:'Archivo',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px}
 .compose-btn:hover{box-shadow:0 0 18px rgba(46,134,240,.5);transform:translateY(-1px)}
 /* List panel */
 .list-panel{border-right:1px solid rgba(253,106,3,.08);display:flex;flex-direction:column;min-height:0}
 .list-hdr{padding:12px 14px;border-bottom:1px solid rgba(253,106,3,.08);flex-shrink:0}
-.srch{background:#13273D;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:'Raleway',sans-serif;font-size:12px;outline:none;width:100%;transition:border-color .2s}
+.srch{background:#13273D;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:'Archivo',sans-serif;font-size:12px;outline:none;width:100%;transition:border-color .2s}
 .srch:focus{border-color:rgba(253,106,3,.35)}.srch::placeholder{color:#6F849A}
 #msg-list{flex:1;overflow-y:auto}
 /* Read panel */
 .read-panel{overflow-y:auto;min-height:0}
 /* Compose fields */
 .c-field{margin-bottom:12px}
-.c-lbl{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#6F849A;display:block;margin-bottom:5px}
-.c-inp{background:#F5F7FA;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:'Raleway',sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s;line-height:1.5}
+.c-lbl{font-family:'Archivo',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#6F849A;display:block;margin-bottom:5px}
+.c-inp{background:#F5F7FA;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:'Archivo',sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s;line-height:1.5}
 .c-inp:focus{border-color:rgba(46,134,240,.5)}.c-inp option{background:#F5F7FA}
 /* Scrollbar */
 ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(253,106,3,.2);border-radius:2px}
@@ -97,7 +97,7 @@ html,body{height:100%;font-family:'Raleway',sans-serif;background:#0B1929;color:
 })();
 </script>
 <div class="app"><header style="background:rgba(11,25,41,.97);border-bottom:1px solid rgba(253,106,3,.15);padding:0 16px;display:flex;align-items:center;gap:10px;height:52px;flex-shrink:0">
-<a href="ffp-accueil.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0"><img src="/logo-one-sport-football-white.png" style="height:30px;filter:drop-shadow(0 0 6px rgba(46,134,240,.5))"/><div style="line-height:1"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">One Sport</div><div style="font-size:8px;color:#2E86F0;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase">Messagerie</div></div></a><div style="margin-left:auto;display:flex;gap:8px;align-items:center"><div id="session-pill"></div><a href="ffp-coach.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Coach</a><a href="ffp-parents.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Parents</a></div></header><div class="main"><div class="sidebar"><div class="sidebar-hdr"><button class="compose-btn" onclick="showCompose()">✉️ Nouveau message</button><button id="tab-inbox" class="msg-tab on" onclick="renderInbox()" id="tab-inbox"><span style="font-size:16px">📥</span><span style="flex:1">Boîte de réception</span><span id="unread-badge" style="display:none;background:#FD6A03;color:#000;border-radius:50%;min-width:18px;height:18px;font-size:10px;font-family:Montserrat,sans-serif;font-weight:800;align-items:center;justify-content:center;padding:0 3px"></span></button><button id="tab-sent" class="msg-tab" onclick="renderSent()"><span style="font-size:16px">📤</span><span>Envoyés</span></button><button id="tab-compose" class="msg-tab" onclick="showCompose()"><span style="font-size:16px">✏️</span><span>Rédiger</span></button></div><div style="padding:10px 14px;border-bottom:1px solid rgba(253,106,3,.05)"><div style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#6F849A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Accès rapide</div><a href="ffp-coach.html" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;text-decoration:none;color:#888;font-size:11px;transition:all .2s;margin-bottom:3px" onmouseover="this.style.background='rgba(253,106,3,.05)';this.style.color='#FD6A03'" onmouseout="this.style.background='transparent';this.style.color='#888'"><span>🏟️</span>Espace Coach</a><a href="ffp-parents.html" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;text-decoration:none;color:#888;font-size:11px;transition:all .2s;margin-bottom:3px" onmouseover="this.style.background='rgba(253,106,3,.05)';this.style.color='#FD6A03'" onmouseout="this.style.background='transparent';this.style.color='#888'"><span>🫂</span>Espace Parents</a><a href="ffp-vie-club.html" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;text-decoration:none;color:#888;font-size:11px;transition:all .2s" onmouseover="this.style.background='rgba(253,106,3,.05)';this.style.color='#FD6A03'" onmouseout="this.style.background='transparent';this.style.color='#888'"><span>📅</span>Vie du Club</a></div><div style="margin:10px 14px;padding:10px 12px;background:rgba(253,106,3,.04);border:1px solid rgba(253,106,3,.1);border-radius:8px;font-size:10px;color:#666;line-height:1.7"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:9px;color:#2E86F0;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">ℹ️ Partage local</div>Les messages sont partagés via localStorage entre tous les fichiers du même dossier.</div></div><div class="list-panel"><div class="list-hdr"><input class="srch" type="text" placeholder="🔍 Rechercher..." oninput="searchMessages(this.value)"></div><div id="msg-list"></div></div><div class="read-panel" id="read-panel"></div></div></div>
+<a href="ffp-accueil.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0"><img src="/logo-one-sport-football-white.png" style="height:30px;filter:drop-shadow(0 0 6px rgba(46,134,240,.5))"/><div style="line-height:1"><div style="font-family:Archivo,sans-serif;font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">One Sport</div><div style="font-size:8px;color:#2E86F0;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase">Messagerie</div></div></a><div style="margin-left:auto;display:flex;gap:8px;align-items:center"><div id="session-pill"></div><a href="ffp-coach.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Coach</a><a href="ffp-parents.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Parents</a></div></header><div class="main"><div class="sidebar"><div class="sidebar-hdr"><button class="compose-btn" onclick="showCompose()">✉️ Nouveau message</button><button id="tab-inbox" class="msg-tab on" onclick="renderInbox()" id="tab-inbox"><span style="font-size:16px">📥</span><span style="flex:1">Boîte de réception</span><span id="unread-badge" style="display:none;background:#FD6A03;color:#000;border-radius:50%;min-width:18px;height:18px;font-size:10px;font-family:Archivo,sans-serif;font-weight:800;align-items:center;justify-content:center;padding:0 3px"></span></button><button id="tab-sent" class="msg-tab" onclick="renderSent()"><span style="font-size:16px">📤</span><span>Envoyés</span></button><button id="tab-compose" class="msg-tab" onclick="showCompose()"><span style="font-size:16px">✏️</span><span>Rédiger</span></button></div><div style="padding:10px 14px;border-bottom:1px solid rgba(253,106,3,.05)"><div style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#6F849A;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Accès rapide</div><a href="ffp-coach.html" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;text-decoration:none;color:#888;font-size:11px;transition:all .2s;margin-bottom:3px" onmouseover="this.style.background='rgba(253,106,3,.05)';this.style.color='#FD6A03'" onmouseout="this.style.background='transparent';this.style.color='#888'"><span>🏟️</span>Espace Coach</a><a href="ffp-parents.html" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;text-decoration:none;color:#888;font-size:11px;transition:all .2s;margin-bottom:3px" onmouseover="this.style.background='rgba(253,106,3,.05)';this.style.color='#FD6A03'" onmouseout="this.style.background='transparent';this.style.color='#888'"><span>🫂</span>Espace Parents</a><a href="ffp-vie-club.html" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;text-decoration:none;color:#888;font-size:11px;transition:all .2s" onmouseover="this.style.background='rgba(253,106,3,.05)';this.style.color='#FD6A03'" onmouseout="this.style.background='transparent';this.style.color='#888'"><span>📅</span>Vie du Club</a></div><div style="margin:10px 14px;padding:10px 12px;background:rgba(253,106,3,.04);border:1px solid rgba(253,106,3,.1);border-radius:8px;font-size:10px;color:#666;line-height:1.7"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:9px;color:#2E86F0;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">ℹ️ Partage local</div>Les messages sont partagés via localStorage entre tous les fichiers du même dossier.</div></div><div class="list-panel"><div class="list-hdr"><input class="srch" type="text" placeholder="🔍 Rechercher..." oninput="searchMessages(this.value)"></div><div id="msg-list"></div></div><div class="read-panel" id="read-panel"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="ffp-supabase.js"></script>
 <script>
@@ -231,7 +231,7 @@ function renderList(list, emptyMsg){
   if(!list.length){
     el.innerHTML='<div style="text-align:center;padding:40px 20px;color:#6F849A">'
       +'<div style="font-size:32px;margin-bottom:10px">📭</div>'
-      +'<div style="font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">'+emptyMsg+'</div>'
+      +'<div style="font-family:Archivo,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">'+emptyMsg+'</div>'
       +'</div>';
     return;
   }
@@ -248,13 +248,13 @@ function renderList(list, emptyMsg){
       +'<div style="flex:1;min-width:0">'
         +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;gap:8px">'
           +'<div style="font-size:12px;font-weight:'+(unread?'700':'500')+';color:'+(unread?'#F0F0F0':'#888')+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+m.from_name+'</div>'
-          +'<div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif;flex-shrink:0">'+fmtDate(m.ts)+'</div>'
+          +'<div style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif;flex-shrink:0">'+fmtDate(m.ts)+'</div>'
         +'</div>'
         +'<div style="font-size:12px;font-weight:'+(unread?'600':'400')+';color:'+(unread?'#E0E0E0':'#666')+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px">'+m.subject+'</div>'
         +'<div style="display:flex;gap:5px;align-items:center">'
           +(unread?'<div style="width:6px;height:6px;border-radius:50%;background:#FD6A03;flex-shrink:0"></div>':'')
-          +'<span style="font-size:9px;background:'+tag.col+'22;border:1px solid '+tag.col+'44;border-radius:8px;padding:1px 7px;color:'+tag.col+';font-family:Montserrat,sans-serif;font-weight:600">'+tag.label+'</span>'
-          +(m.priority!=='normale'?'<span style="font-size:9px;background:'+pri.bg+';border:1px solid '+pri.col+'33;border-radius:8px;padding:1px 7px;color:'+pri.col+';font-family:Montserrat,sans-serif;font-weight:600">'+pri.label+'</span>':'')
+          +'<span style="font-size:9px;background:'+tag.col+'22;border:1px solid '+tag.col+'44;border-radius:8px;padding:1px 7px;color:'+tag.col+';font-family:Archivo,sans-serif;font-weight:600">'+tag.label+'</span>'
+          +(m.priority!=='normale'?'<span style="font-size:9px;background:'+pri.bg+';border:1px solid '+pri.col+'33;border-radius:8px;padding:1px 7px;color:'+pri.col+';font-family:Archivo,sans-serif;font-weight:600">'+pri.label+'</span>':'')
         +'</div>'
       +'</div>'
     +'</div>';
@@ -285,7 +285,7 @@ function updateNavTabs(){
 function emptyReadPanel(){
   return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:300px;color:#6F849A">'
     +'<div style="font-size:40px;margin-bottom:12px">✉️</div>'
-    +'<div style="font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Sélectionnez un message</div>'
+    +'<div style="font-family:Archivo,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Sélectionnez un message</div>'
     +'</div>';
 }
 
@@ -310,7 +310,7 @@ function openMsg(id){
       +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap">'
         +'<div style="font-size:16px;font-weight:700;line-height:1.3;flex:1">'+m.subject+'</div>'
         +'<div style="display:flex;gap:6px;flex-shrink:0">'
-          +(canReply?'<button onclick="replyMsg(\''+id+'\')" style="background:rgba(46,134,240,.08);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:6px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">↩ Répondre</button>':'')
+          +(canReply?'<button onclick="replyMsg(\''+id+'\')" style="background:rgba(46,134,240,.08);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:6px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">↩ Répondre</button>':'')
           +'<button onclick="deleteMsg(\''+id+'\')" style="background:transparent;border:1px solid rgba(226,75,74,.2);border-radius:6px;color:#E24B4A;padding:6px 10px;cursor:pointer;font-size:12px" title="Supprimer">🗑</button>'
         +'</div>'
       +'</div>'
@@ -320,9 +320,9 @@ function openMsg(id){
           +'<div><div style="font-size:11px;font-weight:600">'+m.from_name+'</div><div style="font-size:10px;color:#6F849A">→ '+m.to_label+'</div></div>'
         +'</div>'
         +'<div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">'
-          +'<span style="font-size:9px;background:'+tag.col+'22;border:1px solid '+tag.col+'44;border-radius:8px;padding:2px 8px;color:'+tag.col+';font-family:Montserrat,sans-serif;font-weight:600">'+tag.label+'</span>'
-          +(m.priority!=='normale'?'<span style="font-size:9px;background:'+pri.bg+';border:1px solid '+pri.col+'33;border-radius:8px;padding:2px 8px;color:'+pri.col+';font-family:Montserrat,sans-serif;font-weight:600">'+pri.label+'</span>':'')
-          +'<span style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif">'+fmtDateFull(m.ts)+'</span>'
+          +'<span style="font-size:9px;background:'+tag.col+'22;border:1px solid '+tag.col+'44;border-radius:8px;padding:2px 8px;color:'+tag.col+';font-family:Archivo,sans-serif;font-weight:600">'+tag.label+'</span>'
+          +(m.priority!=='normale'?'<span style="font-size:9px;background:'+pri.bg+';border:1px solid '+pri.col+'33;border-radius:8px;padding:2px 8px;color:'+pri.col+';font-family:Archivo,sans-serif;font-weight:600">'+pri.label+'</span>':'')
+          +'<span style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif">'+fmtDateFull(m.ts)+'</span>'
         +'</div>'
       +'</div>'
     +'</div>'
@@ -341,7 +341,7 @@ function getThread(parentId){
 function renderThread(parentId){
   var thread=getThread(parentId);if(!thread.length)return '';
   return '<div style="border-top:1px solid rgba(253,106,3,.1);padding:14px 20px;background:rgba(0,0,0,.2)">'
-    +'<div style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#6F849A;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px">Échanges ('+thread.length+')</div>'
+    +'<div style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#6F849A;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px">Échanges ('+thread.length+')</div>'
     +thread.map(function(r){
       return '<div style="display:flex;gap:10px;margin-bottom:12px">'
         +'<div style="width:28px;height:28px;border-radius:50%;background:'+(r.from==='coach'?'rgba(253,106,3,.1)':'rgba(96,168,208,.1)')+';border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">'+(r.from==='coach'?'🏟️':'🫂')+'</div>'
@@ -400,7 +400,7 @@ function showCompose(prefill){
   }).join('');
 
   rp.innerHTML='<div style="height:100%;display:flex;flex-direction:column">'
-    +'<div style="padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.1);font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;color:#2E86F0;flex-shrink:0">✉️ Nouveau message</div>'
+    +'<div style="padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.1);font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:#2E86F0;flex-shrink:0">✉️ Nouveau message</div>'
     +'<div style="flex:1;overflow-y:auto;padding:18px">'
       +(isCoach?
         '<div class="c-field"><label class="c-lbl">Destinataire</label><select class="c-inp" id="c-to"><option value="all">📢 Tous les parents</option>'+recipOpts+'</select></div>'
@@ -412,10 +412,10 @@ function showCompose(prefill){
       +'</div>'
       +'<div class="c-field"><label class="c-lbl">Objet *</label><input class="c-inp" id="c-subject" type="text" value="'+((prefill.subject||'')).replace(/"/g,'&quot;')+'" placeholder="Objet du message"></div>'
       +'<div class="c-field"><label class="c-lbl">Message *</label><textarea class="c-inp" id="c-body" rows="10" style="resize:vertical;min-height:180px" placeholder="Votre message..."></textarea></div>'
-      +'<div id="c-err" style="min-height:16px;font-size:11px;color:#E24B4A;font-family:Montserrat,sans-serif;font-weight:600;margin-bottom:10px"></div>'
+      +'<div id="c-err" style="min-height:16px;font-size:11px;color:#E24B4A;font-family:Archivo,sans-serif;font-weight:600;margin-bottom:10px"></div>'
       +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
-        +'<button onclick="sendMessage()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:11px 22px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:all .2s">Envoyer →</button>'
-        +'<button onclick="renderInbox()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:11px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600">Annuler</button>'
+        +'<button onclick="sendMessage()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:11px 22px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:all .2s">Envoyer →</button>'
+        +'<button onclick="renderInbox()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:11px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600">Annuler</button>'
       +'</div>'
     +'</div>'
   +'</div>';
@@ -478,7 +478,7 @@ function showSendSuccess(){
   var srp=document.getElementById('read-panel');
   if(srp){
     var succ=document.createElement('div');
-    succ.style.cssText='position:absolute;top:16px;right:16px;background:#0D1A0D;border:1px solid rgba(75,200,138,.3);border-radius:8px;padding:8px 14px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;color:#4BC88A;z-index:10;animation:fadeIn .3s ease';
+    succ.style.cssText='position:absolute;top:16px;right:16px;background:#0D1A0D;border:1px solid rgba(75,200,138,.3);border-radius:8px;padding:8px 14px;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;color:#4BC88A;z-index:10;animation:fadeIn .3s ease';
     succ.textContent='✓ Message envoyé';
     var panelParent=srp.parentElement;if(panelParent){panelParent.style.position='relative';panelParent.appendChild(succ);}
     setTimeout(function(){if(succ.parentElement)succ.parentElement.removeChild(succ);},3000);
@@ -629,8 +629,8 @@ function finishInit(){
   if(hp&&SESSION){
     hp.innerHTML='<div style="display:flex;align-items:center;gap:7px">'
       +'<div style="width:28px;height:28px;border-radius:50%;background:rgba(253,106,3,.12);border:1px solid rgba(46,134,240,.3);display:flex;align-items:center;justify-content:center;font-size:13px">'+(SESSION.role==='coach'?'🏟️':'🫂')+'</div>'
-      +'<div style="line-height:1.2"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#2E86F0">'+(SESSION.prenom||'')+'</div>'
-      +'<div style="font-size:9px;color:#6F849A;text-transform:uppercase;font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.5px">'+(SESSION.role==='coach'?'Coach':'Parent')+'</div></div>'
+      +'<div style="line-height:1.2"><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;color:#2E86F0">'+(SESSION.prenom||'')+'</div>'
+      +'<div style="font-size:9px;color:#6F849A;text-transform:uppercase;font-family:Archivo,sans-serif;font-weight:600;letter-spacing:.5px">'+(SESSION.role==='coach'?'Coach':'Parent')+'</div></div>'
     +'</div>';
   }
 
@@ -658,18 +658,18 @@ function exitDemo(){try{localStorage.removeItem("ffp_session");localStorage.remo
     + 'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px';
   banner.innerHTML = '<div style="display:flex;align-items:center;gap:10px">'
     + '<span style="background:rgba(75,200,138,.15);border:1px solid rgba(75,200,138,.4);'
-    + 'border-radius:6px;padding:2px 9px;font-family:Montserrat,sans-serif;font-size:9px;'
+    + 'border-radius:6px;padding:2px 9px;font-family:Archivo,sans-serif;font-size:9px;'
     + 'font-weight:700;color:#4BC88A;letter-spacing:1px;text-transform:uppercase">⚡ MODE DÉMO</span>'
-    + '<span style="font-family:Montserrat,sans-serif;font-size:10px;color:#888;">'
+    + '<span style="font-family:Archivo,sans-serif;font-size:10px;color:#888;">'
     + 'Données fictives · AS Voltaire Paris · Session 2h</span></div>'
     + '<div style="display:flex;gap:8px">'
-    + '<a href="ffp-demo.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;'
+    + '<a href="ffp-demo.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;'
     + 'color:#2E86F0;text-decoration:none;border:1px solid rgba(0,0,0,.15);border-radius:5px;padding:4px 9px">'
     + '← Changer de profil</a>'
-    + '<a href="ffp-pricing.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:800;'
+    + '<a href="ffp-pricing.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:800;'
     + 'background:#FD6A03;color:#0B1929;border-radius:5px;padding:4px 10px;text-decoration:none">'
     + 'Créer un compte →</a>'
-    + '<button onclick="exitDemo()" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:600;'
+    + '<button onclick="exitDemo()" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:600;'
     + 'background:transparent;border:1px solid rgba(255,255,255,.08);border-radius:5px;'
     + 'color:#6F849A;padding:4px 9px;cursor:pointer">✕ Quitter démo</button>'
     + '</div>';

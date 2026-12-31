@@ -12,18 +12,18 @@
 <style>
 :root{--os-blue:#2E86F0;--gl:#FF8630}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;color:#F0F0F0}
+html,body{min-height:100vh;font-family:'Archivo',sans-serif;background:#0B1929;color:#F0F0F0}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(253,106,3,.04),transparent 60%);z-index:0}
 .rcard{background:#13273D;border:1px solid rgba(253,106,3,.13);border-radius:12px;padding:16px 18px;margin-bottom:12px}
-.ct{font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:11px}
-.m-inp{background:#13273D;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:'Raleway',sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s}
+.ct{font-family:'Archivo',sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:11px}
+.m-inp{background:#13273D;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:'Archivo',sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s}
 .m-inp:focus{border-color:rgba(46,134,240,.5)}.m-inp option{background:#13273D}
-.lbl{font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#6F849A;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px}
-.btn-primary{background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:all .25s}
+.lbl{font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#6F849A;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px}
+.btn-primary{background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:all .25s}
 .btn-primary:hover{box-shadow:0 0 20px rgba(46,134,240,.5)}
 .comp-row{background:transparent;border:1px solid rgba(253,106,3,.1);border-radius:9px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .comp-row:hover{background:rgba(253,106,3,.05);border-color:rgba(46,134,240,.4)}
-.pill{font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:10px;background:rgba(46,134,240,.1);color:#2E86F0;white-space:nowrap}
+.pill{font-family:Archivo,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:10px;background:rgba(46,134,240,.1);color:#2E86F0;white-space:nowrap}
 .result-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.03);flex-wrap:wrap}
 ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:#F0F4F8}::-webkit-scrollbar-thumb{background:rgba(253,106,3,.2);border-radius:2px}
 @media(max-width:700px){.resp-2{grid-template-columns:1fr!important}}
@@ -43,15 +43,15 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;background:ra
 </script>
 
 <header style="position:sticky;top:0;z-index:100;background:rgba(11,25,41,.97);border-bottom:1px solid rgba(253,106,3,.15);backdrop-filter:blur(10px);padding:0 16px;display:flex;align-items:center;gap:10px;min-height:52px;flex-wrap:wrap">
-<a href="ffp-accueil.html" style="display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;gap:1px;padding:6px 0;flex-shrink:0"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:12px;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">ONE SPORT</div><div style="font-family:Montserrat,sans-serif;font-weight:600;font-size:7px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(253,106,3,.45)">ANALYSER · DÉVELOPPER · PERFORMER</div></a>
-<div style="display:flex;gap:7px;margin-left:auto;align-items:center"><a href="ffp-coach.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Coach</a><a href="ffp-accueil.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Accueil</a></div>
+<a href="ffp-accueil.html" style="display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;gap:1px;padding:6px 0;flex-shrink:0"><div style="font-family:Archivo,sans-serif;font-weight:900;font-size:12px;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">ONE SPORT</div><div style="font-family:Archivo,sans-serif;font-weight:600;font-size:7px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(253,106,3,.45)">ANALYSER · DÉVELOPPER · PERFORMER</div></a>
+<div style="display:flex;gap:7px;margin-left:auto;align-items:center"><a href="ffp-coach.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Coach</a><a href="ffp-accueil.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Accueil</a></div>
 </header>
 
 <div style="max-width:1100px;margin:0 auto;padding:16px 18px;position:relative;z-index:1">
 
   <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;align-items:center">
-    <div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-right:8px" id="page-title">Compétitions individuelles</div>
-    <div id="back-to-list-wrap" style="display:none;margin-left:auto"><button onclick="showList()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">← Toutes les compétitions</button></div>
+    <div style="font-family:Archivo,sans-serif;font-weight:900;font-size:18px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-right:8px" id="page-title">Compétitions individuelles</div>
+    <div id="back-to-list-wrap" style="display:none;margin-left:auto"><button onclick="showList()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:7px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">← Toutes les compétitions</button></div>
   </div>
 
   <!-- ═══ VUE LISTE ═══ -->
@@ -66,7 +66,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;background:ra
             <div><label class="lbl">Type</label><select class="m-inp" id="c-type"><option value="interne">Interne</option><option value="officielle" selected>Officielle</option><option value="qualification">Qualification</option><option value="championnat">Championnat</option></select></div>
           </div>
           <div><label class="lbl">Lieu</label><input class="m-inp" id="c-lieu" type="text" placeholder="Gymnase / Piscine / Circuit..."></div>
-          <div id="create-err" style="display:none;color:#E24B4A;font-size:11px;font-family:Montserrat,sans-serif;font-weight:600"></div>
+          <div id="create-err" style="display:none;color:#E24B4A;font-size:11px;font-family:Archivo,sans-serif;font-weight:600"></div>
           <button class="btn-primary" onclick="createCompetition()">+ Créer la compétition</button>
         </div>
       </div>
@@ -95,7 +95,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;background:ra
           </div>
           <div><label class="lbl">Temps (secondes, optionnel — pour suivre le record personnel)</label><input class="m-inp" id="r-secondes" type="number" step="0.01" placeholder="58.32"></div>
           <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#888;cursor:pointer"><input type="checkbox" id="r-record"> Record personnel</label>
-          <div id="result-err" style="display:none;color:#E24B4A;font-size:11px;font-family:Montserrat,sans-serif;font-weight:600"></div>
+          <div id="result-err" style="display:none;color:#E24B4A;font-size:11px;font-family:Archivo,sans-serif;font-weight:600"></div>
           <button class="btn-primary" onclick="addResult()">+ Ajouter le résultat</button>
         </div>
       </div>
@@ -151,7 +151,7 @@ function showDetail(comp){
   var typeLabels={interne:'Interne',officielle:'Officielle',qualification:'Qualification',championnat:'Championnat'};
   document.getElementById('detail-header').innerHTML=
     '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">'
-    +'<div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:16px">'+escapeHtml(comp.titre)+'</div>'
+    +'<div><div style="font-family:Archivo,sans-serif;font-weight:800;font-size:16px">'+escapeHtml(comp.titre)+'</div>'
     +'<div style="font-size:12px;color:#888;margin-top:4px">'+(comp.date_competition||'Date non renseignée')+(comp.lieu?' · '+escapeHtml(comp.lieu):'')+'</div></div>'
     +'<span class="pill">'+(typeLabels[comp.type_competition]||comp.type_competition||'')+'</span>'
     +'</div>';
@@ -234,7 +234,7 @@ async function loadResults(competitionId){
       return '<div class="result-row">'
         +'<div style="flex:1;min-width:140px"><div style="font-size:12px;font-weight:700">'+(p?escapeHtml(p.prenom+' '+p.nom):'—')+'</div>'
         +'<div style="font-size:10px;color:#888">'+escapeHtml(r.epreuve)+'</div></div>'
-        +'<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:#2E86F0;min-width:80px">'+escapeHtml(r.resultat_texte)+'</div>'
+        +'<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:13px;color:#2E86F0;min-width:80px">'+escapeHtml(r.resultat_texte)+'</div>'
         +(r.classement?'<span class="pill">'+r.classement+'e</span>':'')
         +(r.record_personnel?'<span style="font-size:14px" title="Record personnel">🏅</span>':'')
         +'<button onclick="deleteResult(\''+r.id+'\')" style="background:none;border:none;color:#6F849A;cursor:pointer;font-size:14px;padding:2px 6px" title="Supprimer">×</button>'

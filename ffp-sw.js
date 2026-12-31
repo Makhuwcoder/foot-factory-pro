@@ -3,7 +3,7 @@
 // Offline support renforcé + cache management
 // ══════════════════════════════════════════════════════
 
-var CACHE_NAME = 'ffp-v49';
+var CACHE_NAME = 'ffp-v50';
 
 // App shell : pages et fichiers essentiels pour un fonctionnement hors-ligne réel
 var APP_SHELL = [
@@ -16,8 +16,7 @@ var APP_SHELL = [
   '/os-fonts.css',
   '/os-shell.js',
   '/os-i18n.js',
-  '/fonts/montserrat-latin-wght-normal.woff2',
-  '/fonts/raleway-latin-wght-normal.woff2',
+  '/fonts/archivo-latin.woff2',
   '/logo-one-sport-header-white.webp',
   '/logo-one-sport-header-white-s.webp',
   '/ffp-login.html',

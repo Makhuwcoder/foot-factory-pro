@@ -1,7 +1,7 @@
 # Charte One Sport
 
 - **Couleurs** : bleu nuit `#0B1929`, orange `#FD6A03` (action), blanc, gris `#F3F6F9`. Texte sur bouton orange : bleu nuit. Orange sur fond blanc pour du texte : `#B94A00`. Bleu `#2E86F0` réservé aux données des espaces connectés.
-- **Polices** : Montserrat (titres, boutons), Raleway (texte), hébergées dans `/fonts`.
+- **Police** : Archivo, hébergée dans `/fonts`. Titres : graisse 800, largeur 112 %. Texte : graisse normale.
 - **Fonds** : pages publiques claires avec en-tête bleu nuit, espaces connectés bleu nuit.
 - **Signature** : Analyser. Développer. Performer.
 - **Noms** : One Sport (clubs), One Coach Academy, One Skills, One Sport Shop. Contact : contact@onesport.fr.

@@ -222,7 +222,7 @@ function loadEvalScores(){try{var r=localStorage.getItem(LS_EVAL);if(!r)return;v
 function sortAndRank(){PL.sort(function(a,b){return b.score-a.score;});PL.forEach(function(p,i){p.rank=i+1;p.equipe='Équipe '+(i<10?'1':i<20?'2':'3');});}
 function playerCode(p){return String(1000+p.rank);}
 function tb(p){var a=[];['technique','physique','tactique','mental','culture'].forEach(function(c){Object.keys(p[c]).forEach(function(k){a.push({c:c,k:k,v:p[c][k]});});});a.sort(function(x,y){return y.v-x.v;});return{top:a.slice(0,4),bot:a.slice(-5).reverse()};}
-function radarSVG(p){var cats=['TECH','PHYS','TACT','MENT','CULT'],scores=[cA(p,'technique'),cA(p,'physique'),cA(p,'tactique'),cA(p,'mental'),cA(p,'culture')];var CX=130,CY=120,R=95,ang=cats.map(function(_,i){return-Math.PI/2+i*2*Math.PI/5;});var pt=function(s,i){var r=R*(s/10);return[CX+r*Math.cos(ang[i]),CY+r*Math.sin(ang[i])];};var g=[2,4,6,8,10].map(function(gv){return'<polygon points="'+ang.map(function(_,i){return pt(gv,i).join(',');}).join(' ')+'" fill="none" stroke="rgba(253,106,3,0.07)" stroke-width="0.8"/>';}).join('');var ax=ang.map(function(_,i){var xy=pt(10,i);return'<line x1="'+CX+'" y1="'+CY+'" x2="'+xy[0]+'" y2="'+xy[1]+'" stroke="rgba(253,106,3,0.09)" stroke-width="0.8"/>';}).join('');var poly='<polygon points="'+scores.map(function(s,i){return pt(s,i).join(',');}).join(' ')+'" fill="rgba(253,106,3,0.1)" stroke="#FD6A03" stroke-width="2"/>';var dots=scores.map(function(s,i){var xy=pt(s,i);return'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/>';}).join('');var lbls=cats.map(function(c,i){var xy=pt(12.4,i);return'<text x="'+xy[0]+'" y="'+xy[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#666" font-family="Montserrat,sans-serif" font-weight="700">'+c+'</text>';}).join('');return'<svg viewBox="0 0 260 240" width="240" height="220">'+g+ax+poly+dots+lbls+'</svg>';}
+function radarSVG(p){var cats=['TECH','PHYS','TACT','MENT','CULT'],scores=[cA(p,'technique'),cA(p,'physique'),cA(p,'tactique'),cA(p,'mental'),cA(p,'culture')];var CX=130,CY=120,R=95,ang=cats.map(function(_,i){return-Math.PI/2+i*2*Math.PI/5;});var pt=function(s,i){var r=R*(s/10);return[CX+r*Math.cos(ang[i]),CY+r*Math.sin(ang[i])];};var g=[2,4,6,8,10].map(function(gv){return'<polygon points="'+ang.map(function(_,i){return pt(gv,i).join(',');}).join(' ')+'" fill="none" stroke="rgba(253,106,3,0.07)" stroke-width="0.8"/>';}).join('');var ax=ang.map(function(_,i){var xy=pt(10,i);return'<line x1="'+CX+'" y1="'+CY+'" x2="'+xy[0]+'" y2="'+xy[1]+'" stroke="rgba(253,106,3,0.09)" stroke-width="0.8"/>';}).join('');var poly='<polygon points="'+scores.map(function(s,i){return pt(s,i).join(',');}).join(' ')+'" fill="rgba(253,106,3,0.1)" stroke="#FD6A03" stroke-width="2"/>';var dots=scores.map(function(s,i){var xy=pt(s,i);return'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/>';}).join('');var lbls=cats.map(function(c,i){var xy=pt(12.4,i);return'<text x="'+xy[0]+'" y="'+xy[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#666" font-family="Archivo,sans-serif" font-weight="700">'+c+'</text>';}).join('');return'<svg viewBox="0 0 260 240" width="240" height="220">'+g+ax+poly+dots+lbls+'</svg>';}
 
 // ══ NAVIGATION ══
 var CAT='U12';
@@ -286,7 +286,7 @@ function renderJ(){
   var jcnt=document.getElementById('jcnt');if(jcnt)jcnt.textContent=f.length+' joueurs';
   var jlist=document.getElementById('jlist');
   if(!jlist)return;
-  jlist.innerHTML=f.map(function(p){var src=p.source!=='demo'?'<span style="font-size:9px;background:rgba(75,200,138,.15);color:#4BC88A;border-radius:4px;padding:1px 5px;margin-left:4px;font-family:Montserrat,sans-serif;font-weight:700">'+p.source+'</span>':'';return'<tr onclick="goPl('+p.id+')"><td class="rn">'+p.rank+'</td><td><div class="av" style="width:25px;height:25px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div></td><td style="font-weight:600">'+p.prenom+' '+p.nom+src+'</td><td><span class="pc">'+p.poste+'</span></td><td><span class="'+ec(p.equipe)+'" style="font-weight:600">'+p.equipe+'</span></td><td style="color:#888">'+cA(p,'technique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'physique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'tactique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'mental').toFixed(1)+'</td><td style="color:#888">'+cA(p,'culture').toFixed(1)+'</td><td><span class="sb '+sc(p.score)+'">'+p.score.toFixed(2)+'</span></td></tr>';}).join('');
+  jlist.innerHTML=f.map(function(p){var src=p.source!=='demo'?'<span style="font-size:9px;background:rgba(75,200,138,.15);color:#4BC88A;border-radius:4px;padding:1px 5px;margin-left:4px;font-family:Archivo,sans-serif;font-weight:700">'+p.source+'</span>':'';return'<tr onclick="goPl('+p.id+')"><td class="rn">'+p.rank+'</td><td><div class="av" style="width:25px;height:25px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div></td><td style="font-weight:600">'+p.prenom+' '+p.nom+src+'</td><td><span class="pc">'+p.poste+'</span></td><td><span class="'+ec(p.equipe)+'" style="font-weight:600">'+p.equipe+'</span></td><td style="color:#888">'+cA(p,'technique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'physique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'tactique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'mental').toFixed(1)+'</td><td style="color:#888">'+cA(p,'culture').toFixed(1)+'</td><td><span class="sb '+sc(p.score)+'">'+p.score.toFixed(2)+'</span></td></tr>';}).join('');
 }
 
 // ══ RENDER BILAN ══
@@ -357,8 +357,8 @@ function getPending(){try{var r=localStorage.getItem(LS_PENDING);return r?JSON.p
 function renderPendingBadge(){var n=getPending().length;var b=document.getElementById('pending-badge');if(b){b.textContent=n>0?n+' demande'+(n>1?'s':'')+' en attente':'Aucune demande';b.style.color=n>0?'#FF8630':'#FD6A03';b.style.borderColor=n>0?'rgba(255,134,48,.35)':'rgba(253,106,3,.19)';b.style.background=n>0?'rgba(255,134,48,.1)':'rgba(253,106,3,.07)';}var nb=document.getElementById('nb-inscriptions-badge');if(nb)nb.textContent=n>0?' ('+n+')':(n===0&&'')||'';}
 function renderPending(){
   var pending=getPending();var wrap=document.getElementById('pending-list');if(!wrap)return;
-  if(pending.length===0){wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📭</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucune demande en attente</div><div style="font-size:12px;margin-top:6px">Les inscriptions des parents apparaîtront ici</div></div>';return;}
-  wrap.innerHTML=pending.map(function(req,idx){return'<div class="pend-card"><div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px"><div class="av" style="width:44px;height:44px;font-size:15px;background:#2A1800;color:#E8C49A;flex-shrink:0">'+req.prenom[0]+req.nom[0]+'</div><div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#388E3C">'+req.prenom+' '+req.nom+'</div><div style="font-size:12px;color:#888;margin-top:2px">'+req.poste+'</div>'+(req.dob?'<div style="font-size:11px;color:#6F849A;margin-top:2px">Né(e) le : '+req.dob+'</div>':'')+(req.taille?'<div style="font-size:11px;color:#6F849A">'+req.taille+'cm · '+req.poids+'kg</div>':'')+'</div><div style="text-align:right;flex-shrink:0"><div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif">Soumis le</div><div style="font-size:11px;color:#888">'+new Date(req.submitted_at).toLocaleDateString('fr-FR')+'</div></div></div>'+(req.parent_name?'<div style="font-size:12px;color:#888;margin-bottom:4px">👤 Parent : <strong style="color:#F0F0F0">'+req.parent_name+'</strong>'+(req.parent_contact?' · '+req.parent_contact:'')+'</div>':'')+(req.notes?'<div style="font-size:12px;color:#888;margin-bottom:10px;padding:8px;background:#1B3450;border-radius:6px;border-left:2px solid #FD6A03">📝 '+req.notes+'</div>':'')+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="validatePlayer('+idx+')" style="background:linear-gradient(135deg,#4BC88A,#2A8A5A);color:#000;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">✓ Valider et intégrer</button><button onclick="rejectPlayer('+idx+')" style="background:transparent;color:#E24B4A;border:1px solid rgba(226,75,74,.35);border-radius:6px;padding:8px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">✕ Refuser</button></div></div>';}).join('');
+  if(pending.length===0){wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📭</div><div style="font-family:Archivo,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucune demande en attente</div><div style="font-size:12px;margin-top:6px">Les inscriptions des parents apparaîtront ici</div></div>';return;}
+  wrap.innerHTML=pending.map(function(req,idx){return'<div class="pend-card"><div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px"><div class="av" style="width:44px;height:44px;font-size:15px;background:#2A1800;color:#E8C49A;flex-shrink:0">'+req.prenom[0]+req.nom[0]+'</div><div style="flex:1"><div style="font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:#388E3C">'+req.prenom+' '+req.nom+'</div><div style="font-size:12px;color:#888;margin-top:2px">'+req.poste+'</div>'+(req.dob?'<div style="font-size:11px;color:#6F849A;margin-top:2px">Né(e) le : '+req.dob+'</div>':'')+(req.taille?'<div style="font-size:11px;color:#6F849A">'+req.taille+'cm · '+req.poids+'kg</div>':'')+'</div><div style="text-align:right;flex-shrink:0"><div style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif">Soumis le</div><div style="font-size:11px;color:#888">'+new Date(req.submitted_at).toLocaleDateString('fr-FR')+'</div></div></div>'+(req.parent_name?'<div style="font-size:12px;color:#888;margin-bottom:4px">👤 Parent : <strong style="color:#F0F0F0">'+req.parent_name+'</strong>'+(req.parent_contact?' · '+req.parent_contact:'')+'</div>':'')+(req.notes?'<div style="font-size:12px;color:#888;margin-bottom:10px;padding:8px;background:#1B3450;border-radius:6px;border-left:2px solid #FD6A03">📝 '+req.notes+'</div>':'')+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="validatePlayer('+idx+')" style="background:linear-gradient(135deg,#4BC88A,#2A8A5A);color:#000;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">✓ Valider et intégrer</button><button onclick="rejectPlayer('+idx+')" style="background:transparent;color:#E24B4A;border:1px solid rgba(226,75,74,.35);border-radius:6px;padding:8px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">✕ Refuser</button></div></div>';}).join('');
 }
 function validatePlayer(idx){var pending=getPending();var req=pending[idx];if(!req)return;var def=5.0,newId=getNextId();var newP={id:newId,prenom:req.prenom,nom:req.nom,poste:req.poste,source:'parent',dob:req.dob||'',notes:req.notes||'',technique:{controle:def,dribble:def,frappe:def,passe:def,tete:def},physique:{vitesse:def,endurance:def,force:def,coordination:def,souplesse:def},tactique:{positionnement:def,lecture:def,pressing:def},mental:{motivation:def,concentration:def,combativite:def,leadership:def,stress:def},culture:{reglesFIFA:def,nutrition:def,scolaire:def,ethique:def},sante:{taille:req.taille||145,poids:req.poids||38,imc:+((req.poids||38)/((req.taille||145)/100)**2).toFixed(1),etat:'Bon'}};newP.score=gS(newP);try{var cs=JSON.parse(localStorage.getItem(LS_CUSTOM)||'[]');cs.push(newP);localStorage.setItem(LS_CUSTOM,JSON.stringify(cs));pending.splice(idx,1);localStorage.setItem(LS_PENDING,JSON.stringify(pending));}catch(e){alert('Erreur localStorage');return;}PL.push(newP);sortAndRank();renderDash();renderJ();renderClass();refreshBsel();renderPending();renderPendingBadge();alert('✓ '+newP.prenom+' '+newP.nom+' intégré(e) ! Code parent : '+playerCode(newP));}
 function rejectPlayer(idx){if(!confirm('Refuser cette demande ?'))return;var p=getPending();p.splice(idx,1);try{localStorage.setItem(LS_PENDING,JSON.stringify(p));}catch(e){}renderPending();renderPendingBadge();}
@@ -370,10 +370,10 @@ var SAVED={};var CUR_EVAL=null;
 function loadEvalData(){try{var r=localStorage.getItem(LS_EVAL);if(!r)return;SAVED=JSON.parse(r);}catch(e){}}
 function evalDone(pid){return!!SAVED[pid];}
 function evalCount(){var n=0;for(var k in SAVED)n++;return n;}
-function renderEvalWidget(){var n=evalCount(),tot=PL.length,el=document.getElementById('eval-widget');if(!el)return;var pct=Math.round(n/tot*100);el.innerHTML='<div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="showTab(\'eval\',null)"><div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:5px">Progression des évaluations</div><div style="height:5px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:4px"><div style="height:100%;background:linear-gradient(to right,#FD6A03,#FF8630);border-radius:3px;width:'+pct+'%;transition:width .5s"></div></div><div style="font-size:12px;color:#888"><span style="color:#2E86F0;font-weight:700">'+n+'</span> / '+tot+' joueurs évalués'+(n===0?' <span style="color:#6F849A;font-style:italic">(scores de démo)</span>':'')+'</div></div><div style="font-size:20px;color:rgba(46,134,240,.5)">→</div></div>';}
+function renderEvalWidget(){var n=evalCount(),tot=PL.length,el=document.getElementById('eval-widget');if(!el)return;var pct=Math.round(n/tot*100);el.innerHTML='<div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="showTab(\'eval\',null)"><div style="flex:1"><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:5px">Progression des évaluations</div><div style="height:5px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:4px"><div style="height:100%;background:linear-gradient(to right,#FD6A03,#FF8630);border-radius:3px;width:'+pct+'%;transition:width .5s"></div></div><div style="font-size:12px;color:#888"><span style="color:#2E86F0;font-weight:700">'+n+'</span> / '+tot+' joueurs évalués'+(n===0?' <span style="color:#6F849A;font-style:italic">(scores de démo)</span>':'')+'</div></div><div style="font-size:20px;color:rgba(46,134,240,.5)">→</div></div>';}
 function renderEvalList(){var el=document.getElementById('eval-list');if(!el)return;el.innerHTML=PL.map(function(p){var done=evalDone(p.id),sel=CUR_EVAL===p.id;return'<div class="eval-prow'+(sel?' sel':'')+'" onclick="openEval('+p.id+')"><div class="eval-dot '+(done?'ev-done':'ev-todo')+'"></div><div class="av" style="width:26px;height:26px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#6F849A">'+POS_SHORT[p.poste]+' — '+p.equipe+'</div></div><span class="sb '+sc(p.score)+'" style="font-size:10px">'+p.score.toFixed(1)+'</span></div>';}).join('');var ep=document.getElementById('eval-prog');if(ep)ep.textContent=evalCount()+' / '+PL.length+' évalués';var eb=document.getElementById('eval-bar');if(eb)eb.style.width=Math.round(evalCount()/PL.length*100)+'%';}
 function slGrad(val){var pct=((val-1)/9*100).toFixed(1);return'linear-gradient(to right,#FD6A03 '+pct+'%,#FD6A03 '+pct+'%,#222 '+pct+'%,#222 100%)';}
-function openEval(pid){CUR_EVAL=pid;var p=PL.find(function(x){return x.id===pid;});if(!p)return;renderEvalList();var html='<div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.13);padding:16px 20px;display:flex;align-items:center;gap:12px"><div class="av" style="width:48px;height:48px;font-size:16px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1"><div class="pn">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' — '+p.equipe+'</div></div><div style="text-align:right"><span class="sb '+sc(p.score)+'" style="font-size:14px;padding:4px 12px">'+p.score.toFixed(2)+'</span><div style="font-size:11px;color:#6F849A;margin-top:3px">Rang #'+p.rank+' / '+PL.length+'</div><div style="font-size:10px;margin-top:2px;font-family:Montserrat,sans-serif;font-weight:600;color:'+(evalDone(pid)?'#4BC88A':'#444')+'">'+(evalDone(pid)?'✓ Évalué':'Non évalué')+'</div></div></div><div style="padding:18px 20px">';ECATS.forEach(function(cat){html+='<div style="margin-bottom:18px"><div class="eval-cat-hdr" style="color:'+cat.col+'">'+cat.ico+' '+cat.lbl+'<span style="margin-left:auto;font-size:11px;color:#6F849A;font-weight:400">Moy: <span id="ca-'+cat.key+'" style="color:'+cat.col+'">–</span></span></div>';cat.params.forEach(function(param){var val=(p[cat.key]&&p[cat.key][param])?p[cat.key][param]:5;html+='<div class="sl-row"><div class="sl-lbl">'+(ELBL[param]||param)+'</div><input type="range" class="sl" min="1" max="10" step="0.5" value="'+val+'" id="sl-'+pid+'-'+cat.key+'-'+param+'" oninput="onSl(this,'+pid+',\''+cat.key+'\',\''+param+'\')" style="background:'+slGrad(val)+'"><div class="sl-val" id="sv-'+pid+'-'+cat.key+'-'+param+'">'+val+'</div></div>';});html+='</div>';});html+='<button class="save-btn" onclick="saveEval('+pid+')">💾 Enregistrer les scores</button><div class="save-ok" id="ok-'+pid+'">✓ Scores enregistrés — classement mis à jour !</div></div></div>';var ef=document.getElementById('eval-form');if(ef)ef.innerHTML=html;ECATS.forEach(function(cat){refreshAvg(pid,cat.key,cat.params);});}
+function openEval(pid){CUR_EVAL=pid;var p=PL.find(function(x){return x.id===pid;});if(!p)return;renderEvalList();var html='<div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.13);padding:16px 20px;display:flex;align-items:center;gap:12px"><div class="av" style="width:48px;height:48px;font-size:16px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1"><div class="pn">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' — '+p.equipe+'</div></div><div style="text-align:right"><span class="sb '+sc(p.score)+'" style="font-size:14px;padding:4px 12px">'+p.score.toFixed(2)+'</span><div style="font-size:11px;color:#6F849A;margin-top:3px">Rang #'+p.rank+' / '+PL.length+'</div><div style="font-size:10px;margin-top:2px;font-family:Archivo,sans-serif;font-weight:600;color:'+(evalDone(pid)?'#4BC88A':'#444')+'">'+(evalDone(pid)?'✓ Évalué':'Non évalué')+'</div></div></div><div style="padding:18px 20px">';ECATS.forEach(function(cat){html+='<div style="margin-bottom:18px"><div class="eval-cat-hdr" style="color:'+cat.col+'">'+cat.ico+' '+cat.lbl+'<span style="margin-left:auto;font-size:11px;color:#6F849A;font-weight:400">Moy: <span id="ca-'+cat.key+'" style="color:'+cat.col+'">–</span></span></div>';cat.params.forEach(function(param){var val=(p[cat.key]&&p[cat.key][param])?p[cat.key][param]:5;html+='<div class="sl-row"><div class="sl-lbl">'+(ELBL[param]||param)+'</div><input type="range" class="sl" min="1" max="10" step="0.5" value="'+val+'" id="sl-'+pid+'-'+cat.key+'-'+param+'" oninput="onSl(this,'+pid+',\''+cat.key+'\',\''+param+'\')" style="background:'+slGrad(val)+'"><div class="sl-val" id="sv-'+pid+'-'+cat.key+'-'+param+'">'+val+'</div></div>';});html+='</div>';});html+='<button class="save-btn" onclick="saveEval('+pid+')">💾 Enregistrer les scores</button><div class="save-ok" id="ok-'+pid+'">✓ Scores enregistrés — classement mis à jour !</div></div></div>';var ef=document.getElementById('eval-form');if(ef)ef.innerHTML=html;ECATS.forEach(function(cat){refreshAvg(pid,cat.key,cat.params);});}
 function onSl(input,pid,catKey,param){var val=parseFloat(input.value);var sv=document.getElementById('sv-'+pid+'-'+catKey+'-'+param);if(sv)sv.textContent=val.toFixed(1);input.style.background=slGrad(val);var cat=ECATS.find(function(c){return c.key===catKey;});if(cat)refreshAvg(pid,catKey,cat.params);}
 function refreshAvg(pid,catKey,params){var sum=0;params.forEach(function(param){var sl=document.getElementById('sl-'+pid+'-'+catKey+'-'+param);if(sl)sum+=parseFloat(sl.value);});var el=document.getElementById('ca-'+catKey);if(el)el.textContent=(sum/params.length).toFixed(2);}
 function saveEval(pid){var p=PL.find(function(x){return x.id===pid;});if(!p)return;var scores={};ECATS.forEach(function(cat){scores[cat.key]={};cat.params.forEach(function(param){var sl=document.getElementById('sl-'+pid+'-'+cat.key+'-'+param);if(sl){var v=parseFloat(sl.value);scores[cat.key][param]=v;p[cat.key][param]=v;}});});SAVED[pid]=scores;try{localStorage.setItem(LS_EVAL,JSON.stringify(SAVED));}catch(e){}p.score=gS(p);sortAndRank();var ok=document.getElementById('ok-'+pid);if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},3000);}renderEvalList();renderEvalWidget();renderDash();renderJ();renderClass();refreshBsel();openEval(pid);}
@@ -470,7 +470,7 @@ function renderProgressionChart(pid){
   [2,4,6,8,10].forEach(function(v){
     var y=py(v);
     svg+='<line x1="'+PAD.l+'" y1="'+y+'" x2="'+(W-PAD.r)+'" y2="'+y+'" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>';
-    svg+='<text x="'+(PAD.l-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="9" fill="#444" font-family="Montserrat,sans-serif">'+v+'</text>';
+    svg+='<text x="'+(PAD.l-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="9" fill="#444" font-family="Archivo,sans-serif">'+v+'</text>';
   });
 
   // Lines
@@ -485,14 +485,14 @@ function renderProgressionChart(pid){
 
   // X-axis labels
   all.forEach(function(s,i){
-    svg+='<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#666" font-family="Montserrat,sans-serif">'+s.label.slice(0,12)+'</text>';
+    svg+='<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#666" font-family="Archivo,sans-serif">'+s.label.slice(0,12)+'</text>';
   });
 
   // Legend
   var lx=PAD.l,ly=PAD.t-6;
   LINES.slice(0,4).forEach(function(l,i){
     svg+='<rect x="'+(lx+i*70)+'" y="'+(ly-7)+'" width="10" height="10" rx="2" fill="'+l.col+'"/>';
-    svg+='<text x="'+(lx+i*70+13)+'" y="'+ly+'" font-size="9" fill="#888" font-family="Montserrat,sans-serif">'+l.lbl+'</text>';
+    svg+='<text x="'+(lx+i*70+13)+'" y="'+ly+'" font-size="9" fill="#888" font-family="Archivo,sans-serif">'+l.lbl+'</text>';
   });
 
   svg+='</svg>';
@@ -504,8 +504,8 @@ function renderProgressionChart(pid){
   var deltaStr=delta>=0?'<span style="color:#4BC88A">+'+delta.toFixed(2)+'</span>':'<span style="color:#E24B4A">'+delta.toFixed(2)+'</span>';
 
   return '<div style="margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'
-    +'<div style="font-family:Montserrat,sans-serif;font-size:11px;color:#888">'+all.length+' points de mesure</div>'
-    +(all.length>1?'<div style="font-family:Montserrat,sans-serif;font-size:11px;color:#888">Évolution : '+deltaStr+' pts</div>':'')
+    +'<div style="font-family:Archivo,sans-serif;font-size:11px;color:#888">'+all.length+' points de mesure</div>'
+    +(all.length>1?'<div style="font-family:Archivo,sans-serif;font-size:11px;color:#888">Évolution : '+deltaStr+' pts</div>':'')
     +'</div>'+svg;
 }
 
@@ -515,27 +515,27 @@ function renderHistory(){
   if(!wrap)return;
 
   if(FEAT_HISTORY.length===0){
-    wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📈</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun snapshot enregistré</div><div style="font-size:12px;margin-top:8px;line-height:1.6">Allez dans l\'onglet Évaluations, saisissez les scores des joueurs,<br>puis cliquez <strong style="color:#2E86F0">« Sauvegarder snapshot »</strong> pour créer un point de mesure.</div></div>';
+    wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📈</div><div style="font-family:Archivo,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun snapshot enregistré</div><div style="font-size:12px;margin-top:8px;line-height:1.6">Allez dans l\'onglet Évaluations, saisissez les scores des joueurs,<br>puis cliquez <strong style="color:#2E86F0">« Sauvegarder snapshot »</strong> pour créer un point de mesure.</div></div>';
     return;
   }
 
   // Snapshots list
-  var snapList='<div style="margin-bottom:16px"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Snapshots enregistrés</div>'
+  var snapList='<div style="margin-bottom:16px"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Snapshots enregistrés</div>'
     +FEAT_HISTORY.map(function(s,i){
       var n=Object.keys(s.scores).length;
       var avg_score=n>0?(Object.values(s.scores).reduce(function(a,b){return a+b.total;},0)/n).toFixed(2):'—';
       return'<div style="background:#13273D;border:1px solid rgba(253,106,3,.1);border-radius:8px;padding:11px 14px;margin-bottom:6px;display:flex;align-items:center;gap:12px">'
         +'<div style="font-size:20px">📸</div>'
-        +'<div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:13px">'+s.label+'</div><div style="font-size:11px;color:#888;margin-top:2px">'+s.date+' · '+n+' joueurs · Score moy. '+avg_score+'</div></div>'
+        +'<div style="flex:1"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:13px">'+s.label+'</div><div style="font-size:11px;color:#888;margin-top:2px">'+s.date+' · '+n+' joueurs · Score moy. '+avg_score+'</div></div>'
         +'<button onclick="deleteSnapshot(\''+s.id+'\')" style="background:transparent;border:1px solid rgba(226,75,74,.2);border-radius:5px;color:#E24B4A;padding:4px 8px;cursor:pointer;font-size:11px" title="Supprimer">🗑</button>'
         +'</div>';
     }).join('')
     +'</div>';
 
   // Player progression selector
-  var playerSel='<div style="margin-bottom:16px"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Courbe de progression individuelle</div>'
+  var playerSel='<div style="margin-bottom:16px"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Courbe de progression individuelle</div>'
     +'<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap">'
-    +'<select id="hist-player-sel" onchange="renderPlayerProgress(this.value)" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;flex:1;min-width:200px">'
+    +'<select id="hist-player-sel" onchange="renderPlayerProgress(this.value)" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;flex:1;min-width:200px">'
     +'<option value="">Sélectionner un joueur...</option>'
     +PL.map(function(p){return'<option value="'+p.id+'">#'+p.rank+' '+p.prenom+' '+p.nom+'</option>';}).join('')
     +'</select></div>'
@@ -543,7 +543,7 @@ function renderHistory(){
     +'</div>';
 
   // Team progression
-  var teamProg='<div><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Évolution de l\'équipe (score moyen)</div>'
+  var teamProg='<div><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Évolution de l\'équipe (score moyen)</div>'
     +'<div id="hist-team-chart" style="background:#182F48;border:1px solid rgba(253,106,3,.13);border-radius:10px;padding:16px">'
     +renderTeamProgressionChart()
     +'</div></div>';
@@ -569,12 +569,12 @@ function renderTeamProgressionChart(){
 
   var avgs=snaps.map(function(s){var vals=Object.values(s.scores).map(function(sc){return sc.total;});return vals.length?+(vals.reduce(function(a,b){return a+b;})/vals.length).toFixed(2):0;});
   var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px">';
-  [5,6,7,8].forEach(function(v){var y=py(v);svg+='<line x1="'+PAD.l+'" y1="'+y+'" x2="'+(W-PAD.r)+'" y2="'+y+'" stroke="rgba(255,255,255,0.04)" stroke-width="1"/><text x="'+(PAD.l-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="9" fill="#444" font-family="Montserrat,sans-serif">'+v+'</text>';});
+  [5,6,7,8].forEach(function(v){var y=py(v);svg+='<line x1="'+PAD.l+'" y1="'+y+'" x2="'+(W-PAD.r)+'" y2="'+y+'" stroke="rgba(255,255,255,0.04)" stroke-width="1"/><text x="'+(PAD.l-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="9" fill="#444" font-family="Archivo,sans-serif">'+v+'</text>';});
   var d='M'+avgs.map(function(v,i){return px(i)+','+py(v);}).join(' L');
   svg+='<path d="'+d+'" fill="none" stroke="#FD6A03" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
   svg+='<path d="'+d+' L'+px(n-1)+','+(H-PAD.b)+' L'+px(0)+','+(H-PAD.b)+' Z" fill="rgba(253,106,3,0.06)"/>';
-  avgs.forEach(function(v,i){svg+='<circle cx="'+px(i)+'" cy="'+py(v)+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/><text x="'+px(i)+'" y="'+(py(v)-8)+'" text-anchor="middle" font-size="9" fill="#FF8630" font-family="Montserrat,sans-serif;font-weight:700">'+v+'</text>';});
-  snaps.forEach(function(s,i){svg+='<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#666" font-family="Montserrat,sans-serif">'+s.label.slice(0,10)+'</text>';});
+  avgs.forEach(function(v,i){svg+='<circle cx="'+px(i)+'" cy="'+py(v)+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/><text x="'+px(i)+'" y="'+(py(v)-8)+'" text-anchor="middle" font-size="9" fill="#FF8630" font-family="Archivo,sans-serif;font-weight:700">'+v+'</text>';});
+  snaps.forEach(function(s,i){svg+='<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#666" font-family="Archivo,sans-serif">'+s.label.slice(0,10)+'</text>';});
   svg+='</svg>';
   return svg;
 }
@@ -590,13 +590,13 @@ function showSnapshotModal(){
   if(!wrap)return;
   wrap.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeSnapModal()">'
     +'<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:12px;padding:28px;width:min(400px,94vw)">'
-      +'<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#2E86F0;margin-bottom:16px">💾 Sauvegarder snapshot</div>'
-      +'<div style="font-family:Montserrat,sans-serif;font-size:11px;color:#888;margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase">Nom du snapshot</div>'
-      +'<input id="snap-label" type="text" placeholder="Ex: Éval. Toussaint 2026" value="Éval. '+new Date().toLocaleDateString('fr-FR')+'" style="background:#1B3450;border:1px solid rgba(46,134,240,.4);border-radius:8px;padding:10px 14px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:16px">'
+      +'<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:#2E86F0;margin-bottom:16px">💾 Sauvegarder snapshot</div>'
+      +'<div style="font-family:Archivo,sans-serif;font-size:11px;color:#888;margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase">Nom du snapshot</div>'
+      +'<input id="snap-label" type="text" placeholder="Ex: Éval. Toussaint 2026" value="Éval. '+new Date().toLocaleDateString('fr-FR')+'" style="background:#1B3450;border:1px solid rgba(46,134,240,.4);border-radius:8px;padding:10px 14px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:16px">'
       +'<div style="font-size:12px;color:#888;margin-bottom:16px">Enregistre les scores actuels de tous les joueurs évalués ('+evalCount()+' joueurs).</div>'
       +'<div style="display:flex;gap:10px">'
-        +'<button onclick="confirmSnapshot()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Sauvegarder</button>'
-        +'<button onclick="closeSnapModal()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:12px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600">Annuler</button>'
+        +'<button onclick="confirmSnapshot()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Sauvegarder</button>'
+        +'<button onclick="closeSnapModal()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:12px 18px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600">Annuler</button>'
       +'</div>'
     +'</div>'
   +'</div>';
@@ -621,55 +621,55 @@ function showPlayerFiche(pid){
 
   var photoHtml=meta.photo
     ?'<img src="'+meta.photo+'" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(46,134,240,.5)">'
-    :'<div style="width:64px;height:64px;border-radius:50%;background:'+AB[pid%10]+';color:'+AT[pid%10]+';display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;border:2px solid rgba(46,134,240,.5)">'+p.prenom[0]+p.nom[0]+'</div>';
+    :'<div style="width:64px;height:64px;border-radius:50%;background:'+AB[pid%10]+';color:'+AT[pid%10]+';display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:800;font-size:20px;border:2px solid rgba(46,134,240,.5)">'+p.prenom[0]+p.nom[0]+'</div>';
 
   var notesHtml=meta.notes&&meta.notes.length
-    ?meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('')
+    ?meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('')
     :'<div style="font-size:12px;color:#6F849A;text-align:center;padding:10px">Aucune note</div>';
 
   wrap.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)closeFiche()">'
     +'<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:14px;width:min(580px,96vw);max-height:90vh;overflow-y:auto">'
       +'<div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.15);padding:16px 22px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:1;background:#182F48">'
         +photoHtml
-        +'<div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' · '+p.equipe+' · Rang #'+p.rank+'</div></div>'
+        +'<div style="flex:1"><div style="font-family:Archivo,sans-serif;font-weight:900;font-size:18px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' · '+p.equipe+' · Rang #'+p.rank+'</div></div>'
         +'<button onclick="closeFiche()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       +'</div>'
       +'<div style="padding:20px 22px">'
 
         // Photo upload
-        +'<div style="margin-bottom:18px"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">📸 Photo</div>'
+        +'<div style="margin-bottom:18px"><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">📸 Photo</div>'
         +'<div style="display:flex;align-items:center;gap:12px">'+photoHtml
-        +'<div><input type="file" id="photo-upload" accept="image/*" onchange="uploadPhoto('+pid+',this)" style="display:none"><button onclick="document.getElementById(\'photo-upload\').click()" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Changer la photo</button>'
+        +'<div><input type="file" id="photo-upload" accept="image/*" onchange="uploadPhoto('+pid+',this)" style="display:none"><button onclick="document.getElementById(\'photo-upload\').click()" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Changer la photo</button>'
         +(meta.photo?'<button onclick="removePhoto('+pid+')" style="background:transparent;border:none;color:#E24B4A;padding:8px;cursor:pointer;font-size:12px;margin-left:6px">✕ Supprimer</button>':'')
         +'</div></div></div>'
 
         // Contact
         +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">'
-          +'<div><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">✉️ Email parent</div>'
-          +'<input id="fiche-email" type="email" value="'+(meta.email_parent||'')+'" placeholder="parent@email.com" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
-          +'<div><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">📞 Téléphone</div>'
-          +'<input id="fiche-phone" type="tel" value="'+(meta.phone||'')+'" placeholder="06 12 34 56 78" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
+          +'<div><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">✉️ Email parent</div>'
+          +'<input id="fiche-email" type="email" value="'+(meta.email_parent||'')+'" placeholder="parent@email.com" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
+          +'<div><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">📞 Téléphone</div>'
+          +'<input id="fiche-phone" type="tel" value="'+(meta.phone||'')+'" placeholder="06 12 34 56 78" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
         +'</div>'
 
         // Save contact
         +'<div style="display:flex;gap:8px;margin-bottom:20px">'
-          +'<button onclick="saveContact('+pid+')" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Sauvegarder contact</button>'
-          +'<button onclick="exportPDF('+pid+')" style="background:rgba(226,75,74,.07);border:1px solid rgba(226,75,74,.25);border-radius:6px;color:#E87060;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">📄 Exporter PDF</button>'
-          +'<button onclick="emailBilan('+pid+')" style="background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.25);border-radius:6px;color:#60A8D0;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email bilan</button>'
+          +'<button onclick="saveContact('+pid+')" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Sauvegarder contact</button>'
+          +'<button onclick="exportPDF('+pid+')" style="background:rgba(226,75,74,.07);border:1px solid rgba(226,75,74,.25);border-radius:6px;color:#E87060;padding:8px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">📄 Exporter PDF</button>'
+          +'<button onclick="emailBilan('+pid+')" style="background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.25);border-radius:6px;color:#60A8D0;padding:8px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email bilan</button>'
         +'</div>'
 
         // Notes history
         +'<div style="height:1px;background:linear-gradient(to right,transparent,rgba(253,106,3,.15),transparent);margin-bottom:16px"></div>'
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📝 Notes du coach</div>'
+        +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📝 Notes du coach</div>'
         +'<div style="display:flex;gap:8px;margin-bottom:10px">'
-          +'<textarea id="new-note" rows="2" placeholder="Ajouter une observation, un point de travail..." style="flex:1;background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:12px;outline:none;resize:vertical"></textarea>'
-          +'<button onclick="addNote('+pid+')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;white-space:nowrap;align-self:flex-start">+ Ajouter</button>'
+          +'<textarea id="new-note" rows="2" placeholder="Ajouter une observation, un point de travail..." style="flex:1;background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:12px;outline:none;resize:vertical"></textarea>'
+          +'<button onclick="addNote('+pid+')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;white-space:nowrap;align-self:flex-start">+ Ajouter</button>'
         +'</div>'
         +'<div id="notes-list">'+notesHtml+'</div>'
 
         // Progression chart
         +'<div style="height:1px;background:linear-gradient(to right,transparent,rgba(253,106,3,.15),transparent);margin:16px 0"></div>'
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📈 Courbe de progression</div>'
+        +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📈 Courbe de progression</div>'
         +'<div style="background:#13273D;border-radius:8px;padding:12px">'+renderProgressionChart(pid)+'</div>'
 
       +'</div>'
@@ -705,7 +705,7 @@ function addNote(pid){
   ta.value='';
   var nl=document.getElementById('notes-list');
   if(nl){
-    nl.innerHTML=meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('');
+    nl.innerHTML=meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('');
   }
 }
 
@@ -909,7 +909,7 @@ function renderConvoModal(wrap){
   wrap.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)closeConvo()">'
     +'<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:14px;width:min(640px,96vw);max-height:90vh;overflow-y:auto">'
       +'<div style="background:#182F48;border-bottom:1px solid rgba(253,106,3,.15);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1">'
-        +'<div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">Convocation</div><div style="font-size:12px;color:#888;margin-top:2px">'+(EVT_LBL[evt.type]||evt.type)+' · '+evt.title+'</div></div>'
+        +'<div><div style="font-family:Archivo,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">Convocation</div><div style="font-size:12px;color:#888;margin-top:2px">'+(EVT_LBL[evt.type]||evt.type)+' · '+evt.title+'</div></div>'
         +'<button onclick="closeConvo()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       +'</div>'
       +'<div style="padding:18px 22px">'
@@ -919,9 +919,9 @@ function renderConvoModal(wrap){
         +'</div>'
         // Select all / none
         +'<div style="display:flex;gap:10px;margin-bottom:10px;align-items:center">'
-          +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;flex:1">Sélectionner les joueurs <span id="convo-count" style="color:#888">(0 / '+PL.length+')</span></div>'
-          +'<button onclick="convoSelectAll()" style="background:transparent;border:1px solid rgba(46,134,240,.4);border-radius:5px;color:#2E86F0;padding:5px 10px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Tous</button>'
-          +'<button onclick="convoSelectNone()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Aucun</button>'
+          +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;flex:1">Sélectionner les joueurs <span id="convo-count" style="color:#888">(0 / '+PL.length+')</span></div>'
+          +'<button onclick="convoSelectAll()" style="background:transparent;border:1px solid rgba(46,134,240,.4);border-radius:5px;color:#2E86F0;padding:5px 10px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Tous</button>'
+          +'<button onclick="convoSelectNone()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Aucun</button>'
         +'</div>'
         // Player list
         +'<div id="convo-players" style="max-height:280px;overflow-y:auto;background:#0B1929;border-radius:8px;padding:4px">'
@@ -932,15 +932,15 @@ function renderConvoModal(wrap){
               +'<div id="cb-'+p.id+'" style="width:16px;height:16px;border-radius:3px;border:1px solid rgba(46,134,240,.5);background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .1s"></div>'
               +'<div class="av" style="width:26px;height:26px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+';flex-shrink:0">'+p.prenom[0]+p.nom[0]+'</div>'
               +'<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#6F849A">'+POS_SHORT[p.poste]+' · '+p.equipe+'</div></div>'
-              +(hasEmail?'<span style="font-size:9px;color:#4BC88A;font-family:Montserrat,sans-serif;font-weight:600">✉</span>':'<span style="font-size:9px;color:#6F849A;font-family:Montserrat,sans-serif">no email</span>')
+              +(hasEmail?'<span style="font-size:9px;color:#4BC88A;font-family:Archivo,sans-serif;font-weight:600">✉</span>':'<span style="font-size:9px;color:#6F849A;font-family:Archivo,sans-serif">no email</span>')
             +'</div>';
           }).join('')
         +'</div>'
         // Actions
         +'<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">'
-          +'<button onclick="convoExportPDF()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">📄 Générer PDF convocations</button>'
-          +'<button onclick="convoEmail()" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:6px;color:#60A8D0;padding:10px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email aux parents</button>'
-          +'<button onclick="closeConvo()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#888;padding:10px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600">Fermer</button>'
+          +'<button onclick="convoExportPDF()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">📄 Générer PDF convocations</button>'
+          +'<button onclick="convoEmail()" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:6px;color:#60A8D0;padding:10px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email aux parents</button>'
+          +'<button onclick="closeConvo()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#888;padding:10px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600">Fermer</button>'
         +'</div>'
       +'</div>'
     +'</div>'
@@ -1083,15 +1083,15 @@ function renderGrid(container) {
   var monthEvts = AG_EVENTS.filter(function(ev){ return ev.date.startsWith(monthStr) || (ev.end_date||ev.date).startsWith(monthStr); });
 
   var html = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">'
-    + '<button onclick="agPrev()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">‹</button>'
-    + '<div style="flex:1;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:#2E86F0;letter-spacing:1px">' + MOIS_FR[month] + ' ' + year + '</div>'
-    + '<button onclick="agNext()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">›</button>'
-    + '<span style="background:rgba(46,134,240,.07);border:1px solid rgba(0,0,0,.15);border-radius:12px;padding:4px 12px;font-family:Montserrat,sans-serif;font-size:11px;color:#2E86F0;font-weight:600">' + monthEvts.length + ' événement' + (monthEvts.length!==1?'s':'') + '</span>'
+    + '<button onclick="agPrev()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">‹</button>'
+    + '<div style="flex:1;text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-size:18px;color:#2E86F0;letter-spacing:1px">' + MOIS_FR[month] + ' ' + year + '</div>'
+    + '<button onclick="agNext()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">›</button>'
+    + '<span style="background:rgba(46,134,240,.07);border:1px solid rgba(0,0,0,.15);border-radius:12px;padding:4px 12px;font-family:Archivo,sans-serif;font-size:11px;color:#2E86F0;font-weight:600">' + monthEvts.length + ' événement' + (monthEvts.length!==1?'s':'') + '</span>'
     + '</div>';
 
   // Day headers
   html += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px">'
-    + JOURS_FR.map(function(j){ return '<div style="text-align:center;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6F849A;padding:6px 0">' + j + '</div>'; }).join('') + '</div>';
+    + JOURS_FR.map(function(j){ return '<div style="text-align:center;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6F849A;padding:6px 0">' + j + '</div>'; }).join('') + '</div>';
 
   // Calendar grid
   var firstDay = new Date(year, month, 1).getDay(); // 0=Sun
@@ -1115,15 +1115,15 @@ function renderGrid(container) {
     var hasMandatory = dayEvts.some(function(e){ return e.mandatory; });
 
     html += '<div onclick="agSelectDay(\'' + dateStr + '\')" style="min-height:90px;background:' + (isSelected?'rgba(253,106,3,.1)':isToday?'rgba(253,106,3,.05)':'#111') + ';border:1px solid ' + (isSelected?'rgba(253,106,3,.5)':isToday?'rgba(253,106,3,.25)':'rgba(255,255,255,.04)') + ';border-radius:6px;padding:5px 4px;cursor:pointer;transition:all .15s;position:relative" onmouseover="this.style.background=\'rgba(253,106,3,.07)\';this.style.borderColor=\'rgba(253,106,3,.22)\'" onmouseout="this.style.background=\'' + (isSelected?'rgba(253,106,3,.1)':isToday?'rgba(253,106,3,.05)':'#111') + '\';this.style.borderColor=\'' + (isSelected?'rgba(253,106,3,.5)':isToday?'rgba(253,106,3,.25)':'rgba(255,255,255,.04)') + '\'">'
-      + '<div style="font-family:Montserrat,sans-serif;font-size:11px;font-weight:' + (isToday?'900':'600') + ';color:' + (isToday?'#FD6A03':'#888') + ';margin-bottom:3px;display:flex;align-items:center;gap:3px">' + d + (hasMandatory?'<span style="width:5px;height:5px;border-radius:50%;background:#E24B4A;display:inline-block"></span>':'') + '</div>';
+      + '<div style="font-family:Archivo,sans-serif;font-size:11px;font-weight:' + (isToday?'900':'600') + ';color:' + (isToday?'#FD6A03':'#888') + ';margin-bottom:3px;display:flex;align-items:center;gap:3px">' + d + (hasMandatory?'<span style="width:5px;height:5px;border-radius:50%;background:#E24B4A;display:inline-block"></span>':'') + '</div>';
 
     // Show up to 3 event pills
     dayEvts.slice(0,3).forEach(function(ev) {
       var t = EVT_TYPES[ev.type] || EVT_TYPES.evenement;
-      html += '<div style="font-size:9px;background:' + t.bg + ';color:' + t.color + ';border-radius:3px;padding:2px 4px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Montserrat,sans-serif;font-weight:600;border-left:2px solid ' + t.color + '">' + t.ico + ' ' + ev.title + '</div>';
+      html += '<div style="font-size:9px;background:' + t.bg + ';color:' + t.color + ';border-radius:3px;padding:2px 4px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Archivo,sans-serif;font-weight:600;border-left:2px solid ' + t.color + '">' + t.ico + ' ' + ev.title + '</div>';
     });
     if (dayEvts.length > 3) {
-      html += '<div style="font-size:9px;color:#666;font-family:Montserrat,sans-serif;font-weight:600">+' + (dayEvts.length-3) + ' autres</div>';
+      html += '<div style="font-size:9px;color:#666;font-family:Archivo,sans-serif;font-weight:600">+' + (dayEvts.length-3) + ' autres</div>';
     }
     html += '</div>';
   }
@@ -1143,8 +1143,8 @@ function renderGrid(container) {
     var selEvts = evtOnDate(AG_SELECTED_DAY);
     html += '<div style="margin-top:14px;background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:10px;overflow:hidden">';
     html += '<div style="padding:12px 16px;border-bottom:1px solid rgba(253,106,3,.13);display:flex;align-items:center;justify-content:space-between">';
-    html += '<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#2E86F0">' + fmtDate(AG_SELECTED_DAY) + '</div>';
-    html += '<button onclick="agShowForm(null,\'' + AG_SELECTED_DAY + '\')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:5px;padding:5px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>';
+    html += '<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#2E86F0">' + fmtDate(AG_SELECTED_DAY) + '</div>';
+    html += '<button onclick="agShowForm(null,\'' + AG_SELECTED_DAY + '\')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:5px;padding:5px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>';
     html += '</div>';
     if (selEvts.length === 0) {
       html += '<div style="padding:20px;text-align:center;color:#6F849A;font-size:13px">Aucun événement ce jour</div>';
@@ -1164,12 +1164,12 @@ function renderList(container) {
   var sorted = AG_EVENTS.slice().sort(function(a,b){ return a.date.localeCompare(b.date) || a.time.localeCompare(b.time); });
 
   var html = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">'
-    + '<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;color:#2E86F0">' + AG_EVENTS.length + ' événement' + (AG_EVENTS.length!==1?'s':'') + ' planifiés</div>'
-    + '<button onclick="agShowForm(null,null)" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter un événement</button>'
+    + '<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:14px;color:#2E86F0">' + AG_EVENTS.length + ' événement' + (AG_EVENTS.length!==1?'s':'') + ' planifiés</div>'
+    + '<button onclick="agShowForm(null,null)" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter un événement</button>'
     + '</div>';
 
   if (sorted.length === 0) {
-    html += '<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📅</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun événement</div></div>';
+    html += '<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📅</div><div style="font-family:Archivo,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun événement</div></div>';
   } else {
     // Group by month
     var groups = {};
@@ -1181,7 +1181,7 @@ function renderList(container) {
     Object.keys(groups).sort().forEach(function(monthKey) {
       var parts = monthKey.split('-');
       var mLabel = MOIS_FR[parseInt(parts[1])-1] + ' ' + parts[0];
-      html += '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(253,106,3,.5);margin:16px 0 8px;padding-left:4px;border-left:2px solid rgba(253,106,3,.3)">' + mLabel + '</div>';
+      html += '<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(253,106,3,.5);margin:16px 0 8px;padding-left:4px;border-left:2px solid rgba(253,106,3,.3)">' + mLabel + '</div>';
       groups[monthKey].forEach(function(ev) {
         html += agEventRow(ev);
       });
@@ -1198,8 +1198,8 @@ function agEventRow(ev) {
     + '<div style="width:36px;height:36px;border-radius:8px;background:' + t.bg + ';display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">' + t.ico + '</div>'
     + '<div style="flex:1;min-width:0">'
       + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap">'
-        + '<span style="font-size:9px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:' + t.color + '">' + t.label + '</span>'
-        + (ev.mandatory ? '<span style="font-size:9px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#E24B4A;background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.2);border-radius:3px;padding:1px 5px">Obligatoire</span>' : '')
+        + '<span style="font-size:9px;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:' + t.color + '">' + t.label + '</span>'
+        + (ev.mandatory ? '<span style="font-size:9px;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#E24B4A;background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.2);border-radius:3px;padding:1px 5px">Obligatoire</span>' : '')
       + '</div>'
       + '<div style="font-size:13px;font-weight:600;margin-bottom:3px">' + ev.title + '</div>'
       + '<div style="font-size:11px;color:#888;display:flex;gap:12px;flex-wrap:wrap">'
@@ -1256,7 +1256,7 @@ function agShowForm(evtId, defaultDate) {
   wrap.innerHTML = '<div style="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)agCloseForm()">'
     + '<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:14px;width:min(580px,96vw);max-height:90vh;overflow-y:auto">'
       + '<div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.15);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#182F48;z-index:1">'
-        + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">' + (ev?'Modifier l\'événement':'Nouvel événement') + '</div>'
+        + '<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">' + (ev?'Modifier l\'événement':'Nouvel événement') + '</div>'
         + '<button onclick="agCloseForm()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       + '</div>'
       + '<div style="padding:20px 22px">'
@@ -1273,10 +1273,10 @@ function agShowForm(evtId, defaultDate) {
         + '</div>'
         + agField('Lieu', '<input class="add-input" id="f-location" type="text" placeholder="Ex: Terrain principal" value="' + (ev?ev.location||'':'') + '">', true)
         + agField('Description / Informations', '<textarea class="add-input" id="f-desc" rows="2" placeholder="Ex: Tenue domicile obligatoire" style="resize:vertical">' + (ev?ev.desc||'':'') + '</textarea>', true)
-        + '<div id="f-err" style="display:none;font-size:12px;color:#E24B4A;margin-bottom:10px;font-family:Montserrat,sans-serif;font-weight:600"></div>'
+        + '<div id="f-err" style="display:none;font-size:12px;color:#E24B4A;margin-bottom:10px;font-family:Archivo,sans-serif;font-weight:600"></div>'
         + '<div style="display:flex;gap:10px;margin-top:4px">'
-          + '<button onclick="agSaveForm()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:13px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .2s">' + (ev?'Enregistrer':'Ajouter') + '</button>'
-          + '<button onclick="agCloseForm()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:13px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Annuler</button>'
+          + '<button onclick="agSaveForm()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:13px;cursor:pointer;font-family:Archivo,sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .2s">' + (ev?'Enregistrer':'Ajouter') + '</button>'
+          + '<button onclick="agCloseForm()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:13px 18px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Annuler</button>'
         + '</div>'
       + '</div>'
     + '</div>'
@@ -1286,7 +1286,7 @@ function agShowForm(evtId, defaultDate) {
 
 function agField(label, input, fullWidth) {
   return '<div class="add-field"' + (fullWidth?' style="margin-bottom:12px"':'') + '>'
-    + '<label style="font-size:11px;color:#888;font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:5px">' + label + '</label>'
+    + '<label style="font-size:11px;color:#888;font-family:Archivo,sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:5px">' + label + '</label>'
     + input + '</div>';
 }
 
@@ -1549,7 +1549,7 @@ async function fbSetupWizard(){
   wrap.innerHTML = '<div style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)document.getElementById(\'firebase-modal\').style.display=\'none\'">'
     +'<div style="background:#182F48;border:1px solid rgba(96,168,208,.35);border-radius:16px;width:min(580px,96vw);max-height:92vh;overflow-y:auto">'
       +'<div style="background:linear-gradient(135deg,rgba(96,168,208,.1),transparent);border-bottom:1px solid rgba(96,168,208,.15);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#182F48;z-index:1">'
-        +'<div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#60A8D0">🔗 Synchronisation Firebase</div><div style="font-size:12px;color:#888;margin-top:2px">Multi-appareils · Temps réel · Sauvegarde cloud</div></div>'
+        +'<div><div style="font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:#60A8D0">🔗 Synchronisation Firebase</div><div style="font-size:12px;color:#888;margin-top:2px">Multi-appareils · Temps réel · Sauvegarde cloud</div></div>'
         +'<button onclick="document.getElementById(\'firebase-modal\').style.display=\'none\'" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       +'</div>'
       +'<div style="padding:22px 24px">'
@@ -1557,12 +1557,12 @@ async function fbSetupWizard(){
         // Status
         +'<div style="background:'+(isConnected?'rgba(75,200,138,.08)':'rgba(255,100,100,.05)')+';border:1px solid '+(isConnected?'rgba(75,200,138,.25)':'rgba(255,100,100,.15)')+';border-radius:8px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px">'
           +'<div style="width:10px;height:10px;border-radius:50%;background:'+(isConnected?'#4BC88A':'#E24B4A')+';flex-shrink:0"></div>'
-          +'<div style="font-size:13px;color:'+(isConnected?'#4BC88A':'#E24B4A')+';font-family:Montserrat,sans-serif;font-weight:600">'+(isConnected?'Connecté au projet : '+FB_CLUB_ID:'Non configuré — mode hors ligne (localStorage).')+'</div>'
+          +'<div style="font-size:13px;color:'+(isConnected?'#4BC88A':'#E24B4A')+';font-family:Archivo,sans-serif;font-weight:600">'+(isConnected?'Connecté au projet : '+FB_CLUB_ID:'Non configuré — mode hors ligne (localStorage).')+'</div>'
         +'</div>'
 
         // Instructions
         +'<div style="background:rgba(253,106,3,.04);border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:14px;margin-bottom:18px;font-size:12px;color:#888;line-height:1.8">'
-          +'<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">Comment configurer</div>'
+          +'<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">Comment configurer</div>'
           +'<div>1. Créez un projet gratuit sur <a href="https://console.firebase.google.com" target="_blank" style="color:#60A8D0">console.firebase.google.com</a></div>'
           +'<div>2. Activez <strong style="color:#F0F0F0">Firestore Database</strong> (mode test)</div>'
           +'<div>3. Dans Paramètres du projet → Config Web → copiez l\'objet <code style="color:#388E3C;background:#13273D;padding:1px 5px;border-radius:3px">firebaseConfig</code></div>'
@@ -1570,21 +1570,21 @@ async function fbSetupWizard(){
         +'</div>'
 
         // Config input
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Configuration Firebase (JSON)</div>'
+        +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Configuration Firebase (JSON)</div>'
         +'<textarea id="fb-config-input" rows="7" placeholder=\'{\n  "apiKey": "AIza...",\n  "authDomain": "...",\n  "projectId": "...",\n  "storageBucket": "...",\n  "messagingSenderId": "...",\n  "appId": "..."\n}\' style="background:#0B1929;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:12px;color:#F0F0F0;font-family:monospace;font-size:11px;outline:none;width:100%;resize:vertical;transition:border-color .2s;margin-bottom:12px" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'+( cfg?JSON.stringify(cfg.config,null,2):'' )+'</textarea>'
 
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Identifiant du club (unique)</div>'
-        +'<input id="fb-club-id" type="text" value="'+(cfg?cfg.clubId:'')+'" placeholder="ex: ffp-monclub-2026" style="background:#1B3450;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:6px;transition:border-color .2s" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'
+        +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Identifiant du club (unique)</div>'
+        +'<input id="fb-club-id" type="text" value="'+(cfg?cfg.clubId:'')+'" placeholder="ex: ffp-monclub-2026" style="background:#1B3450;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:6px;transition:border-color .2s" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'
         +'<div style="font-size:11px;color:#6F849A;margin-bottom:16px">Utilisez un identifiant sans espaces ni caractères spéciaux. Ex: <code style="color:#888">fc-bordeaux-u12</code></div>'
 
-        +'<div id="fb-msg" style="min-height:20px;font-size:12px;margin-bottom:12px;font-family:Montserrat,sans-serif;font-weight:600"></div>'
+        +'<div id="fb-msg" style="min-height:20px;font-size:12px;margin-bottom:12px;font-family:Archivo,sans-serif;font-weight:600"></div>'
 
         +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
-          +'<button onclick="fbConnectAndSync()" style="flex:1;background:linear-gradient(135deg,#60A8D0,#4080B0);color:#fff;border:none;border-radius:7px;padding:11px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;min-width:140px">Connecter &amp; Synchroniser</button>'
-          +(isConnected?'<button onclick="fbPushAll().then(function(){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#4BC88A\';m.textContent=\'✓ Toutes les données envoyées vers Firebase !\';}}).catch(function(e){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#E24B4A\';m.textContent=\'Erreur: \'+e.message;}})" style="background:rgba(75,200,138,.1);border:1px solid rgba(75,200,138,.3);border-radius:7px;color:#4BC88A;padding:11px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">↑ Push données</button>':'')
-          +(isConnected?'<button onclick="fbFullSync().then(function(){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#4BC88A\';m.textContent=\'✓ Données synchronisées depuis Firebase !\';}location.reload();}).catch(function(e){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#E24B4A\';m.textContent=\'Erreur: \'+e.message;}})" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:7px;color:#60A8D0;padding:11px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">↓ Pull données</button>':'')
-          +(isConnected?'<button onclick="if(confirm(\'Déconnecter Firebase ? L\\\'app continuera avec localStorage.\'))fbDisconnect()" style="background:transparent;border:1px solid rgba(226,75,74,.2);border-radius:7px;color:#E24B4A;padding:11px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Déconnecter</button>':'')
-          +'<button onclick="document.getElementById(\'firebase-modal\').style.display=\'none\'" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:11px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600">Fermer</button>'
+          +'<button onclick="fbConnectAndSync()" style="flex:1;background:linear-gradient(135deg,#60A8D0,#4080B0);color:#fff;border:none;border-radius:7px;padding:11px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;min-width:140px">Connecter &amp; Synchroniser</button>'
+          +(isConnected?'<button onclick="fbPushAll().then(function(){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#4BC88A\';m.textContent=\'✓ Toutes les données envoyées vers Firebase !\';}}).catch(function(e){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#E24B4A\';m.textContent=\'Erreur: \'+e.message;}})" style="background:rgba(75,200,138,.1);border:1px solid rgba(75,200,138,.3);border-radius:7px;color:#4BC88A;padding:11px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">↑ Push données</button>':'')
+          +(isConnected?'<button onclick="fbFullSync().then(function(){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#4BC88A\';m.textContent=\'✓ Données synchronisées depuis Firebase !\';}location.reload();}).catch(function(e){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#E24B4A\';m.textContent=\'Erreur: \'+e.message;}})" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:7px;color:#60A8D0;padding:11px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">↓ Pull données</button>':'')
+          +(isConnected?'<button onclick="if(confirm(\'Déconnecter Firebase ? L\\\'app continuera avec localStorage.\'))fbDisconnect()" style="background:transparent;border:1px solid rgba(226,75,74,.2);border-radius:7px;color:#E24B4A;padding:11px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Déconnecter</button>':'')
+          +'<button onclick="document.getElementById(\'firebase-modal\').style.display=\'none\'" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:11px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600">Fermer</button>'
         +'</div>'
 
       +'</div>'
@@ -1761,8 +1761,8 @@ function kpiCard(label, value, icon, color) {
   return '<div style="background:#182F48;border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:14px 12px;text-align:center;position:relative;overflow:hidden;transition:all .2s" onmouseover="this.style.borderColor=\''+color.replace('#','rgba(').replace(/(..)(..)(..)/, function(m,r,g,b){ return parseInt(r,16)+','+parseInt(g,16)+','+parseInt(b,16)+','; })+'0.4)\'" onmouseout="this.style.borderColor=\'rgba(255,255,255,.05)\'">'
     + '<div style="position:absolute;top:0;left:0;right:0;height:2px;background:'+color+'"></div>'
     + '<div style="font-size:20px;margin-bottom:6px">'+icon+'</div>'
-    + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:'+color+';line-height:1;margin-bottom:4px">'+value+'</div>'
-    + '<div style="font-size:10px;color:#888;font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase">'+label+'</div>'
+    + '<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:18px;color:'+color+';line-height:1;margin-bottom:4px">'+value+'</div>'
+    + '<div style="font-size:10px;color:#888;font-family:Archivo,sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase">'+label+'</div>'
     + '</div>';
 }
 
@@ -1778,7 +1778,7 @@ function buildHistogram(bins, labels, colors, title, yLabel) {
   for(var yv=0; yv<=maxV; yv+=Math.ceil(maxV/4)) {
     var yy = PAD.t + CH - (yv/maxV)*CH;
     svg += '<line x1="'+PAD.l+'" y1="'+yy.toFixed(1)+'" x2="'+(W-PAD.r)+'" y2="'+yy.toFixed(1)+'" stroke="rgba(255,255,255,.04)" stroke-width="1"/>';
-    svg += '<text x="'+(PAD.l-5)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-size="9" fill="#444" font-family="Montserrat,sans-serif">'+yv+'</text>';
+    svg += '<text x="'+(PAD.l-5)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-size="9" fill="#444" font-family="Archivo,sans-serif">'+yv+'</text>';
   }
   // Bars
   bins.forEach(function(v, i) {
@@ -1787,9 +1787,9 @@ function buildHistogram(bins, labels, colors, title, yLabel) {
     var by = PAD.t + CH - bh;
     var col = colors[i];
     svg += '<rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+col+'" rx="3" opacity=".85"/>';
-    if(v>0) svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(by-4).toFixed(1)+'" text-anchor="middle" font-size="11" fill="'+col+'" font-family="Montserrat,sans-serif" font-weight="700">'+v+'</text>';
-    svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(PAD.t+CH+14).toFixed(1)+'" text-anchor="middle" font-size="9" fill="#888" font-family="Montserrat,sans-serif">'+labels[i]+'</text>';
-    svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(PAD.t+CH+26).toFixed(1)+'" text-anchor="middle" font-size="8" fill="#444" font-family="Montserrat,sans-serif">joueurs</text>';
+    if(v>0) svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(by-4).toFixed(1)+'" text-anchor="middle" font-size="11" fill="'+col+'" font-family="Archivo,sans-serif" font-weight="700">'+v+'</text>';
+    svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(PAD.t+CH+14).toFixed(1)+'" text-anchor="middle" font-size="9" fill="#888" font-family="Archivo,sans-serif">'+labels[i]+'</text>';
+    svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(PAD.t+CH+26).toFixed(1)+'" text-anchor="middle" font-size="8" fill="#444" font-family="Archivo,sans-serif">joueurs</text>';
   });
   // Axes
   svg += '<line x1="'+PAD.l+'" y1="'+PAD.t+'" x2="'+PAD.l+'" y2="'+(PAD.t+CH)+'" stroke="rgba(255,255,255,.08)" stroke-width="1"/>';
@@ -1816,7 +1816,7 @@ function buildTeamRadar(cats) {
     var p=pt(10,i);
     svg += '<line x1="'+CX+'" y1="'+CY+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="rgba(255,255,255,.06)" stroke-width="1"/>';
     var lp=pt(12.5,i);
-    svg += '<text x="'+lp[0].toFixed(1)+'" y="'+lp[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#666" font-family="Montserrat,sans-serif" font-weight="700">'+CAT_LABELS[cats[i]].slice(0,4).toUpperCase()+'</text>';
+    svg += '<text x="'+lp[0].toFixed(1)+'" y="'+lp[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#666" font-family="Archivo,sans-serif" font-weight="700">'+CAT_LABELS[cats[i]].slice(0,4).toUpperCase()+'</text>';
   });
   // Team polygons
   teams.forEach(function(team, ti){
@@ -1834,7 +1834,7 @@ function buildTeamRadar(cats) {
   teams.forEach(function(t,i){
     var lx = 10 + i*100;
     svg += '<rect x="'+lx+'" y="'+legY+'" width="12" height="8" rx="2" fill="'+teamColors[i]+'" opacity=".8"/>';
-    svg += '<text x="'+(lx+16)+'" y="'+(legY+7)+'" font-size="9" fill="#888" font-family="Montserrat,sans-serif">'+t+'</text>';
+    svg += '<text x="'+(lx+16)+'" y="'+(legY+7)+'" font-size="9" fill="#888" font-family="Archivo,sans-serif">'+t+'</text>';
   });
   svg += '</svg>';
   return svg;
@@ -1849,7 +1849,7 @@ function buildHeatmap(cats) {
   var totalH = headerH + topN * cellH;
 
   var html = '<div style="overflow-x:auto;overflow-y:auto;max-height:480px">';
-  html += '<table style="border-collapse:collapse;font-family:Montserrat,sans-serif;min-width:'+totalW+'px">';
+  html += '<table style="border-collapse:collapse;font-family:Archivo,sans-serif;min-width:'+totalW+'px">';
   // Header
   html += '<thead><tr><th style="width:'+labelW+'px;padding:6px 8px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:#182F48;z-index:2">Joueur</th>';
   cats.forEach(function(c){
@@ -1869,16 +1869,16 @@ function buildHeatmap(cats) {
     cats.forEach(function(c){
       var v = cA(p,c);
       var hc = heatColor(v);
-      html += '<td style="padding:3px 2px;text-align:center"><div style="background:'+hc.bg+';color:'+hc.text+';font-size:10px;font-weight:700;font-family:Montserrat,sans-serif;border-radius:4px;padding:3px 0;margin:0 2px">'+v.toFixed(1)+'</div></td>';
+      html += '<td style="padding:3px 2px;text-align:center"><div style="background:'+hc.bg+';color:'+hc.text+';font-size:10px;font-weight:700;font-family:Archivo,sans-serif;border-radius:4px;padding:3px 0;margin:0 2px">'+v.toFixed(1)+'</div></td>';
     });
     var sc_hc = heatColor(p.score);
-    html += '<td style="padding:3px 4px;text-align:center"><div style="background:'+sc_hc.bg+';color:'+sc_hc.text+';font-size:10px;font-weight:800;font-family:Montserrat,sans-serif;border-radius:4px;padding:3px 0">'+p.score.toFixed(1)+'</div></td>';
+    html += '<td style="padding:3px 4px;text-align:center"><div style="background:'+sc_hc.bg+';color:'+sc_hc.text+';font-size:10px;font-weight:800;font-family:Archivo,sans-serif;border-radius:4px;padding:3px 0">'+p.score.toFixed(1)+'</div></td>';
     html += '</tr>';
   });
   html += '</tbody></table></div>';
 
   // Legend
-  html += '<div style="display:flex;gap:16px;margin-top:10px;font-size:10px;color:#888;font-family:Montserrat,sans-serif;flex-wrap:wrap">';
+  html += '<div style="display:flex;gap:16px;margin-top:10px;font-size:10px;color:#888;font-family:Archivo,sans-serif;flex-wrap:wrap">';
   [{label:'≥ 7.5 Excellent',c:'#4BC88A'},{label:'6–7.5 Bon',c:'#FD6A03'},{label:'4.5–6 Prog.',c:'#C89020'},{label:'< 4.5 Faible',c:'#E24B4A'}].forEach(function(l){
     html += '<div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:'+l.c+';opacity:.5"></div>'+l.label+'</div>';
   });
@@ -1908,7 +1908,7 @@ function buildPosteStats() {
       + '<div style="font-size:12px;font-weight:600;min-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+poste+'</div>'
       + '<div style="font-size:10px;color:#6F849A;min-width:50px">'+pl.length+' joueur'+(pl.length>1?'s':'')+'</div>'
       + '<div style="flex:1;height:5px;background:#222;border-radius:3px;overflow:hidden"><div style="height:100%;background:'+hc.text+';border-radius:3px;width:'+(avgScore*10)+'%;transition:width .5s"></div></div>'
-      + '<div style="min-width:35px;text-align:right;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;color:'+hc.text+'">'+avgScore.toFixed(1)+'</div>'
+      + '<div style="min-width:35px;text-align:right;font-family:Archivo,sans-serif;font-weight:700;font-size:12px;color:'+hc.text+'">'+avgScore.toFixed(1)+'</div>'
       + '<div style="font-size:10px;color:#888;min-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Best: '+best.prenom+'</div>'
       + '</div>';
   });
@@ -1925,7 +1925,7 @@ function buildCatBars(cats, catAvgs) {
     var col = CAT_COLORS[ca.c];
     var lbl = CAT_LABELS[ca.c];
     html += '<div>';
-    html += '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="font-weight:600;color:'+col+'">'+lbl+'</span><span style="font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;color:'+col+'">'+ca.v.toFixed(2)+'/10</span></div>';
+    html += '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="font-weight:600;color:'+col+'">'+lbl+'</span><span style="font-family:Archivo,sans-serif;font-weight:700;font-size:11px;color:'+col+'">'+ca.v.toFixed(2)+'/10</span></div>';
     // Per team
     html += '<div style="display:flex;flex-direction:column;gap:3px">';
     teams.forEach(function(team, ti){
@@ -1934,9 +1934,9 @@ function buildCatBars(cats, catAvgs) {
       var teamCatAvg = members.reduce(function(s,p){return s+cA(p,ca.c);},0)/members.length;
       var tc = teamColors[ti];
       html += '<div style="display:flex;align-items:center;gap:8px">'
-        + '<div style="font-size:10px;color:#888;min-width:58px;font-family:Montserrat,sans-serif;font-weight:600">'+team+'</div>'
+        + '<div style="font-size:10px;color:#888;min-width:58px;font-family:Archivo,sans-serif;font-weight:600">'+team+'</div>'
         + '<div style="flex:1;height:4px;background:#222;border-radius:2px;overflow:hidden"><div style="height:100%;background:'+tc+';border-radius:2px;width:'+(teamCatAvg*10)+'%;transition:width .5s"></div></div>'
-        + '<div style="font-size:10px;font-weight:700;color:'+tc+';font-family:Montserrat,sans-serif;min-width:28px;text-align:right">'+teamCatAvg.toFixed(1)+'</div>'
+        + '<div style="font-size:10px;font-weight:700;color:'+tc+';font-family:Archivo,sans-serif;min-width:28px;text-align:right">'+teamCatAvg.toFixed(1)+'</div>'
         + '</div>';
     });
     html += '</div></div>';
@@ -1960,7 +1960,7 @@ function buildEvoChart() {
   [5,6,7,8].forEach(function(v){
     var y=py(v);
     svg+='<line x1="'+PAD.l+'" y1="'+y.toFixed(1)+'" x2="'+(W-PAD.r)+'" y2="'+y.toFixed(1)+'" stroke="rgba(255,255,255,.04)" stroke-width="1"/>';
-    svg+='<text x="'+(PAD.l-4)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="9" fill="#444" font-family="Montserrat,sans-serif">'+v+'</text>';
+    svg+='<text x="'+(PAD.l-4)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="9" fill="#444" font-family="Archivo,sans-serif">'+v+'</text>';
   });
   ['Équipe 1','Équipe 2','Équipe 3'].forEach(function(team){
     var col=teamColors[team];
@@ -1974,14 +1974,14 @@ function buildEvoChart() {
     pts.forEach(function(p){ svg+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="'+col+'" stroke="#000" stroke-width="1"/>'; });
   });
   snaps.forEach(function(s,i){
-    svg+='<text x="'+px(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="8" fill="#444" font-family="Montserrat,sans-serif">'+s.label.slice(0,10)+'</text>';
+    svg+='<text x="'+px(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="8" fill="#444" font-family="Archivo,sans-serif">'+s.label.slice(0,10)+'</text>';
   });
   // Legend
   var teams=['Équipe 1','Équipe 2','Équipe 3'];
   teams.forEach(function(t,i){
     var lx=PAD.l+i*100;
     svg+='<rect x="'+lx+'" y="'+(PAD.t-12)+'" width="10" height="8" rx="2" fill="'+teamColors[t]+'"/>';
-    svg+='<text x="'+(lx+13)+'" y="'+(PAD.t-5)+'" font-size="9" fill="#888" font-family="Montserrat,sans-serif">'+t+'</text>';
+    svg+='<text x="'+(lx+13)+'" y="'+(PAD.t-5)+'" font-size="9" fill="#888" font-family="Archivo,sans-serif">'+t+'</text>';
   });
   svg+='</svg>';
   return svg;

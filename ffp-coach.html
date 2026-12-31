@@ -11,83 +11,83 @@
 <style>
 :root{--os-blue:#2E86F0;--gl:#FF8630;--bg2:#182F48;--bg3:#1B3450;--bd:1px solid rgba(253,106,3,.13);--bd2:1px solid rgba(253,106,3,.35);--glow:0 0 22px rgba(253,106,3,.18)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;color:#F0F0F0}
+html,body{min-height:100vh;font-family:'Archivo',sans-serif;background:#0B1929;color:#F0F0F0}
 .tab{display:none!important}.tab.on{display:block!important}
-.nb{padding:0 11px;height:50px;background:transparent;border:none;color:#888;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;display:inline-flex!important;align-items:center}
+.nb{padding:0 11px;height:50px;background:transparent;border:none;color:#888;cursor:pointer;font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;display:inline-flex!important;align-items:center}
 .nb:hover{color:#388E3C}.nb.on{color:#2E86F0;border-bottom-color:#2E86F0}
 .ag-view-btn{padding:6px 13px;height:auto;border-bottom:none;border:1px solid rgba(0,0,0,.15);border-radius:6px}
 .ag-view-btn.on{background:rgba(46,134,240,.08);border-color:rgba(46,134,240,.5)}
 .card{background:#182F48;border:var(--bd);border-radius:10px;padding:16px 20px}
-.ct{font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:12px}
+.ct{font-family:'Archivo',sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:12px}
 .sep{height:1px;margin:12px 0;background:linear-gradient(to right,transparent,rgba(253,106,3,.15),transparent)}
 .pt2{display:flex;align-items:center;gap:11px;margin-bottom:16px;flex-wrap:wrap}
-.pt2 h2{font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px}
+.pt2 h2{font-family:'Archivo',sans-serif;font-weight:700;font-size:16px}
 .dv{flex:1;height:1px;background:linear-gradient(to right,rgba(253,106,3,.2),transparent)}
-.gpill{background:rgba(253,106,3,.07);border:var(--bd);border-radius:20px;padding:3px 12px;font-size:11px;color:#2E86F0;font-family:'Montserrat',sans-serif;font-weight:600;white-space:nowrap}
+.gpill{background:rgba(253,106,3,.07);border:var(--bd);border-radius:20px;padding:3px 12px;font-size:11px;color:#2E86F0;font-family:'Archivo',sans-serif;font-weight:600;white-space:nowrap}
 .mg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px}
 .mc{background:#1B3450;border:var(--bd);border-radius:10px;padding:13px 15px;position:relative;overflow:hidden;transition:all .2s}
 .mc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,#FD6A03,#FF8630)}
 .mc:hover{border-color:rgba(253,106,3,.24);box-shadow:var(--glow)}
-.mlbl{font-size:10px;color:#888;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;font-family:'Montserrat',sans-serif}
-.mval{font-family:'Montserrat',sans-serif;font-weight:800;font-size:24px;color:#2E86F0;line-height:1}
+.mlbl{font-size:10px;color:#888;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;font-family:'Archivo',sans-serif}
+.mval{font-family:'Archivo',sans-serif;font-weight:800;font-size:24px;color:#2E86F0;line-height:1}
 .msub{font-size:11px;color:#6F849A;margin-top:2px}.mbg{position:absolute;bottom:6px;right:10px;font-size:24px;opacity:.09}
 .tgr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 .tcard{background:#182F48;border:var(--bd);border-radius:10px;overflow:hidden}
 .th{padding:10px 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:var(--bd)}
 .th.e1{background:linear-gradient(135deg,rgba(253,106,3,.1),transparent)}.th.e2{background:linear-gradient(135deg,rgba(192,192,192,.07),transparent)}.th.e3{background:linear-gradient(135deg,rgba(205,127,50,.08),transparent)}
-.tn{font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px}
+.tn{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px}
 .c1{color:#2E86F0}.c2{color:#C0C0C0}.c3{color:#CD7F32}
 .tpl{max-height:240px;overflow-y:auto}
 .tp{display:flex;align-items:center;gap:8px;padding:6px 13px;cursor:pointer;transition:background .1s}.tp:hover{background:rgba(253,106,3,.04)}
-.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:700;flex-shrink:0}
-.sb{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:700;flex-shrink:0}
+.sb{font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
 .sg{background:rgba(253,106,3,.12);color:#2E86F0;border:1px solid rgba(253,106,3,.23)}.ss{background:rgba(192,192,192,.08);color:#C0C0C0;border:1px solid rgba(192,192,192,.17)}.sb2{background:rgba(205,127,50,.09);color:#CD7F32;border:1px solid rgba(205,127,50,.2)}.sl2{background:rgba(120,120,120,.08);color:#64748B;border:1px solid rgba(120,120,120,.17)}
 .pc{font-size:10px;color:#6F849A;background:#222;border-radius:4px;padding:1px 5px;flex-shrink:0}
 .ci{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03)}.ci:last-child{border-bottom:none}
 .cdot{width:6px;height:6px;border-radius:50%;background:#FD6A03;flex-shrink:0;margin-top:5px}
-.cdt{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#2E86F0;min-width:68px;padding-top:2px}.cev{font-size:12px;line-height:1.5}
-.inp{background:#1B3450;border:var(--bd);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:'Raleway',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.cdt{font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;color:#2E86F0;min-width:68px;padding-top:2px}.cev{font-size:12px;line-height:1.5}
+.inp{background:#1B3450;border:var(--bd);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:'Archivo',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
 .inp:focus{border-color:rgba(253,106,3,.35)}.inp::placeholder{color:#6F849A}.inp option{background:#1B3450}
-.ptbl{width:100%;border-collapse:collapse}.ptbl th{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#6F849A;padding:8px 9px;text-align:left;border-bottom:1px solid rgba(253,106,3,.09)}.ptbl td{padding:8px 9px;border-bottom:1px solid rgba(255,255,255,.022);font-size:12px}.ptbl tr{cursor:pointer;transition:background .1s}.ptbl tr:hover td{background:rgba(253,106,3,.03)}
-.rtbl{width:100%;border-collapse:collapse}.rtbl th{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#6F849A;padding:8px;text-align:left;border-bottom:1px solid rgba(253,106,3,.09);white-space:nowrap}.rtbl td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.022);font-size:12px;white-space:nowrap}.rtbl tr{cursor:pointer;transition:background .1s}.rtbl tr:hover td{background:rgba(253,106,3,.03)}
-.rn{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#6F849A;text-align:right}
+.ptbl{width:100%;border-collapse:collapse}.ptbl th{font-family:'Archivo',sans-serif;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#6F849A;padding:8px 9px;text-align:left;border-bottom:1px solid rgba(253,106,3,.09)}.ptbl td{padding:8px 9px;border-bottom:1px solid rgba(255,255,255,.022);font-size:12px}.ptbl tr{cursor:pointer;transition:background .1s}.ptbl tr:hover td{background:rgba(253,106,3,.03)}
+.rtbl{width:100%;border-collapse:collapse}.rtbl th{font-family:'Archivo',sans-serif;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#6F849A;padding:8px;text-align:left;border-bottom:1px solid rgba(253,106,3,.09);white-space:nowrap}.rtbl td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.022);font-size:12px;white-space:nowrap}.rtbl tr{cursor:pointer;transition:background .1s}.rtbl tr:hover td{background:rgba(253,106,3,.03)}
+.rn{font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;color:#6F849A;text-align:right}
 .b2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.pn{font-family:'Montserrat',sans-serif;font-weight:900;font-size:19px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:2px}
-.bw{margin-bottom:7px}.bwl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}.bwl .ll{color:#888}.bwl .vv{color:#2E86F0;font-family:'Montserrat',sans-serif;font-weight:600}
+.pn{font-family:'Archivo',sans-serif;font-weight:900;font-size:19px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:2px}
+.bw{margin-bottom:7px}.bwl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}.bwl .ll{color:#888}.bwl .vv{color:#2E86F0;font-family:'Archivo',sans-serif;font-weight:600}
 .btr{height:4px;background:#222;border-radius:2px;overflow:hidden}.bfi{height:100%;border-radius:2px;background:linear-gradient(to right,#FD6A03,#FF8630);transition:width .5s ease}
 .rcrd{background:#182F48;border:var(--bd);border-radius:10px;padding:15px;display:flex;flex-direction:column;align-items:center}
 .swg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .swc{background:#182F48;border-radius:10px;overflow:hidden}.swh{padding:10px 13px;display:flex;align-items:center;gap:8px;border-bottom:var(--bd)}.swh.gd{background:rgba(75,200,138,.06)}.swh.rd{background:rgba(226,75,74,.06)}
-.swt{font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase}.swt.g{color:#4BC88A}.swt.r{color:#E24B4A}
+.swt{font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase}.swt.g{color:#4BC88A}.swt.r{color:#E24B4A}
 .swd{width:7px;height:7px;border-radius:50%;flex-shrink:0}.swd.g{background:#4BC88A}.swd.r{background:#E24B4A}
 .swr{display:flex;align-items:flex-start;gap:8px;padding:7px 13px;border-bottom:1px solid rgba(255,255,255,.022)}.swr:last-child{border-bottom:none}
-.swk{font-family:'Montserrat',sans-serif;font-weight:600;font-size:12px;text-transform:capitalize}.swe{font-size:11px;color:#888;margin-top:2px;line-height:1.5}.swe::before{content:'→ ';color:#2E86F0}
+.swk{font-family:'Archivo',sans-serif;font-weight:600;font-size:12px;text-transform:capitalize}.swe{font-size:11px;color:#888;margin-top:2px;line-height:1.5}.swe::before{content:'→ ';color:#2E86F0}
 .ao{background:#182F48;border:var(--bd2);border-radius:10px;padding:18px;border-top:3px solid #FD6A03;display:none}.ao.on{display:block}.at{font-size:13px;line-height:1.85;white-space:pre-wrap}
 .s2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .edug{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.ec{background:#1B3450;border:var(--bd);border-radius:9px;padding:12px;text-align:center;transition:all .2s;cursor:default}.ec:hover{border-color:rgba(253,106,3,.27);box-shadow:var(--glow)}.ei{font-size:20px;margin-bottom:5px}.et{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#2E86F0;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}.ed{font-size:11px;color:#888;line-height:1.4}
-.pstrip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.pchip{background:#1B3450;border:var(--bd);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:7px;transition:all .2s;cursor:default}.pchip:hover{border-color:rgba(253,106,3,.27);box-shadow:var(--glow)}.pci{font-size:16px}.pcl{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#2E86F0;text-transform:uppercase;letter-spacing:1px}
-.codes-btn{background:transparent;border:var(--bd);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .2s}.codes-btn:hover{border-color:#2E86F0}
+.ec{background:#1B3450;border:var(--bd);border-radius:9px;padding:12px;text-align:center;transition:all .2s;cursor:default}.ec:hover{border-color:rgba(253,106,3,.27);box-shadow:var(--glow)}.ei{font-size:20px;margin-bottom:5px}.et{font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;color:#2E86F0;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}.ed{font-size:11px;color:#888;line-height:1.4}
+.pstrip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.pchip{background:#1B3450;border:var(--bd);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:7px;transition:all .2s;cursor:default}.pchip:hover{border-color:rgba(253,106,3,.27);box-shadow:var(--glow)}.pci{font-size:16px}.pcl{font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;color:#2E86F0;text-transform:uppercase;letter-spacing:1px}
+.codes-btn{background:transparent;border:var(--bd);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .2s}.codes-btn:hover{border-color:#2E86F0}
 .codes-panel{display:none}.codes-panel.open{display:block}
 .codes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:7px;max-height:280px;overflow-y:auto}
 .code-row{background:#1B3450;border:var(--bd);border-radius:8px;padding:9px 13px;display:flex;align-items:center;justify-content:space-between}
-.code-val{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:#2E86F0;background:rgba(46,134,240,.08);border:1px solid rgba(0,0,0,.15);padding:2px 9px;border-radius:5px;letter-spacing:2px}
-.btn-ai{background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:10px 18px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:all .2s;white-space:nowrap}.btn-ai:hover{box-shadow:0 0 20px rgba(253,106,3,.42);transform:translateY(-1px)}
-.bsel{flex:1;min-width:190px;background:#1B3450;border:var(--bd);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:'Raleway',sans-serif;font-size:13px;outline:none}.bsel option{background:#1B3450}
-.add-field{display:flex;flex-direction:column;gap:4px}.add-field label{font-size:11px;color:#888;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
-.add-input{background:#1B3450;border:var(--bd);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:'Raleway',sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s}.add-input:focus{border-color:rgba(253,106,3,.35)}.add-input option{background:#1B3450}
+.code-val{font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;color:#2E86F0;background:rgba(46,134,240,.08);border:1px solid rgba(0,0,0,.15);padding:2px 9px;border-radius:5px;letter-spacing:2px}
+.btn-ai{background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:10px 18px;cursor:pointer;font-family:'Archivo',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:all .2s;white-space:nowrap}.btn-ai:hover{box-shadow:0 0 20px rgba(253,106,3,.42);transform:translateY(-1px)}
+.bsel{flex:1;min-width:190px;background:#1B3450;border:var(--bd);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:'Archivo',sans-serif;font-size:13px;outline:none}.bsel option{background:#1B3450}
+.add-field{display:flex;flex-direction:column;gap:4px}.add-field label{font-size:11px;color:#888;font-family:'Archivo',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.add-input{background:#1B3450;border:var(--bd);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:'Archivo',sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s}.add-input:focus{border-color:rgba(253,106,3,.35)}.add-input option{background:#1B3450}
 .pend-card{background:#182F48;border:var(--bd);border-radius:10px;padding:16px 18px;margin-bottom:12px;border-left:3px solid #FF8630}
 .eval-prow{display:flex;align-items:center;gap:9px;padding:8px 14px;cursor:pointer;transition:background .1s;border-bottom:1px solid rgba(255,255,255,.025)}.eval-prow:hover{background:rgba(253,106,3,.04)}.eval-prow.sel{background:rgba(46,134,240,.07);border-left:3px solid #FD6A03}
 .eval-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.ev-done{background:#4BC88A;box-shadow:0 0 6px rgba(75,200,138,.4)}.ev-todo{background:#444}
-.eval-cat-hdr{font-family:'Montserrat',sans-serif;font-weight:800;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 0 8px;border-bottom:1px solid rgba(253,106,3,.15);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.eval-cat-hdr{font-family:'Archivo',sans-serif;font-weight:800;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 0 8px;border-bottom:1px solid rgba(253,106,3,.15);margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .sl-row{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.03)}.sl-row:last-child{border-bottom:none}
 .sl-lbl{font-size:12px;color:#888;min-width:120px;text-transform:capitalize}
 .sl{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;outline:none;cursor:pointer}
 .sl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#FD6A03;cursor:pointer;border:2px solid #000;box-shadow:0 0 8px rgba(253,106,3,.5)}
 .sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#FD6A03;cursor:pointer;border:2px solid #000}
-.sl-val{font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;color:#2E86F0;min-width:30px;text-align:right}
-.save-btn{width:100%;background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:14px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .25s;margin-top:8px}.save-btn:hover{box-shadow:0 0 24px rgba(46,134,240,.5);transform:translateY(-1px)}
-.save-ok{display:none;text-align:center;color:#4BC88A;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:9px;margin-top:4px}
+.sl-val{font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;color:#2E86F0;min-width:30px;text-align:right}
+.save-btn{width:100%;background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:14px;cursor:pointer;font-family:'Archivo',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .25s;margin-top:8px}.save-btn:hover{box-shadow:0 0 24px rgba(46,134,240,.5);transform:translateY(-1px)}
+.save-ok{display:none;text-align:center;color:#4BC88A;font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:9px;margin-top:4px}
 ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:#F0F4F8}::-webkit-scrollbar-thumb{background:rgba(253,106,3,.23);border-radius:2px}
 @media(max-width:780px){.mg{grid-template-columns:repeat(2,1fr)}.tgr,.b2,.swg,.s2{grid-template-columns:1fr}.edug{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -157,13 +157,13 @@ html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;c
   }
 })();
 </script>
-<header style="position:sticky;top:0;z-index:100;background:rgba(11,25,41,.97);border-bottom:1px solid rgba(253,106,3,.15);backdrop-filter:blur(10px);padding:0 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:52px"><a href="ffp-accueil.html" style="display:flex;align-items:center;gap:10px;padding:7px 0;text-decoration:none;flex-shrink:0"><img src="/logo-one-sport-football-white.png" style="height:34px;filter:drop-shadow(0 0 8px rgba(46,134,240,.5))"/><div style="line-height:1"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#FF8630,#FD6A03,#E6E6E6);-webkit-background-clip:text;-webkit-text-fill-color:transparent">One Sport</div><div style="font-size:8px;font-weight:600;letter-spacing:2px;color:#2E86F0;font-family:Montserrat,sans-serif;text-transform:uppercase">Espace Coach</div></div></a><span id="hdr-badge" style="background:rgba(46,134,240,.08);border:1px solid rgba(253,106,3,.28);border-radius:12px;padding:3px 10px;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#2E86F0">U12 · 2026-27</span><nav style="display:flex;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0"><button class="nb on" onclick="showTab('dashboard',this)">Dashboard</button><button class="nb" onclick="showTab('joueurs',this)">Joueurs</button><button class="nb" onclick="showTab('bilan',this)">Bilan &amp; IA</button><button class="nb" onclick="showTab('classement',this)">Classement</button><button class="nb" onclick="showTab('saison',this)">Suivi Saison</button><button class="nb" onclick="showTab('eval',this)" style="color:rgba(253,106,3,.6)">&#8853; Évals</button><button class="nb" onclick="showTab('stats',this);renderStats();" style="color:rgba(75,200,138,.6)">&#128202; Stats</button><button class="nb" onclick="showTab('agenda',this);renderAgenda();" style="color:rgba(96,168,208,.7)">&#128197; Agenda</button><button class="nb" onclick="showTab('inscriptions',this)" style="color:rgba(255,134,48,.6)">&#128101; Inscriptions<span id="nb-inscriptions-badge"></span></button></nav><div style="display:flex;align-items:center;gap:5px;flex-shrink:0"><a href="ffp-vie-club.html" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.25);border-radius:5px;color:#60A8D0;padding:5px 8px;font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none;white-space:nowrap">&#127967; Vie du Club</a><div style="position:relative"><select id="cat-sel" onchange="setCat(this)" style="appearance:none;background:rgba(253,106,3,.07);color:#2E86F0;border:1px solid rgba(46,134,240,.4);border-radius:4px;padding:5px 24px 5px 8px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;outline:none"><option value="U6">U6</option><option value="U7">U7</option><option value="U8">U8</option><option value="U9">U9</option><option value="U10">U10</option><option value="U11">U11</option><option value="U12" selected>U12</option><option value="U13">U13</option><option value="U14">U14</option><option value="U15">U15</option><option value="U16">U16</option><option value="U17">U17</option><option value="U18">U18</option><option value="U19">U19</option><option value="U20">U20</option></select><div style="position:absolute;right:7px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #FD6A03;pointer-events:none"></div></div><a href="ffp-competition.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:5px 10px;white-space:nowrap;margin-left:6px">🏆 Compétitions</a><a href="ffp-analyse-video.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:5px 10px;white-space:nowrap;margin-left:6px">🎬 Analyses vidéo</a><div id="user-pill" style="display:flex;align-items:center;gap:5px;border-left:1px solid rgba(253,106,3,.1);padding-left:8px"></div></div></header>
+<header style="position:sticky;top:0;z-index:100;background:rgba(11,25,41,.97);border-bottom:1px solid rgba(253,106,3,.15);backdrop-filter:blur(10px);padding:0 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:52px"><a href="ffp-accueil.html" style="display:flex;align-items:center;gap:10px;padding:7px 0;text-decoration:none;flex-shrink:0"><img src="/logo-one-sport-football-white.png" style="height:34px;filter:drop-shadow(0 0 8px rgba(46,134,240,.5))"/><div style="line-height:1"><div style="font-family:Archivo,sans-serif;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#FF8630,#FD6A03,#E6E6E6);-webkit-background-clip:text;-webkit-text-fill-color:transparent">One Sport</div><div style="font-size:8px;font-weight:600;letter-spacing:2px;color:#2E86F0;font-family:Archivo,sans-serif;text-transform:uppercase">Espace Coach</div></div></a><span id="hdr-badge" style="background:rgba(46,134,240,.08);border:1px solid rgba(253,106,3,.28);border-radius:12px;padding:3px 10px;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;color:#2E86F0">U12 · 2026-27</span><nav style="display:flex;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0"><button class="nb on" onclick="showTab('dashboard',this)">Dashboard</button><button class="nb" onclick="showTab('joueurs',this)">Joueurs</button><button class="nb" onclick="showTab('bilan',this)">Bilan &amp; IA</button><button class="nb" onclick="showTab('classement',this)">Classement</button><button class="nb" onclick="showTab('saison',this)">Suivi Saison</button><button class="nb" onclick="showTab('eval',this)" style="color:rgba(253,106,3,.6)">&#8853; Évals</button><button class="nb" onclick="showTab('stats',this);renderStats();" style="color:rgba(75,200,138,.6)">&#128202; Stats</button><button class="nb" onclick="showTab('agenda',this);renderAgenda();" style="color:rgba(96,168,208,.7)">&#128197; Agenda</button><button class="nb" onclick="showTab('inscriptions',this)" style="color:rgba(255,134,48,.6)">&#128101; Inscriptions<span id="nb-inscriptions-badge"></span></button></nav><div style="display:flex;align-items:center;gap:5px;flex-shrink:0"><a href="ffp-vie-club.html" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.25);border-radius:5px;color:#60A8D0;padding:5px 8px;font-family:Archivo,sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none;white-space:nowrap">&#127967; Vie du Club</a><div style="position:relative"><select id="cat-sel" onchange="setCat(this)" style="appearance:none;background:rgba(253,106,3,.07);color:#2E86F0;border:1px solid rgba(46,134,240,.4);border-radius:4px;padding:5px 24px 5px 8px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;outline:none"><option value="U6">U6</option><option value="U7">U7</option><option value="U8">U8</option><option value="U9">U9</option><option value="U10">U10</option><option value="U11">U11</option><option value="U12" selected>U12</option><option value="U13">U13</option><option value="U14">U14</option><option value="U15">U15</option><option value="U16">U16</option><option value="U17">U17</option><option value="U18">U18</option><option value="U19">U19</option><option value="U20">U20</option></select><div style="position:absolute;right:7px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #FD6A03;pointer-events:none"></div></div><a href="ffp-competition.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:5px 10px;white-space:nowrap;margin-left:6px">🏆 Compétitions</a><a href="ffp-analyse-video.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:5px 10px;white-space:nowrap;margin-left:6px">🎬 Analyses vidéo</a><div id="user-pill" style="display:flex;align-items:center;gap:5px;border-left:1px solid rgba(253,106,3,.1);padding-left:8px"></div></div></header>
 <main style="max-width:1280px;margin:0 auto;padding:20px 22px">
 <section id="t-dashboard" class="tab on">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
     <div id="eval-widget" style="flex:1;min-width:200px;background:#182F48;border:var(--bd);border-radius:10px;padding:12px 16px;border-left:3px solid #FD6A03;cursor:pointer"></div>
     <div style="display:flex;gap:8px;flex-shrink:0">
-      <span id="pending-badge" style="background:rgba(253,106,3,.07);border:var(--bd);border-radius:20px;padding:5px 14px;font-size:11px;color:#2E86F0;font-family:Montserrat,sans-serif;font-weight:600;cursor:pointer">Aucune demande</span>
+      <span id="pending-badge" style="background:rgba(253,106,3,.07);border:var(--bd);border-radius:20px;padding:5px 14px;font-size:11px;color:#2E86F0;font-family:Archivo,sans-serif;font-weight:600;cursor:pointer">Aucune demande</span>
       <button class="codes-btn" onclick="toggleCodes()">&#128273; Codes parents</button>
     </div>
   </div>
@@ -172,14 +172,14 @@ html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;c
   <div class="mg" id="d-met"></div>
   <div style="display:grid;grid-template-columns:7fr 3fr;gap:12px">
     <div><div class="pt2"><h2>Composition des équipes</h2><div class="dv"></div><span class="gpill" id="dash-cat">U12 · 2026-27</span></div><div class="tgr" id="d-teams"></div></div>
-    <div><div class="pt2"><h2>Prochains événements</h2><div class="dv"></div><a href="ffp-vie-club.html" style="font-size:10px;color:#60A8D0;font-family:Montserrat,sans-serif;font-weight:600;text-decoration:none">Tout voir →</a></div><div class="card" id="d-cal"></div></div>
+    <div><div class="pt2"><h2>Prochains événements</h2><div class="dv"></div><a href="ffp-vie-club.html" style="font-size:10px;color:#60A8D0;font-family:Archivo,sans-serif;font-weight:600;text-decoration:none">Tout voir →</a></div><div class="card" id="d-cal"></div></div>
   </div>
 </section>
 <section id="t-joueurs" class="tab">
   <div class="pt2"><h2>Effectif</h2><div class="dv"></div><span class="gpill" id="jcnt">30 joueurs</span></div>
   <div style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <button onclick="toggleAddForm()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:9px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>
-    <div id="add-success" style="display:none;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;color:#4BC88A">✓ Ajouté !</div>
+    <button onclick="toggleAddForm()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:9px 18px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>
+    <div id="add-success" style="display:none;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;color:#4BC88A">✓ Ajouté !</div>
   </div>
   <div id="add-form-wrap" style="display:none;margin-bottom:18px"><div class="card" style="border-top:3px solid #FD6A03"><div class="ct">Nouveau joueur</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px">
@@ -192,8 +192,8 @@ html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;c
     </div>
     <div class="add-field" style="margin-bottom:14px"><label>Notes</label><textarea class="add-input" id="add-notes" rows="2" style="resize:vertical"></textarea></div>
     <div style="display:flex;gap:10px">
-      <button onclick="submitManualPlayer()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:10px 24px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Enregistrer</button>
-      <button onclick="toggleAddForm()" style="background:transparent;color:#888;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:10px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px">Annuler</button>
+      <button onclick="submitManualPlayer()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:10px 24px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Enregistrer</button>
+      <button onclick="toggleAddForm()" style="background:transparent;color:#888;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:10px 18px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px">Annuler</button>
     </div>
   </div></div>
   <div style="display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap">
@@ -210,15 +210,15 @@ html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;c
     <div class="pt2" style="margin:0;flex:1"><h2>Bilan &amp; Programme IA</h2><div class="dv"></div></div>
     <select class="bsel" id="bsel" onchange="renderB()"></select>
     <button class="btn-ai" onclick="genAI()">&#10022; IA</button>
-    <button onclick="var id=+document.getElementById('bsel').value;exportPDF(id)" style="background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.25);border-radius:6px;color:#E87060;padding:10px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap">📄 PDF</button>
-    <button onclick="var id=+document.getElementById('bsel').value;emailBilan(id)" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.25);border-radius:6px;color:#60A8D0;padding:10px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap">✉️ Email</button>
-    <a href="ffp-bilan.html" style="background:rgba(253,106,3,.12);border:1px solid rgba(253,106,3,.4);border-radius:6px;color:#FD6A03;padding:10px 14px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px">&#128203; Dossier Positionnement</a>
+    <button onclick="var id=+document.getElementById('bsel').value;exportPDF(id)" style="background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.25);border-radius:6px;color:#E87060;padding:10px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap">📄 PDF</button>
+    <button onclick="var id=+document.getElementById('bsel').value;emailBilan(id)" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.25);border-radius:6px;color:#60A8D0;padding:10px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap">✉️ Email</button>
+    <a href="ffp-bilan.html" style="background:rgba(253,106,3,.12);border:1px solid rgba(253,106,3,.4);border-radius:6px;color:#FD6A03;padding:10px 14px;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px">&#128203; Dossier Positionnement</a>
   </div><div id="bcnt"></div>
 </section>
 <section id="t-classement" class="tab">
   <div class="pt2" style="flex-wrap:wrap;gap:8px"><h2>Classement général</h2><div class="dv"></div>
-    <button onclick="exportGroupPDF()" style="background:rgba(226,75,74,.07);border:1px solid rgba(226,75,74,.2);border-radius:6px;color:#E87060;padding:7px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">📄 PDF</button>
-    <button onclick="emailGroupBilans()" style="background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.2);border-radius:6px;color:#60A8D0;padding:7px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">✉️ Email</button>
+    <button onclick="exportGroupPDF()" style="background:rgba(226,75,74,.07);border:1px solid rgba(226,75,74,.2);border-radius:6px;color:#E87060;padding:7px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">📄 PDF</button>
+    <button onclick="emailGroupBilans()" style="background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.2);border-radius:6px;color:#60A8D0;padding:7px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">✉️ Email</button>
   </div>
   <div class="tgr" style="margin-bottom:14px" id="r-teams"></div>
   <div class="card" style="padding:0;overflow:hidden"><div style="overflow-x:auto;max-height:430px;overflow-y:auto">
@@ -235,22 +235,22 @@ html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;c
 </section>
 <section id="t-eval" class="tab">
   <div class="pt2" style="flex-wrap:wrap;gap:8px"><h2>Évaluations terrain</h2><div class="dv"></div><span class="gpill" id="eval-prog">0 / 30</span>
-    <button onclick="showSnapshotModal()" style="background:rgba(46,134,240,.08);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:7px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">📸 Snapshot</button>
+    <button onclick="showSnapshotModal()" style="background:rgba(46,134,240,.08);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:7px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">📸 Snapshot</button>
   </div>
   <div style="height:5px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:12px"><div id="eval-bar" style="height:100%;background:linear-gradient(to right,#FD6A03,#FF8630);border-radius:3px;width:0%;transition:width .5s"></div></div>
-  <div style="margin-bottom:14px"><button onclick="var h=document.getElementById('hist-wrap');h.style.display=h.style.display==='none'?'block':'none';if(h.style.display==='block')renderHistory()" style="background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.2);border-radius:6px;color:#60A8D0;padding:7px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">📈 Historique</button>
+  <div style="margin-bottom:14px"><button onclick="var h=document.getElementById('hist-wrap');h.style.display=h.style.display==='none'?'block':'none';if(h.style.display==='block')renderHistory()" style="background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.2);border-radius:6px;color:#60A8D0;padding:7px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">📈 Historique</button>
   <div id="hist-wrap" style="display:none;margin-top:12px;background:#0D0D0D;border:var(--bd);border-radius:10px;padding:16px"><div class="ct">Historique</div><div id="hist-content"></div></div></div>
   <div style="display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start">
     <div class="card" style="padding:0;overflow:hidden;position:sticky;top:60px">
-      <div style="padding:11px 14px;border-bottom:var(--bd);display:flex;align-items:center;justify-content:space-between"><div class="ct" style="margin:0">Joueurs</div><button onclick="resetEvals()" style="font-size:10px;color:#6F849A;background:none;border:none;cursor:pointer;font-family:Montserrat,sans-serif" onmouseover="this.style.color='#E24B4A'" onmouseout="this.style.color='#444'">Réinit.</button></div>
+      <div style="padding:11px 14px;border-bottom:var(--bd);display:flex;align-items:center;justify-content:space-between"><div class="ct" style="margin:0">Joueurs</div><button onclick="resetEvals()" style="font-size:10px;color:#6F849A;background:none;border:none;cursor:pointer;font-family:Archivo,sans-serif" onmouseover="this.style.color='#E24B4A'" onmouseout="this.style.color='#444'">Réinit.</button></div>
       <div style="max-height:calc(100vh - 220px);overflow-y:auto" id="eval-list"></div>
     </div>
-    <div id="eval-form"><div class="card" style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:36px;margin-bottom:12px">📋</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;text-transform:uppercase">Sélectionnez un joueur</div></div></div>
+    <div id="eval-form"><div class="card" style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:36px;margin-bottom:12px">📋</div><div style="font-family:Archivo,sans-serif;font-size:12px;font-weight:600;text-transform:uppercase">Sélectionnez un joueur</div></div></div>
   </div>
 </section>
 <section id="t-stats" class="tab">
   <div class="pt2"><h2>Tableau de bord statistiques</h2><div class="dv"></div>
-    <button onclick="renderStats()" style="background:transparent;border:var(--bd);border-radius:6px;color:#4BC88A;padding:7px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">↻ Actualiser</button>
+    <button onclick="renderStats()" style="background:transparent;border:var(--bd);border-radius:6px;color:#4BC88A;padding:7px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">↻ Actualiser</button>
   </div>
   <div id="stats-content"></div>
 </section>
@@ -259,9 +259,9 @@ html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;c
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
       <button class="ag-view-btn nb on" onclick="agToggleView('grid',this)">📅 Mensuel</button>
       <button class="ag-view-btn nb" onclick="agToggleView('list',this)">📋 Liste</button>
-      <button onclick="agGoToday()" style="background:transparent;border:var(--bd);border-radius:6px;color:#888;padding:6px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Aujourd'hui</button>
-      <button onclick="agShowForm(null,null)" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>
-      <a href="ffp-vie-club.html" style="border:1px solid rgba(96,168,208,.3);border-radius:6px;color:#60A8D0;padding:7px 12px;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;text-decoration:none">&#127967; Vie du Club</a>
+      <button onclick="agGoToday()" style="background:transparent;border:var(--bd);border-radius:6px;color:#888;padding:6px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Aujourd'hui</button>
+      <button onclick="agShowForm(null,null)" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:7px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>
+      <a href="ffp-vie-club.html" style="border:1px solid rgba(96,168,208,.3);border-radius:6px;color:#60A8D0;padding:7px 12px;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;text-decoration:none">&#127967; Vie du Club</a>
     </div>
   </div>
   <div id="ag-container"></div>
@@ -272,7 +272,7 @@ html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;c
     <div class="card" style="border-left:3px solid #FF8630"><div class="ct" style="color:#388E3C">Demandes parents</div><p style="font-size:13px;color:#888;line-height:1.7">Soumises depuis ffp-parents.html. Validez ici pour intégrer les joueurs.</p></div>
     <div class="card" style="border-left:3px solid #FD6A03"><div class="ct">Workflow</div><div style="font-size:12px;color:#888;line-height:1.9"><div><span style="color:#388E3C;font-weight:700">1.</span> Parent remplit le formulaire</div><div><span style="color:#2E86F0;font-weight:700">2.</span> Coach valide ici → joueur intégré</div><div><span style="color:#4BC88A;font-weight:700">3.</span> Code parent généré</div></div></div>
   </div>
-  <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button onclick="renderPending()" style="background:transparent;border:var(--bd);border-radius:6px;color:#2E86F0;padding:7px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">↻ Actualiser</button></div>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button onclick="renderPending()" style="background:transparent;border:var(--bd);border-radius:6px;color:#2E86F0;padding:7px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">↻ Actualiser</button></div>
   <div id="pending-list"></div>
 </section>
 </main>
@@ -586,7 +586,7 @@ function loadEvalScores(){try{var r=localStorage.getItem(LS_EVAL);if(!r)return;v
 function sortAndRank(){PL.sort(function(a,b){return b.score-a.score;});PL.forEach(function(p,i){p.rank=i+1;p.equipe='Équipe '+(i<10?'1':i<20?'2':'3');});}
 function playerCode(p){return String(1000+p.rank);}
 function tb(p){var a=[];['technique','physique','tactique','mental','culture'].forEach(function(c){Object.keys(p[c]).forEach(function(k){a.push({c:c,k:k,v:p[c][k]});});});a.sort(function(x,y){return y.v-x.v;});return{top:a.slice(0,4),bot:a.slice(-5).reverse()};}
-function radarSVG(p){var cats=['TECH','PHYS','TACT','MENT','CULT'],scores=[cA(p,'technique'),cA(p,'physique'),cA(p,'tactique'),cA(p,'mental'),cA(p,'culture')];var CX=130,CY=120,R=95,ang=cats.map(function(_,i){return-Math.PI/2+i*2*Math.PI/5;});var pt=function(s,i){var r=R*(s/10);return[CX+r*Math.cos(ang[i]),CY+r*Math.sin(ang[i])];};var g=[2,4,6,8,10].map(function(gv){return'<polygon points="'+ang.map(function(_,i){return pt(gv,i).join(',');}).join(' ')+'" fill="none" stroke="rgba(253,106,3,0.07)" stroke-width="0.8"/>';}).join('');var ax=ang.map(function(_,i){var xy=pt(10,i);return'<line x1="'+CX+'" y1="'+CY+'" x2="'+xy[0]+'" y2="'+xy[1]+'" stroke="rgba(253,106,3,0.09)" stroke-width="0.8"/>';}).join('');var poly='<polygon points="'+scores.map(function(s,i){return pt(s,i).join(',');}).join(' ')+'" fill="rgba(253,106,3,0.1)" stroke="#FD6A03" stroke-width="2"/>';var dots=scores.map(function(s,i){var xy=pt(s,i);return'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/>';}).join('');var lbls=cats.map(function(c,i){var xy=pt(12.4,i);return'<text x="'+xy[0]+'" y="'+xy[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#666" font-family="Montserrat,sans-serif" font-weight="700">'+c+'</text>';}).join('');return'<svg viewBox="0 0 260 240" width="240" height="220">'+g+ax+poly+dots+lbls+'</svg>';}
+function radarSVG(p){var cats=['TECH','PHYS','TACT','MENT','CULT'],scores=[cA(p,'technique'),cA(p,'physique'),cA(p,'tactique'),cA(p,'mental'),cA(p,'culture')];var CX=130,CY=120,R=95,ang=cats.map(function(_,i){return-Math.PI/2+i*2*Math.PI/5;});var pt=function(s,i){var r=R*(s/10);return[CX+r*Math.cos(ang[i]),CY+r*Math.sin(ang[i])];};var g=[2,4,6,8,10].map(function(gv){return'<polygon points="'+ang.map(function(_,i){return pt(gv,i).join(',');}).join(' ')+'" fill="none" stroke="rgba(253,106,3,0.07)" stroke-width="0.8"/>';}).join('');var ax=ang.map(function(_,i){var xy=pt(10,i);return'<line x1="'+CX+'" y1="'+CY+'" x2="'+xy[0]+'" y2="'+xy[1]+'" stroke="rgba(253,106,3,0.09)" stroke-width="0.8"/>';}).join('');var poly='<polygon points="'+scores.map(function(s,i){return pt(s,i).join(',');}).join(' ')+'" fill="rgba(253,106,3,0.1)" stroke="#FD6A03" stroke-width="2"/>';var dots=scores.map(function(s,i){var xy=pt(s,i);return'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/>';}).join('');var lbls=cats.map(function(c,i){var xy=pt(12.4,i);return'<text x="'+xy[0]+'" y="'+xy[1]+'" text-anchor="middle" dominant-baseline="middle" font-size="10" fill="#666" font-family="Archivo,sans-serif" font-weight="700">'+c+'</text>';}).join('');return'<svg viewBox="0 0 260 240" width="240" height="220">'+g+ax+poly+dots+lbls+'</svg>';}
 
 // ══ NAVIGATION ══
 var CAT='U12';
@@ -650,7 +650,7 @@ function renderJ(){
   var jcnt=document.getElementById('jcnt');if(jcnt)jcnt.textContent=f.length+' joueurs';
   var jlist=document.getElementById('jlist');
   if(!jlist)return;
-  jlist.innerHTML=f.map(function(p){var src=p.source!=='demo'?'<span style="font-size:9px;background:rgba(75,200,138,.15);color:#4BC88A;border-radius:4px;padding:1px 5px;margin-left:4px;font-family:Montserrat,sans-serif;font-weight:700">'+p.source+'</span>':'';var ficheBadge=REAL_MODE?(p.ficheComplete?'<span style="font-size:9px;background:rgba(75,200,138,.12);border:1px solid rgba(75,200,138,.35);color:#4BC88A;border-radius:5px;padding:2px 7px;font-family:Montserrat,sans-serif;font-weight:700;white-space:nowrap">✅ Complète</span>':'<span style="font-size:9px;background:rgba(253,106,3,.1);border:1px solid rgba(253,106,3,.3);color:#FD6A03;border-radius:5px;padding:2px 7px;font-family:Montserrat,sans-serif;font-weight:700;white-space:nowrap">⏳ En attente</span>'):'';return'<tr onclick="goPl('+p.id+')"><td class="rn">'+p.rank+'</td><td><div class="av" style="width:25px;height:25px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div></td><td style="font-weight:600">'+p.prenom+' '+p.nom+src+'</td><td><span class="pc">'+p.poste+'</span></td><td><span class="'+ec(p.equipe)+'" style="font-weight:600">'+p.equipe+'</span></td><td style="color:#888">'+cA(p,'technique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'physique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'tactique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'mental').toFixed(1)+'</td><td style="color:#888">'+cA(p,'culture').toFixed(1)+'</td><td><span class="sb '+sc(p.score)+'">'+p.score.toFixed(2)+'</span></td><td>'+ficheBadge+'</td></tr>';}).join('');
+  jlist.innerHTML=f.map(function(p){var src=p.source!=='demo'?'<span style="font-size:9px;background:rgba(75,200,138,.15);color:#4BC88A;border-radius:4px;padding:1px 5px;margin-left:4px;font-family:Archivo,sans-serif;font-weight:700">'+p.source+'</span>':'';var ficheBadge=REAL_MODE?(p.ficheComplete?'<span style="font-size:9px;background:rgba(75,200,138,.12);border:1px solid rgba(75,200,138,.35);color:#4BC88A;border-radius:5px;padding:2px 7px;font-family:Archivo,sans-serif;font-weight:700;white-space:nowrap">✅ Complète</span>':'<span style="font-size:9px;background:rgba(253,106,3,.1);border:1px solid rgba(253,106,3,.3);color:#FD6A03;border-radius:5px;padding:2px 7px;font-family:Archivo,sans-serif;font-weight:700;white-space:nowrap">⏳ En attente</span>'):'';return'<tr onclick="goPl('+p.id+')"><td class="rn">'+p.rank+'</td><td><div class="av" style="width:25px;height:25px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div></td><td style="font-weight:600">'+p.prenom+' '+p.nom+src+'</td><td><span class="pc">'+p.poste+'</span></td><td><span class="'+ec(p.equipe)+'" style="font-weight:600">'+p.equipe+'</span></td><td style="color:#888">'+cA(p,'technique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'physique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'tactique').toFixed(1)+'</td><td style="color:#888">'+cA(p,'mental').toFixed(1)+'</td><td style="color:#888">'+cA(p,'culture').toFixed(1)+'</td><td><span class="sb '+sc(p.score)+'">'+p.score.toFixed(2)+'</span></td><td>'+ficheBadge+'</td></tr>';}).join('');
 }
 
 // ══ RENDER BILAN ══
@@ -721,8 +721,8 @@ function getPending(){try{var r=localStorage.getItem(LS_PENDING);return r?JSON.p
 function renderPendingBadge(){var n=getPending().length;var b=document.getElementById('pending-badge');if(b){b.textContent=n>0?n+' demande'+(n>1?'s':'')+' en attente':'Aucune demande';b.style.color=n>0?'#FF8630':'#FD6A03';b.style.borderColor=n>0?'rgba(255,134,48,.35)':'rgba(253,106,3,.19)';b.style.background=n>0?'rgba(255,134,48,.1)':'rgba(253,106,3,.07)';}var nb=document.getElementById('nb-inscriptions-badge');if(nb)nb.textContent=n>0?' ('+n+')':(n===0&&'')||'';}
 function renderPending(){
   var pending=getPending();var wrap=document.getElementById('pending-list');if(!wrap)return;
-  if(pending.length===0){wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📭</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucune demande en attente</div><div style="font-size:12px;margin-top:6px">Les inscriptions des parents apparaîtront ici</div></div>';return;}
-  wrap.innerHTML=pending.map(function(req,idx){return'<div class="pend-card"><div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px"><div class="av" style="width:44px;height:44px;font-size:15px;background:#2A1800;color:#E8C49A;flex-shrink:0">'+req.prenom[0]+req.nom[0]+'</div><div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#388E3C">'+req.prenom+' '+req.nom+'</div><div style="font-size:12px;color:#888;margin-top:2px">'+req.poste+'</div>'+(req.dob?'<div style="font-size:11px;color:#6F849A;margin-top:2px">Né(e) le : '+req.dob+'</div>':'')+(req.taille?'<div style="font-size:11px;color:#6F849A">'+req.taille+'cm · '+req.poids+'kg</div>':'')+'</div><div style="text-align:right;flex-shrink:0"><div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif">Soumis le</div><div style="font-size:11px;color:#888">'+new Date(req.submitted_at).toLocaleDateString('fr-FR')+'</div></div></div>'+(req.parent_name?'<div style="font-size:12px;color:#888;margin-bottom:4px">👤 Parent : <strong style="color:#F0F0F0">'+req.parent_name+'</strong>'+(req.parent_contact?' · '+req.parent_contact:'')+'</div>':'')+(req.notes?'<div style="font-size:12px;color:#888;margin-bottom:10px;padding:8px;background:#1B3450;border-radius:6px;border-left:2px solid #FD6A03">📝 '+req.notes+'</div>':'')+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="validatePlayer('+idx+')" style="background:linear-gradient(135deg,#4BC88A,#2A8A5A);color:#000;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">✓ Valider et intégrer</button><button onclick="rejectPlayer('+idx+')" style="background:transparent;color:#E24B4A;border:1px solid rgba(226,75,74,.35);border-radius:6px;padding:8px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">✕ Refuser</button></div></div>';}).join('');
+  if(pending.length===0){wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📭</div><div style="font-family:Archivo,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucune demande en attente</div><div style="font-size:12px;margin-top:6px">Les inscriptions des parents apparaîtront ici</div></div>';return;}
+  wrap.innerHTML=pending.map(function(req,idx){return'<div class="pend-card"><div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px"><div class="av" style="width:44px;height:44px;font-size:15px;background:#2A1800;color:#E8C49A;flex-shrink:0">'+req.prenom[0]+req.nom[0]+'</div><div style="flex:1"><div style="font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:#388E3C">'+req.prenom+' '+req.nom+'</div><div style="font-size:12px;color:#888;margin-top:2px">'+req.poste+'</div>'+(req.dob?'<div style="font-size:11px;color:#6F849A;margin-top:2px">Né(e) le : '+req.dob+'</div>':'')+(req.taille?'<div style="font-size:11px;color:#6F849A">'+req.taille+'cm · '+req.poids+'kg</div>':'')+'</div><div style="text-align:right;flex-shrink:0"><div style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif">Soumis le</div><div style="font-size:11px;color:#888">'+new Date(req.submitted_at).toLocaleDateString('fr-FR')+'</div></div></div>'+(req.parent_name?'<div style="font-size:12px;color:#888;margin-bottom:4px">👤 Parent : <strong style="color:#F0F0F0">'+req.parent_name+'</strong>'+(req.parent_contact?' · '+req.parent_contact:'')+'</div>':'')+(req.notes?'<div style="font-size:12px;color:#888;margin-bottom:10px;padding:8px;background:#1B3450;border-radius:6px;border-left:2px solid #FD6A03">📝 '+req.notes+'</div>':'')+'<div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="validatePlayer('+idx+')" style="background:linear-gradient(135deg,#4BC88A,#2A8A5A);color:#000;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">✓ Valider et intégrer</button><button onclick="rejectPlayer('+idx+')" style="background:transparent;color:#E24B4A;border:1px solid rgba(226,75,74,.35);border-radius:6px;padding:8px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">✕ Refuser</button></div></div>';}).join('');
 }
 function validatePlayer(idx){var pending=getPending();var req=pending[idx];if(!req)return;var def=5.0,newId=getNextId();var _defaults=(typeof buildDefaultCriteres==='function')?buildDefaultCriteres(CURRENT_SPORT,def):{technique:{},physique:{},tactique:{},mental:{},culture:{}};var newP={id:newId,prenom:req.prenom,nom:req.nom,poste:req.poste,source:'parent',dob:req.dob||'',notes:req.notes||'',technique:_defaults.technique,physique:_defaults.physique,tactique:_defaults.tactique,mental:_defaults.mental,culture:_defaults.culture,sante:{taille:req.taille||145,poids:req.poids||38,imc:+((req.poids||38)/((req.taille||145)/100)**2).toFixed(1),etat:'Bon'}};newP.score=gS(newP);try{var cs=JSON.parse(localStorage.getItem(LS_CUSTOM)||'[]');cs.push(newP);localStorage.setItem(LS_CUSTOM,JSON.stringify(cs));pending.splice(idx,1);localStorage.setItem(LS_PENDING,JSON.stringify(pending));}catch(e){alert('Erreur localStorage');return;}PL.push(newP);sortAndRank();renderDash();renderJ();renderClass();refreshBsel();renderPending();renderPendingBadge();alert('✓ '+newP.prenom+' '+newP.nom+' intégré(e) ! Code parent : '+playerCode(newP));}
 function rejectPlayer(idx){if(!confirm('Refuser cette demande ?'))return;var p=getPending();p.splice(idx,1);try{localStorage.setItem(LS_PENDING,JSON.stringify(p));}catch(e){}renderPending();renderPendingBadge();}
@@ -754,10 +754,10 @@ var SAVED={};var CUR_EVAL=null;
 function loadEvalData(){try{var r=localStorage.getItem(LS_EVAL);if(!r)return;SAVED=JSON.parse(r);}catch(e){}}
 function evalDone(pid){if(REAL_MODE){var p=PL.find(function(x){return x.id===pid;});return!!(p&&p.hasEvaluations);}return!!SAVED[pid];}
 function evalCount(){var n=0;for(var k in SAVED)n++;return n;}
-function renderEvalWidget(){var n=evalCount(),tot=PL.length,el=document.getElementById('eval-widget');if(!el)return;var pct=Math.round(n/tot*100);el.innerHTML='<div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="showTab(\'eval\',null)"><div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:5px">Progression des évaluations</div><div style="height:5px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:4px"><div style="height:100%;background:linear-gradient(to right,#FD6A03,#FF8630);border-radius:3px;width:'+pct+'%;transition:width .5s"></div></div><div style="font-size:12px;color:#888"><span style="color:#2E86F0;font-weight:700">'+n+'</span> / '+tot+' joueurs évalués'+(n===0?' <span style="color:#6F849A;font-style:italic">(scores de démo)</span>':'')+'</div></div><div style="font-size:20px;color:rgba(46,134,240,.5)">→</div></div>';}
+function renderEvalWidget(){var n=evalCount(),tot=PL.length,el=document.getElementById('eval-widget');if(!el)return;var pct=Math.round(n/tot*100);el.innerHTML='<div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="showTab(\'eval\',null)"><div style="flex:1"><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:5px">Progression des évaluations</div><div style="height:5px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:4px"><div style="height:100%;background:linear-gradient(to right,#FD6A03,#FF8630);border-radius:3px;width:'+pct+'%;transition:width .5s"></div></div><div style="font-size:12px;color:#888"><span style="color:#2E86F0;font-weight:700">'+n+'</span> / '+tot+' joueurs évalués'+(n===0?' <span style="color:#6F849A;font-style:italic">(scores de démo)</span>':'')+'</div></div><div style="font-size:20px;color:rgba(46,134,240,.5)">→</div></div>';}
 function renderEvalList(){var el=document.getElementById('eval-list');if(!el)return;el.innerHTML=PL.map(function(p){var done=evalDone(p.id),sel=CUR_EVAL===p.id;return'<div class="eval-prow'+(sel?' sel':'')+'" onclick="openEval('+p.id+')"><div class="eval-dot '+(done?'ev-done':'ev-todo')+'"></div><div class="av" style="width:26px;height:26px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#6F849A">'+POS_SHORT[p.poste]+' — '+p.equipe+'</div></div><span class="sb '+sc(p.score)+'" style="font-size:10px">'+p.score.toFixed(1)+'</span></div>';}).join('');var ep=document.getElementById('eval-prog');if(ep)ep.textContent=evalCount()+' / '+PL.length+' évalués';var eb=document.getElementById('eval-bar');if(eb)eb.style.width=Math.round(evalCount()/PL.length*100)+'%';}
 function slGrad(val){var pct=((val-1)/9*100).toFixed(1);return'linear-gradient(to right,#FD6A03 '+pct+'%,#FD6A03 '+pct+'%,#222 '+pct+'%,#222 100%)';}
-function openEval(pid){CUR_EVAL=pid;var p=PL.find(function(x){return x.id===pid;});if(!p)return;renderEvalList();var html='<div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.13);padding:16px 20px;display:flex;align-items:center;gap:12px"><div class="av" style="width:48px;height:48px;font-size:16px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1"><div class="pn">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' — '+p.equipe+'</div></div><div style="text-align:right"><span class="sb '+sc(p.score)+'" style="font-size:14px;padding:4px 12px">'+p.score.toFixed(2)+'</span><div style="font-size:11px;color:#6F849A;margin-top:3px">Rang #'+p.rank+' / '+PL.length+'</div><div style="font-size:10px;margin-top:2px;font-family:Montserrat,sans-serif;font-weight:600;color:'+(evalDone(pid)?'#4BC88A':'#444')+'">'+(evalDone(pid)?'✓ Évalué':'Non évalué')+'</div></div></div><div style="padding:18px 20px">';ECATS.forEach(function(cat){html+='<div style="margin-bottom:18px"><div class="eval-cat-hdr" style="color:'+cat.col+'">'+cat.ico+' '+cat.lbl+'<span style="margin-left:auto;font-size:11px;color:#6F849A;font-weight:400">Moy: <span id="ca-'+cat.key+'" style="color:'+cat.col+'">–</span></span></div>';cat.params.forEach(function(param){var val=(p[cat.key]&&p[cat.key][param])?p[cat.key][param]:5;html+='<div class="sl-row"><div class="sl-lbl">'+(ELBL[param]||param)+'</div><input type="range" class="sl" min="1" max="10" step="0.5" value="'+val+'" id="sl-'+pid+'-'+cat.key+'-'+param+'" oninput="onSl(this,'+pid+',\''+cat.key+'\',\''+param+'\')" style="background:'+slGrad(val)+'"><div class="sl-val" id="sv-'+pid+'-'+cat.key+'-'+param+'">'+val+'</div></div>';});html+='</div>';});html+='<button class="save-btn" onclick="saveEval('+pid+')">💾 Enregistrer les scores</button><div class="save-ok" id="ok-'+pid+'">✓ Scores enregistrés — classement mis à jour !</div></div></div>';var ef=document.getElementById('eval-form');if(ef)ef.innerHTML=html;ECATS.forEach(function(cat){refreshAvg(pid,cat.key,cat.params);});}
+function openEval(pid){CUR_EVAL=pid;var p=PL.find(function(x){return x.id===pid;});if(!p)return;renderEvalList();var html='<div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.13);padding:16px 20px;display:flex;align-items:center;gap:12px"><div class="av" style="width:48px;height:48px;font-size:16px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+'">'+p.prenom[0]+p.nom[0]+'</div><div style="flex:1"><div class="pn">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' — '+p.equipe+'</div></div><div style="text-align:right"><span class="sb '+sc(p.score)+'" style="font-size:14px;padding:4px 12px">'+p.score.toFixed(2)+'</span><div style="font-size:11px;color:#6F849A;margin-top:3px">Rang #'+p.rank+' / '+PL.length+'</div><div style="font-size:10px;margin-top:2px;font-family:Archivo,sans-serif;font-weight:600;color:'+(evalDone(pid)?'#4BC88A':'#444')+'">'+(evalDone(pid)?'✓ Évalué':'Non évalué')+'</div></div></div><div style="padding:18px 20px">';ECATS.forEach(function(cat){html+='<div style="margin-bottom:18px"><div class="eval-cat-hdr" style="color:'+cat.col+'">'+cat.ico+' '+cat.lbl+'<span style="margin-left:auto;font-size:11px;color:#6F849A;font-weight:400">Moy: <span id="ca-'+cat.key+'" style="color:'+cat.col+'">–</span></span></div>';cat.params.forEach(function(param){var val=(p[cat.key]&&p[cat.key][param])?p[cat.key][param]:5;html+='<div class="sl-row"><div class="sl-lbl">'+(ELBL[param]||param)+'</div><input type="range" class="sl" min="1" max="10" step="0.5" value="'+val+'" id="sl-'+pid+'-'+cat.key+'-'+param+'" oninput="onSl(this,'+pid+',\''+cat.key+'\',\''+param+'\')" style="background:'+slGrad(val)+'"><div class="sl-val" id="sv-'+pid+'-'+cat.key+'-'+param+'">'+val+'</div></div>';});html+='</div>';});html+='<button class="save-btn" onclick="saveEval('+pid+')">💾 Enregistrer les scores</button><div class="save-ok" id="ok-'+pid+'">✓ Scores enregistrés — classement mis à jour !</div></div></div>';var ef=document.getElementById('eval-form');if(ef)ef.innerHTML=html;ECATS.forEach(function(cat){refreshAvg(pid,cat.key,cat.params);});}
 function onSl(input,pid,catKey,param){var val=parseFloat(input.value);var sv=document.getElementById('sv-'+pid+'-'+catKey+'-'+param);if(sv)sv.textContent=val.toFixed(1);input.style.background=slGrad(val);var cat=ECATS.find(function(c){return c.key===catKey;});if(cat)refreshAvg(pid,catKey,cat.params);}
 function refreshAvg(pid,catKey,params){var sum=0;params.forEach(function(param){var sl=document.getElementById('sl-'+pid+'-'+catKey+'-'+param);if(sl)sum+=parseFloat(sl.value);});var el=document.getElementById('ca-'+catKey);if(el)el.textContent=(sum/params.length).toFixed(2);}
 function saveEval(pid){var p=PL.find(function(x){return x.id===pid;});if(!p)return;var scores={};ECATS.forEach(function(cat){scores[cat.key]={};cat.params.forEach(function(param){var sl=document.getElementById('sl-'+pid+'-'+cat.key+'-'+param);if(sl){var v=parseFloat(sl.value);scores[cat.key][param]=v;p[cat.key][param]=v;}});});p.score=gS(p);
@@ -872,7 +872,7 @@ function renderProgressionChart(pid){
   [2,4,6,8,10].forEach(function(v){
     var y=py(v);
     svg+='<line x1="'+PAD.l+'" y1="'+y+'" x2="'+(W-PAD.r)+'" y2="'+y+'" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>';
-    svg+='<text x="'+(PAD.l-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="9" fill="#444" font-family="Montserrat,sans-serif">'+v+'</text>';
+    svg+='<text x="'+(PAD.l-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="9" fill="#444" font-family="Archivo,sans-serif">'+v+'</text>';
   });
 
   // Lines
@@ -887,14 +887,14 @@ function renderProgressionChart(pid){
 
   // X-axis labels
   all.forEach(function(s,i){
-    svg+='<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#666" font-family="Montserrat,sans-serif">'+s.label.slice(0,12)+'</text>';
+    svg+='<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#666" font-family="Archivo,sans-serif">'+s.label.slice(0,12)+'</text>';
   });
 
   // Legend
   var lx=PAD.l,ly=PAD.t-6;
   LINES.slice(0,4).forEach(function(l,i){
     svg+='<rect x="'+(lx+i*70)+'" y="'+(ly-7)+'" width="10" height="10" rx="2" fill="'+l.col+'"/>';
-    svg+='<text x="'+(lx+i*70+13)+'" y="'+ly+'" font-size="9" fill="#888" font-family="Montserrat,sans-serif">'+l.lbl+'</text>';
+    svg+='<text x="'+(lx+i*70+13)+'" y="'+ly+'" font-size="9" fill="#888" font-family="Archivo,sans-serif">'+l.lbl+'</text>';
   });
 
   svg+='</svg>';
@@ -906,8 +906,8 @@ function renderProgressionChart(pid){
   var deltaStr=delta>=0?'<span style="color:#4BC88A">+'+delta.toFixed(2)+'</span>':'<span style="color:#E24B4A">'+delta.toFixed(2)+'</span>';
 
   return '<div style="margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'
-    +'<div style="font-family:Montserrat,sans-serif;font-size:11px;color:#888">'+all.length+' points de mesure</div>'
-    +(all.length>1?'<div style="font-family:Montserrat,sans-serif;font-size:11px;color:#888">Évolution : '+deltaStr+' pts</div>':'')
+    +'<div style="font-family:Archivo,sans-serif;font-size:11px;color:#888">'+all.length+' points de mesure</div>'
+    +(all.length>1?'<div style="font-family:Archivo,sans-serif;font-size:11px;color:#888">Évolution : '+deltaStr+' pts</div>':'')
     +'</div>'+svg;
 }
 
@@ -917,27 +917,27 @@ function renderHistory(){
   if(!wrap)return;
 
   if(FEAT_HISTORY.length===0){
-    wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📈</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun snapshot enregistré</div><div style="font-size:12px;margin-top:8px;line-height:1.6">Allez dans l\'onglet Évaluations, saisissez les scores des joueurs,<br>puis cliquez <strong style="color:#2E86F0">« Sauvegarder snapshot »</strong> pour créer un point de mesure.</div></div>';
+    wrap.innerHTML='<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📈</div><div style="font-family:Archivo,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun snapshot enregistré</div><div style="font-size:12px;margin-top:8px;line-height:1.6">Allez dans l\'onglet Évaluations, saisissez les scores des joueurs,<br>puis cliquez <strong style="color:#2E86F0">« Sauvegarder snapshot »</strong> pour créer un point de mesure.</div></div>';
     return;
   }
 
   // Snapshots list
-  var snapList='<div style="margin-bottom:16px"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Snapshots enregistrés</div>'
+  var snapList='<div style="margin-bottom:16px"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Snapshots enregistrés</div>'
     +FEAT_HISTORY.map(function(s,i){
       var n=Object.keys(s.scores).length;
       var avg_score=n>0?(Object.values(s.scores).reduce(function(a,b){return a+b.total;},0)/n).toFixed(2):'—';
       return'<div style="background:#13273D;border:1px solid rgba(253,106,3,.1);border-radius:8px;padding:11px 14px;margin-bottom:6px;display:flex;align-items:center;gap:12px">'
         +'<div style="font-size:20px">📸</div>'
-        +'<div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:13px">'+s.label+'</div><div style="font-size:11px;color:#888;margin-top:2px">'+s.date+' · '+n+' joueurs · Score moy. '+avg_score+'</div></div>'
+        +'<div style="flex:1"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:13px">'+s.label+'</div><div style="font-size:11px;color:#888;margin-top:2px">'+s.date+' · '+n+' joueurs · Score moy. '+avg_score+'</div></div>'
         +'<button onclick="deleteSnapshot(\''+s.id+'\')" style="background:transparent;border:1px solid rgba(226,75,74,.2);border-radius:5px;color:#E24B4A;padding:4px 8px;cursor:pointer;font-size:11px" title="Supprimer">🗑</button>'
         +'</div>';
     }).join('')
     +'</div>';
 
   // Player progression selector
-  var playerSel='<div style="margin-bottom:16px"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Courbe de progression individuelle</div>'
+  var playerSel='<div style="margin-bottom:16px"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Courbe de progression individuelle</div>'
     +'<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap">'
-    +'<select id="hist-player-sel" onchange="renderPlayerProgress(this.value)" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;flex:1;min-width:200px">'
+    +'<select id="hist-player-sel" onchange="renderPlayerProgress(this.value)" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:8px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;flex:1;min-width:200px">'
     +'<option value="">Sélectionner un joueur...</option>'
     +PL.map(function(p){return'<option value="'+p.id+'">#'+p.rank+' '+p.prenom+' '+p.nom+'</option>';}).join('')
     +'</select></div>'
@@ -945,7 +945,7 @@ function renderHistory(){
     +'</div>';
 
   // Team progression
-  var teamProg='<div><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Évolution de l\'équipe (score moyen)</div>'
+  var teamProg='<div><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">Évolution de l\'équipe (score moyen)</div>'
     +'<div id="hist-team-chart" style="background:#182F48;border:1px solid rgba(253,106,3,.13);border-radius:10px;padding:16px">'
     +renderTeamProgressionChart()
     +'</div></div>';
@@ -971,12 +971,12 @@ function renderTeamProgressionChart(){
 
   var avgs=snaps.map(function(s){var vals=Object.values(s.scores).map(function(sc){return sc.total;});return vals.length?+(vals.reduce(function(a,b){return a+b;})/vals.length).toFixed(2):0;});
   var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:'+W+'px">';
-  [5,6,7,8].forEach(function(v){var y=py(v);svg+='<line x1="'+PAD.l+'" y1="'+y+'" x2="'+(W-PAD.r)+'" y2="'+y+'" stroke="rgba(255,255,255,0.04)" stroke-width="1"/><text x="'+(PAD.l-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="9" fill="#444" font-family="Montserrat,sans-serif">'+v+'</text>';});
+  [5,6,7,8].forEach(function(v){var y=py(v);svg+='<line x1="'+PAD.l+'" y1="'+y+'" x2="'+(W-PAD.r)+'" y2="'+y+'" stroke="rgba(255,255,255,0.04)" stroke-width="1"/><text x="'+(PAD.l-4)+'" y="'+(y+4)+'" text-anchor="end" font-size="9" fill="#444" font-family="Archivo,sans-serif">'+v+'</text>';});
   var d='M'+avgs.map(function(v,i){return px(i)+','+py(v);}).join(' L');
   svg+='<path d="'+d+'" fill="none" stroke="#FD6A03" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
   svg+='<path d="'+d+' L'+px(n-1)+','+(H-PAD.b)+' L'+px(0)+','+(H-PAD.b)+' Z" fill="rgba(253,106,3,0.06)"/>';
-  avgs.forEach(function(v,i){svg+='<circle cx="'+px(i)+'" cy="'+py(v)+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/><text x="'+px(i)+'" y="'+(py(v)-8)+'" text-anchor="middle" font-size="9" fill="#FF8630" font-family="Montserrat,sans-serif;font-weight:700">'+v+'</text>';});
-  snaps.forEach(function(s,i){svg+='<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#666" font-family="Montserrat,sans-serif">'+s.label.slice(0,10)+'</text>';});
+  avgs.forEach(function(v,i){svg+='<circle cx="'+px(i)+'" cy="'+py(v)+'" r="4" fill="#FD6A03" stroke="#000" stroke-width="1.5"/><text x="'+px(i)+'" y="'+(py(v)-8)+'" text-anchor="middle" font-size="9" fill="#FF8630" font-family="Archivo,sans-serif;font-weight:700">'+v+'</text>';});
+  snaps.forEach(function(s,i){svg+='<text x="'+px(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#666" font-family="Archivo,sans-serif">'+s.label.slice(0,10)+'</text>';});
   svg+='</svg>';
   return svg;
 }
@@ -992,13 +992,13 @@ function showSnapshotModal(){
   if(!wrap)return;
   wrap.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeSnapModal()">'
     +'<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:12px;padding:28px;width:min(400px,94vw)">'
-      +'<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#2E86F0;margin-bottom:16px">💾 Sauvegarder snapshot</div>'
-      +'<div style="font-family:Montserrat,sans-serif;font-size:11px;color:#888;margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase">Nom du snapshot</div>'
-      +'<input id="snap-label" type="text" placeholder="Ex: Éval. Toussaint 2026" value="Éval. '+new Date().toLocaleDateString('fr-FR')+'" style="background:#1B3450;border:1px solid rgba(46,134,240,.4);border-radius:8px;padding:10px 14px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:16px">'
+      +'<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:#2E86F0;margin-bottom:16px">💾 Sauvegarder snapshot</div>'
+      +'<div style="font-family:Archivo,sans-serif;font-size:11px;color:#888;margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase">Nom du snapshot</div>'
+      +'<input id="snap-label" type="text" placeholder="Ex: Éval. Toussaint 2026" value="Éval. '+new Date().toLocaleDateString('fr-FR')+'" style="background:#1B3450;border:1px solid rgba(46,134,240,.4);border-radius:8px;padding:10px 14px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:16px">'
       +'<div style="font-size:12px;color:#888;margin-bottom:16px">Enregistre les scores actuels de tous les joueurs évalués ('+evalCount()+' joueurs).</div>'
       +'<div style="display:flex;gap:10px">'
-        +'<button onclick="confirmSnapshot()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Sauvegarder</button>'
-        +'<button onclick="closeSnapModal()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:12px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600">Annuler</button>'
+        +'<button onclick="confirmSnapshot()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Sauvegarder</button>'
+        +'<button onclick="closeSnapModal()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:12px 18px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600">Annuler</button>'
       +'</div>'
     +'</div>'
   +'</div>';
@@ -1023,55 +1023,55 @@ function showPlayerFiche(pid){
 
   var photoHtml=meta.photo
     ?'<img src="'+meta.photo+'" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(46,134,240,.5)">'
-    :'<div style="width:64px;height:64px;border-radius:50%;background:'+AB[pid%10]+';color:'+AT[pid%10]+';display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;border:2px solid rgba(46,134,240,.5)">'+p.prenom[0]+p.nom[0]+'</div>';
+    :'<div style="width:64px;height:64px;border-radius:50%;background:'+AB[pid%10]+';color:'+AT[pid%10]+';display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:800;font-size:20px;border:2px solid rgba(46,134,240,.5)">'+p.prenom[0]+p.nom[0]+'</div>';
 
   var notesHtml=meta.notes&&meta.notes.length
-    ?meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('')
+    ?meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('')
     :'<div style="font-size:12px;color:#6F849A;text-align:center;padding:10px">Aucune note</div>';
 
   wrap.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)closeFiche()">'
     +'<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:14px;width:min(580px,96vw);max-height:90vh;overflow-y:auto">'
       +'<div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.15);padding:16px 22px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:1;background:#182F48">'
         +photoHtml
-        +'<div style="flex:1"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:18px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' · '+p.equipe+' · Rang #'+p.rank+'</div></div>'
+        +'<div style="flex:1"><div style="font-family:Archivo,sans-serif;font-weight:900;font-size:18px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">'+p.prenom+' '+p.nom+'</div><div style="font-size:12px;color:#888">'+p.poste+' · '+p.equipe+' · Rang #'+p.rank+'</div></div>'
         +'<button onclick="closeFiche()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       +'</div>'
       +'<div style="padding:20px 22px">'
 
         // Photo upload
-        +'<div style="margin-bottom:18px"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">📸 Photo</div>'
+        +'<div style="margin-bottom:18px"><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">📸 Photo</div>'
         +'<div style="display:flex;align-items:center;gap:12px">'+photoHtml
-        +'<div><input type="file" id="photo-upload" accept="image/*" onchange="uploadPhoto('+pid+',this)" style="display:none"><button onclick="document.getElementById(\'photo-upload\').click()" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Changer la photo</button>'
+        +'<div><input type="file" id="photo-upload" accept="image/*" onchange="uploadPhoto('+pid+',this)" style="display:none"><button onclick="document.getElementById(\'photo-upload\').click()" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Changer la photo</button>'
         +(meta.photo?'<button onclick="removePhoto('+pid+')" style="background:transparent;border:none;color:#E24B4A;padding:8px;cursor:pointer;font-size:12px;margin-left:6px">✕ Supprimer</button>':'')
         +'</div></div></div>'
 
         // Contact
         +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">'
-          +'<div><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">✉️ Email parent</div>'
-          +'<input id="fiche-email" type="email" value="'+(meta.email_parent||'')+'" placeholder="parent@email.com" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
-          +'<div><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">📞 Téléphone</div>'
-          +'<input id="fiche-phone" type="tel" value="'+(meta.phone||'')+'" placeholder="06 12 34 56 78" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
+          +'<div><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">✉️ Email parent</div>'
+          +'<input id="fiche-email" type="email" value="'+(meta.email_parent||'')+'" placeholder="parent@email.com" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
+          +'<div><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:6px">📞 Téléphone</div>'
+          +'<input id="fiche-phone" type="tel" value="'+(meta.phone||'')+'" placeholder="06 12 34 56 78" style="background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;width:100%;transition:border-color .2s" onfocus="this.style.borderColor=\'rgba(46,134,240,.5)\'" onblur="this.style.borderColor=\'rgba(253,106,3,.13)\'"></div>'
         +'</div>'
 
         // Save contact
         +'<div style="display:flex;gap:8px;margin-bottom:20px">'
-          +'<button onclick="saveContact('+pid+')" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Sauvegarder contact</button>'
-          +'<button onclick="exportPDF('+pid+')" style="background:rgba(226,75,74,.07);border:1px solid rgba(226,75,74,.25);border-radius:6px;color:#E87060;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">📄 Exporter PDF</button>'
-          +'<button onclick="emailBilan('+pid+')" style="background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.25);border-radius:6px;color:#60A8D0;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email bilan</button>'
+          +'<button onclick="saveContact('+pid+')" style="background:rgba(253,106,3,.07);border:1px solid rgba(46,134,240,.4);border-radius:6px;color:#2E86F0;padding:8px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Sauvegarder contact</button>'
+          +'<button onclick="exportPDF('+pid+')" style="background:rgba(226,75,74,.07);border:1px solid rgba(226,75,74,.25);border-radius:6px;color:#E87060;padding:8px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">📄 Exporter PDF</button>'
+          +'<button onclick="emailBilan('+pid+')" style="background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.25);border-radius:6px;color:#60A8D0;padding:8px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email bilan</button>'
         +'</div>'
 
         // Notes history
         +'<div style="height:1px;background:linear-gradient(to right,transparent,rgba(253,106,3,.15),transparent);margin-bottom:16px"></div>'
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📝 Notes du coach</div>'
+        +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📝 Notes du coach</div>'
         +'<div style="display:flex;gap:8px;margin-bottom:10px">'
-          +'<textarea id="new-note" rows="2" placeholder="Ajouter une observation, un point de travail..." style="flex:1;background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:12px;outline:none;resize:vertical"></textarea>'
-          +'<button onclick="addNote('+pid+')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;white-space:nowrap;align-self:flex-start">+ Ajouter</button>'
+          +'<textarea id="new-note" rows="2" placeholder="Ajouter une observation, un point de travail..." style="flex:1;background:#1B3450;border:1px solid rgba(253,106,3,.13);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:12px;outline:none;resize:vertical"></textarea>'
+          +'<button onclick="addNote('+pid+')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;white-space:nowrap;align-self:flex-start">+ Ajouter</button>'
         +'</div>'
         +'<div id="notes-list">'+notesHtml+'</div>'
 
         // Progression chart
         +'<div style="height:1px;background:linear-gradient(to right,transparent,rgba(253,106,3,.15),transparent);margin:16px 0"></div>'
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📈 Courbe de progression</div>'
+        +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:10px">📈 Courbe de progression</div>'
         +'<div style="background:#13273D;border-radius:8px;padding:12px">'+renderProgressionChart(pid)+'</div>'
 
       +'</div>'
@@ -1107,7 +1107,7 @@ function addNote(pid){
   ta.value='';
   var nl=document.getElementById('notes-list');
   if(nl){
-    nl.innerHTML=meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('');
+    nl.innerHTML=meta.notes.slice().reverse().map(function(n){return'<div style="background:#13273D;border-radius:6px;padding:9px 12px;margin-bottom:6px"><div style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif;margin-bottom:3px">'+n.date+'</div><div style="font-size:12px;line-height:1.6">'+n.text+'</div></div>';}).join('');
   }
 }
 
@@ -1311,7 +1311,7 @@ function renderConvoModal(wrap){
   wrap.innerHTML='<div style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)closeConvo()">'
     +'<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:14px;width:min(640px,96vw);max-height:90vh;overflow-y:auto">'
       +'<div style="background:#182F48;border-bottom:1px solid rgba(253,106,3,.15);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1">'
-        +'<div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">Convocation</div><div style="font-size:12px;color:#888;margin-top:2px">'+(EVT_LBL[evt.type]||evt.type)+' · '+evt.title+'</div></div>'
+        +'<div><div style="font-family:Archivo,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">Convocation</div><div style="font-size:12px;color:#888;margin-top:2px">'+(EVT_LBL[evt.type]||evt.type)+' · '+evt.title+'</div></div>'
         +'<button onclick="closeConvo()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       +'</div>'
       +'<div style="padding:18px 22px">'
@@ -1321,9 +1321,9 @@ function renderConvoModal(wrap){
         +'</div>'
         // Select all / none
         +'<div style="display:flex;gap:10px;margin-bottom:10px;align-items:center">'
-          +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;flex:1">Sélectionner les joueurs <span id="convo-count" style="color:#888">(0 / '+PL.length+')</span></div>'
-          +'<button onclick="convoSelectAll()" style="background:transparent;border:1px solid rgba(46,134,240,.4);border-radius:5px;color:#2E86F0;padding:5px 10px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Tous</button>'
-          +'<button onclick="convoSelectNone()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Aucun</button>'
+          +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;flex:1">Sélectionner les joueurs <span id="convo-count" style="color:#888">(0 / '+PL.length+')</span></div>'
+          +'<button onclick="convoSelectAll()" style="background:transparent;border:1px solid rgba(46,134,240,.4);border-radius:5px;color:#2E86F0;padding:5px 10px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Tous</button>'
+          +'<button onclick="convoSelectNone()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:600;text-transform:uppercase">Aucun</button>'
         +'</div>'
         // Player list
         +'<div id="convo-players" style="max-height:280px;overflow-y:auto;background:#0B1929;border-radius:8px;padding:4px">'
@@ -1334,15 +1334,15 @@ function renderConvoModal(wrap){
               +'<div id="cb-'+p.id+'" style="width:16px;height:16px;border-radius:3px;border:1px solid rgba(46,134,240,.5);background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .1s"></div>'
               +'<div class="av" style="width:26px;height:26px;font-size:9px;background:'+AB[p.id%10]+';color:'+AT[p.id%10]+';flex-shrink:0">'+p.prenom[0]+p.nom[0]+'</div>'
               +'<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div><div style="font-size:10px;color:#6F849A">'+POS_SHORT[p.poste]+' · '+p.equipe+'</div></div>'
-              +(hasEmail?'<span style="font-size:9px;color:#4BC88A;font-family:Montserrat,sans-serif;font-weight:600">✉</span>':'<span style="font-size:9px;color:#6F849A;font-family:Montserrat,sans-serif">no email</span>')
+              +(hasEmail?'<span style="font-size:9px;color:#4BC88A;font-family:Archivo,sans-serif;font-weight:600">✉</span>':'<span style="font-size:9px;color:#6F849A;font-family:Archivo,sans-serif">no email</span>')
             +'</div>';
           }).join('')
         +'</div>'
         // Actions
         +'<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">'
-          +'<button onclick="convoExportPDF()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">📄 Générer PDF convocations</button>'
-          +'<button onclick="convoEmail()" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:6px;color:#60A8D0;padding:10px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email aux parents</button>'
-          +'<button onclick="closeConvo()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#888;padding:10px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600">Fermer</button>'
+          +'<button onclick="convoExportPDF()" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:10px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">📄 Générer PDF convocations</button>'
+          +'<button onclick="convoEmail()" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:6px;color:#60A8D0;padding:10px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✉️ Email aux parents</button>'
+          +'<button onclick="closeConvo()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#888;padding:10px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600">Fermer</button>'
         +'</div>'
       +'</div>'
     +'</div>'
@@ -1485,15 +1485,15 @@ function renderGrid(container) {
   var monthEvts = AG_EVENTS.filter(function(ev){ return ev.date.startsWith(monthStr) || (ev.end_date||ev.date).startsWith(monthStr); });
 
   var html = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">'
-    + '<button onclick="agPrev()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">‹</button>'
-    + '<div style="flex:1;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:#2E86F0;letter-spacing:1px">' + MOIS_FR[month] + ' ' + year + '</div>'
-    + '<button onclick="agNext()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">›</button>'
-    + '<span style="background:rgba(46,134,240,.07);border:1px solid rgba(0,0,0,.15);border-radius:12px;padding:4px 12px;font-family:Montserrat,sans-serif;font-size:11px;color:#2E86F0;font-weight:600">' + monthEvts.length + ' événement' + (monthEvts.length!==1?'s':'') + '</span>'
+    + '<button onclick="agPrev()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">‹</button>'
+    + '<div style="flex:1;text-align:center;font-family:Archivo,sans-serif;font-weight:800;font-size:18px;color:#2E86F0;letter-spacing:1px">' + MOIS_FR[month] + ' ' + year + '</div>'
+    + '<button onclick="agNext()" style="background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:6px;color:#2E86F0;padding:7px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:14px;font-weight:700;transition:all .2s" onmouseover="this.style.borderColor=\'#FD6A03\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.2)\'">›</button>'
+    + '<span style="background:rgba(46,134,240,.07);border:1px solid rgba(0,0,0,.15);border-radius:12px;padding:4px 12px;font-family:Archivo,sans-serif;font-size:11px;color:#2E86F0;font-weight:600">' + monthEvts.length + ' événement' + (monthEvts.length!==1?'s':'') + '</span>'
     + '</div>';
 
   // Day headers
   html += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px">'
-    + JOURS_FR.map(function(j){ return '<div style="text-align:center;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6F849A;padding:6px 0">' + j + '</div>'; }).join('') + '</div>';
+    + JOURS_FR.map(function(j){ return '<div style="text-align:center;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6F849A;padding:6px 0">' + j + '</div>'; }).join('') + '</div>';
 
   // Calendar grid
   var firstDay = new Date(year, month, 1).getDay(); // 0=Sun
@@ -1517,15 +1517,15 @@ function renderGrid(container) {
     var hasMandatory = dayEvts.some(function(e){ return e.mandatory; });
 
     html += '<div onclick="agSelectDay(\'' + dateStr + '\')" style="min-height:90px;background:' + (isSelected?'rgba(253,106,3,.1)':isToday?'rgba(253,106,3,.05)':'#111') + ';border:1px solid ' + (isSelected?'rgba(253,106,3,.5)':isToday?'rgba(253,106,3,.25)':'rgba(255,255,255,.04)') + ';border-radius:6px;padding:5px 4px;cursor:pointer;transition:all .15s;position:relative" onmouseover="this.style.background=\'rgba(253,106,3,.07)\';this.style.borderColor=\'rgba(253,106,3,.22)\'" onmouseout="this.style.background=\'' + (isSelected?'rgba(253,106,3,.1)':isToday?'rgba(253,106,3,.05)':'#111') + '\';this.style.borderColor=\'' + (isSelected?'rgba(253,106,3,.5)':isToday?'rgba(253,106,3,.25)':'rgba(255,255,255,.04)') + '\'">'
-      + '<div style="font-family:Montserrat,sans-serif;font-size:11px;font-weight:' + (isToday?'900':'600') + ';color:' + (isToday?'#FD6A03':'#888') + ';margin-bottom:3px;display:flex;align-items:center;gap:3px">' + d + (hasMandatory?'<span style="width:5px;height:5px;border-radius:50%;background:#E24B4A;display:inline-block"></span>':'') + '</div>';
+      + '<div style="font-family:Archivo,sans-serif;font-size:11px;font-weight:' + (isToday?'900':'600') + ';color:' + (isToday?'#FD6A03':'#888') + ';margin-bottom:3px;display:flex;align-items:center;gap:3px">' + d + (hasMandatory?'<span style="width:5px;height:5px;border-radius:50%;background:#E24B4A;display:inline-block"></span>':'') + '</div>';
 
     // Show up to 3 event pills
     dayEvts.slice(0,3).forEach(function(ev) {
       var t = EVT_TYPES[ev.type] || EVT_TYPES.evenement;
-      html += '<div style="font-size:9px;background:' + t.bg + ';color:' + t.color + ';border-radius:3px;padding:2px 4px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Montserrat,sans-serif;font-weight:600;border-left:2px solid ' + t.color + '">' + t.ico + ' ' + ev.title + '</div>';
+      html += '<div style="font-size:9px;background:' + t.bg + ';color:' + t.color + ';border-radius:3px;padding:2px 4px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Archivo,sans-serif;font-weight:600;border-left:2px solid ' + t.color + '">' + t.ico + ' ' + ev.title + '</div>';
     });
     if (dayEvts.length > 3) {
-      html += '<div style="font-size:9px;color:#666;font-family:Montserrat,sans-serif;font-weight:600">+' + (dayEvts.length-3) + ' autres</div>';
+      html += '<div style="font-size:9px;color:#666;font-family:Archivo,sans-serif;font-weight:600">+' + (dayEvts.length-3) + ' autres</div>';
     }
     html += '</div>';
   }
@@ -1545,8 +1545,8 @@ function renderGrid(container) {
     var selEvts = evtOnDate(AG_SELECTED_DAY);
     html += '<div style="margin-top:14px;background:#182F48;border:1px solid rgba(0,0,0,.15);border-radius:10px;overflow:hidden">';
     html += '<div style="padding:12px 16px;border-bottom:1px solid rgba(253,106,3,.13);display:flex;align-items:center;justify-content:space-between">';
-    html += '<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#2E86F0">' + fmtDate(AG_SELECTED_DAY) + '</div>';
-    html += '<button onclick="agShowForm(null,\'' + AG_SELECTED_DAY + '\')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:5px;padding:5px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>';
+    html += '<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#2E86F0">' + fmtDate(AG_SELECTED_DAY) + '</div>';
+    html += '<button onclick="agShowForm(null,\'' + AG_SELECTED_DAY + '\')" style="background:#FD6A03;color:#0B1929;border:none;border-radius:5px;padding:5px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase">+ Ajouter</button>';
     html += '</div>';
     if (selEvts.length === 0) {
       html += '<div style="padding:20px;text-align:center;color:#6F849A;font-size:13px">Aucun événement ce jour</div>';
@@ -1566,12 +1566,12 @@ function renderList(container) {
   var sorted = AG_EVENTS.slice().sort(function(a,b){ return a.date.localeCompare(b.date) || a.time.localeCompare(b.time); });
 
   var html = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">'
-    + '<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;color:#2E86F0">' + AG_EVENTS.length + ' événement' + (AG_EVENTS.length!==1?'s':'') + ' planifiés</div>'
-    + '<button onclick="agShowForm(null,null)" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter un événement</button>'
+    + '<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:14px;color:#2E86F0">' + AG_EVENTS.length + ' événement' + (AG_EVENTS.length!==1?'s':'') + ' planifiés</div>'
+    + '<button onclick="agShowForm(null,null)" style="background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase">+ Ajouter un événement</button>'
     + '</div>';
 
   if (sorted.length === 0) {
-    html += '<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📅</div><div style="font-family:Montserrat,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun événement</div></div>';
+    html += '<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:12px">📅</div><div style="font-family:Archivo,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Aucun événement</div></div>';
   } else {
     // Group by month
     var groups = {};
@@ -1583,7 +1583,7 @@ function renderList(container) {
     Object.keys(groups).sort().forEach(function(monthKey) {
       var parts = monthKey.split('-');
       var mLabel = MOIS_FR[parseInt(parts[1])-1] + ' ' + parts[0];
-      html += '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(253,106,3,.5);margin:16px 0 8px;padding-left:4px;border-left:2px solid rgba(253,106,3,.3)">' + mLabel + '</div>';
+      html += '<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(253,106,3,.5);margin:16px 0 8px;padding-left:4px;border-left:2px solid rgba(253,106,3,.3)">' + mLabel + '</div>';
       groups[monthKey].forEach(function(ev) {
         html += agEventRow(ev);
       });
@@ -1600,8 +1600,8 @@ function agEventRow(ev) {
     + '<div style="width:36px;height:36px;border-radius:8px;background:' + t.bg + ';display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">' + t.ico + '</div>'
     + '<div style="flex:1;min-width:0">'
       + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap">'
-        + '<span style="font-size:9px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:' + t.color + '">' + t.label + '</span>'
-        + (ev.mandatory ? '<span style="font-size:9px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#E24B4A;background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.2);border-radius:3px;padding:1px 5px">Obligatoire</span>' : '')
+        + '<span style="font-size:9px;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:' + t.color + '">' + t.label + '</span>'
+        + (ev.mandatory ? '<span style="font-size:9px;font-family:Archivo,sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#E24B4A;background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.2);border-radius:3px;padding:1px 5px">Obligatoire</span>' : '')
       + '</div>'
       + '<div style="font-size:13px;font-weight:600;margin-bottom:3px">' + ev.title + '</div>'
       + '<div style="font-size:11px;color:#888;display:flex;gap:12px;flex-wrap:wrap">'
@@ -1658,7 +1658,7 @@ function agShowForm(evtId, defaultDate) {
   wrap.innerHTML = '<div style="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)agCloseForm()">'
     + '<div style="background:#182F48;border:1px solid rgba(253,106,3,.35);border-radius:14px;width:min(580px,96vw);max-height:90vh;overflow-y:auto">'
       + '<div style="background:linear-gradient(135deg,rgba(253,106,3,.1),transparent);border-bottom:1px solid rgba(253,106,3,.15);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#182F48;z-index:1">'
-        + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">' + (ev?'Modifier l\'événement':'Nouvel événement') + '</div>'
+        + '<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">' + (ev?'Modifier l\'événement':'Nouvel événement') + '</div>'
         + '<button onclick="agCloseForm()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       + '</div>'
       + '<div style="padding:20px 22px">'
@@ -1675,10 +1675,10 @@ function agShowForm(evtId, defaultDate) {
         + '</div>'
         + agField('Lieu', '<input class="add-input" id="f-location" type="text" placeholder="Ex: Terrain principal" value="' + (ev?ev.location||'':'') + '">', true)
         + agField('Description / Informations', '<textarea class="add-input" id="f-desc" rows="2" placeholder="Ex: Tenue domicile obligatoire" style="resize:vertical">' + (ev?ev.desc||'':'') + '</textarea>', true)
-        + '<div id="f-err" style="display:none;font-size:12px;color:#E24B4A;margin-bottom:10px;font-family:Montserrat,sans-serif;font-weight:600"></div>'
+        + '<div id="f-err" style="display:none;font-size:12px;color:#E24B4A;margin-bottom:10px;font-family:Archivo,sans-serif;font-weight:600"></div>'
         + '<div style="display:flex;gap:10px;margin-top:4px">'
-          + '<button onclick="agSaveForm()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:13px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .2s">' + (ev?'Enregistrer':'Ajouter') + '</button>'
-          + '<button onclick="agCloseForm()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:13px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Annuler</button>'
+          + '<button onclick="agSaveForm()" style="flex:1;background:#FD6A03;color:#0B1929;border:none;border-radius:7px;padding:13px;cursor:pointer;font-family:Archivo,sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .2s">' + (ev?'Enregistrer':'Ajouter') + '</button>'
+          + '<button onclick="agCloseForm()" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:13px 18px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Annuler</button>'
         + '</div>'
       + '</div>'
     + '</div>'
@@ -1688,7 +1688,7 @@ function agShowForm(evtId, defaultDate) {
 
 function agField(label, input, fullWidth) {
   return '<div class="add-field"' + (fullWidth?' style="margin-bottom:12px"':'') + '>'
-    + '<label style="font-size:11px;color:#888;font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:5px">' + label + '</label>'
+    + '<label style="font-size:11px;color:#888;font-family:Archivo,sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:5px">' + label + '</label>'
     + input + '</div>';
 }
 
@@ -1951,7 +1951,7 @@ async function fbSetupWizard(){
   wrap.innerHTML = '<div style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto" onclick="if(event.target===this)document.getElementById(\'firebase-modal\').style.display=\'none\'">'
     +'<div style="background:#182F48;border:1px solid rgba(96,168,208,.35);border-radius:16px;width:min(580px,96vw);max-height:92vh;overflow-y:auto">'
       +'<div style="background:linear-gradient(135deg,rgba(96,168,208,.1),transparent);border-bottom:1px solid rgba(96,168,208,.15);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#182F48;z-index:1">'
-        +'<div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;color:#60A8D0">🔗 Synchronisation Firebase</div><div style="font-size:12px;color:#888;margin-top:2px">Multi-appareils · Temps réel · Sauvegarde cloud</div></div>'
+        +'<div><div style="font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:#60A8D0">🔗 Synchronisation Firebase</div><div style="font-size:12px;color:#888;margin-top:2px">Multi-appareils · Temps réel · Sauvegarde cloud</div></div>'
         +'<button onclick="document.getElementById(\'firebase-modal\').style.display=\'none\'" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#888;padding:5px 10px;cursor:pointer;font-size:16px">×</button>'
       +'</div>'
       +'<div style="padding:22px 24px">'
@@ -1959,12 +1959,12 @@ async function fbSetupWizard(){
         // Status
         +'<div style="background:'+(isConnected?'rgba(75,200,138,.08)':'rgba(255,100,100,.05)')+';border:1px solid '+(isConnected?'rgba(75,200,138,.25)':'rgba(255,100,100,.15)')+';border-radius:8px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px">'
           +'<div style="width:10px;height:10px;border-radius:50%;background:'+(isConnected?'#4BC88A':'#E24B4A')+';flex-shrink:0"></div>'
-          +'<div style="font-size:13px;color:'+(isConnected?'#4BC88A':'#E24B4A')+';font-family:Montserrat,sans-serif;font-weight:600">'+(isConnected?'Connecté au projet : '+FB_CLUB_ID:'Non configuré — mode hors ligne (localStorage).')+'</div>'
+          +'<div style="font-size:13px;color:'+(isConnected?'#4BC88A':'#E24B4A')+';font-family:Archivo,sans-serif;font-weight:600">'+(isConnected?'Connecté au projet : '+FB_CLUB_ID:'Non configuré — mode hors ligne (localStorage).')+'</div>'
         +'</div>'
 
         // Instructions
         +'<div style="background:rgba(253,106,3,.04);border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:14px;margin-bottom:18px;font-size:12px;color:#888;line-height:1.8">'
-          +'<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">Comment configurer</div>'
+          +'<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:8px">Comment configurer</div>'
           +'<div>1. Créez un projet gratuit sur <a href="https://console.firebase.google.com" target="_blank" style="color:#60A8D0">console.firebase.google.com</a></div>'
           +'<div>2. Activez <strong style="color:#F0F0F0">Firestore Database</strong> (mode test)</div>'
           +'<div>3. Dans Paramètres du projet → Config Web → copiez l\'objet <code style="color:#388E3C;background:#13273D;padding:1px 5px;border-radius:3px">firebaseConfig</code></div>'
@@ -1972,21 +1972,21 @@ async function fbSetupWizard(){
         +'</div>'
 
         // Config input
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Configuration Firebase (JSON)</div>'
+        +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Configuration Firebase (JSON)</div>'
         +'<textarea id="fb-config-input" rows="7" placeholder=\'{\n  "apiKey": "AIza...",\n  "authDomain": "...",\n  "projectId": "...",\n  "storageBucket": "...",\n  "messagingSenderId": "...",\n  "appId": "..."\n}\' style="background:#0B1929;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:12px;color:#F0F0F0;font-family:monospace;font-size:11px;outline:none;width:100%;resize:vertical;transition:border-color .2s;margin-bottom:12px" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'+( cfg?JSON.stringify(cfg.config,null,2):'' )+'</textarea>'
 
-        +'<div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Identifiant du club (unique)</div>'
-        +'<input id="fb-club-id" type="text" value="'+(cfg?cfg.clubId:'')+'" placeholder="ex: ffp-monclub-2026" style="background:#1B3450;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Raleway,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:6px;transition:border-color .2s" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'
+        +'<div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#60A8D0;margin-bottom:6px">Identifiant du club (unique)</div>'
+        +'<input id="fb-club-id" type="text" value="'+(cfg?cfg.clubId:'')+'" placeholder="ex: ffp-monclub-2026" style="background:#1B3450;border:1px solid rgba(96,168,208,.25);border-radius:8px;padding:9px 12px;color:#F0F0F0;font-family:Archivo,sans-serif;font-size:13px;outline:none;width:100%;margin-bottom:6px;transition:border-color .2s" onfocus="this.style.borderColor=\'#60A8D0\'" onblur="this.style.borderColor=\'rgba(96,168,208,.25)\'">'
         +'<div style="font-size:11px;color:#6F849A;margin-bottom:16px">Utilisez un identifiant sans espaces ni caractères spéciaux. Ex: <code style="color:#888">fc-bordeaux-u12</code></div>'
 
-        +'<div id="fb-msg" style="min-height:20px;font-size:12px;margin-bottom:12px;font-family:Montserrat,sans-serif;font-weight:600"></div>'
+        +'<div id="fb-msg" style="min-height:20px;font-size:12px;margin-bottom:12px;font-family:Archivo,sans-serif;font-weight:600"></div>'
 
         +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
-          +'<button onclick="fbConnectAndSync()" style="flex:1;background:linear-gradient(135deg,#60A8D0,#4080B0);color:#fff;border:none;border-radius:7px;padding:11px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;min-width:140px">Connecter &amp; Synchroniser</button>'
-          +(isConnected?'<button onclick="fbPushAll().then(function(){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#4BC88A\';m.textContent=\'✓ Toutes les données envoyées vers Firebase !\';}}).catch(function(e){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#E24B4A\';m.textContent=\'Erreur: \'+e.message;}})" style="background:rgba(75,200,138,.1);border:1px solid rgba(75,200,138,.3);border-radius:7px;color:#4BC88A;padding:11px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">↑ Push données</button>':'')
-          +(isConnected?'<button onclick="fbFullSync().then(function(){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#4BC88A\';m.textContent=\'✓ Données synchronisées depuis Firebase !\';}location.reload();}).catch(function(e){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#E24B4A\';m.textContent=\'Erreur: \'+e.message;}})" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:7px;color:#60A8D0;padding:11px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">↓ Pull données</button>':'')
-          +(isConnected?'<button onclick="if(confirm(\'Déconnecter Firebase ? L\\\'app continuera avec localStorage.\'))fbDisconnect()" style="background:transparent;border:1px solid rgba(226,75,74,.2);border-radius:7px;color:#E24B4A;padding:11px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Déconnecter</button>':'')
-          +'<button onclick="document.getElementById(\'firebase-modal\').style.display=\'none\'" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:11px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600">Fermer</button>'
+          +'<button onclick="fbConnectAndSync()" style="flex:1;background:linear-gradient(135deg,#60A8D0,#4080B0);color:#fff;border:none;border-radius:7px;padding:11px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;min-width:140px">Connecter &amp; Synchroniser</button>'
+          +(isConnected?'<button onclick="fbPushAll().then(function(){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#4BC88A\';m.textContent=\'✓ Toutes les données envoyées vers Firebase !\';}}).catch(function(e){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#E24B4A\';m.textContent=\'Erreur: \'+e.message;}})" style="background:rgba(75,200,138,.1);border:1px solid rgba(75,200,138,.3);border-radius:7px;color:#4BC88A;padding:11px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">↑ Push données</button>':'')
+          +(isConnected?'<button onclick="fbFullSync().then(function(){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#4BC88A\';m.textContent=\'✓ Données synchronisées depuis Firebase !\';}location.reload();}).catch(function(e){var m=document.getElementById(\'fb-msg\');if(m){m.style.color=\'#E24B4A\';m.textContent=\'Erreur: \'+e.message;}})" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:7px;color:#60A8D0;padding:11px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">↓ Pull données</button>':'')
+          +(isConnected?'<button onclick="if(confirm(\'Déconnecter Firebase ? L\\\'app continuera avec localStorage.\'))fbDisconnect()" style="background:transparent;border:1px solid rgba(226,75,74,.2);border-radius:7px;color:#E24B4A;padding:11px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Déconnecter</button>':'')
+          +'<button onclick="document.getElementById(\'firebase-modal\').style.display=\'none\'" style="background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#888;padding:11px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:600">Fermer</button>'
         +'</div>'
 
       +'</div>'
@@ -2163,8 +2163,8 @@ function kpiCard(label, value, icon, color) {
   return '<div style="background:#182F48;border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:14px 12px;text-align:center;position:relative;overflow:hidden;transition:all .2s" onmouseover="this.style.borderColor=\''+color.replace('#','rgba(').replace(/(..)(..)(..)/, function(m,r,g,b){ return parseInt(r,16)+','+parseInt(g,16)+','+parseInt(b,16)+','; })+'0.4)\'" onmouseout="this.style.borderColor=\'rgba(255,255,255,.05)\'">'
     + '<div style="position:absolute;top:0;left:0;right:0;height:2px;background:'+color+'"></div>'
     + '<div style="font-size:20px;margin-bottom:6px">'+icon+'</div>'
-    + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:'+color+';line-height:1;margin-bottom:4px">'+value+'</div>'
-    + '<div style="font-size:10px;color:#888;font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase">'+label+'</div>'
+    + '<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:18px;color:'+color+';line-height:1;margin-bottom:4px">'+value+'</div>'
+    + '<div style="font-size:10px;color:#888;font-family:Archivo,sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase">'+label+'</div>'
     + '</div>';
 }
 
@@ -2180,7 +2180,7 @@ function buildHistogram(bins, labels, colors, title, yLabel) {
   for(var yv=0; yv<=maxV; yv+=Math.ceil(maxV/4)) {
     var yy = PAD.t + CH - (yv/maxV)*CH;
     svg += '<line x1="'+PAD.l+'" y1="'+yy.toFixed(1)+'" x2="'+(W-PAD.r)+'" y2="'+yy.toFixed(1)+'" stroke="rgba(255,255,255,.04)" stroke-width="1"/>';
-    svg += '<text x="'+(PAD.l-5)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-size="9" fill="#444" font-family="Montserrat,sans-serif">'+yv+'</text>';
+    svg += '<text x="'+(PAD.l-5)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end" font-size="9" fill="#444" font-family="Archivo,sans-serif">'+yv+'</text>';
   }
   // Bars
   bins.forEach(function(v, i) {
@@ -2189,9 +2189,9 @@ function buildHistogram(bins, labels, colors, title, yLabel) {
     var by = PAD.t + CH - bh;
     var col = colors[i];
     svg += '<rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+col+'" rx="3" opacity=".85"/>';
-    if(v>0) svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(by-4).toFixed(1)+'" text-anchor="middle" font-size="11" fill="'+col+'" font-family="Montserrat,sans-serif" font-weight="700">'+v+'</text>';
-    svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(PAD.t+CH+14).toFixed(1)+'" text-anchor="middle" font-size="9" fill="#888" font-family="Montserrat,sans-serif">'+labels[i]+'</text>';
-    svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(PAD.t+CH+26).toFixed(1)+'" text-anchor="middle" font-size="8" fill="#444" font-family="Montserrat,sans-serif">joueurs</text>';
+    if(v>0) svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(by-4).toFixed(1)+'" text-anchor="middle" font-size="11" fill="'+col+'" font-family="Archivo,sans-serif" font-weight="700">'+v+'</text>';
+    svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(PAD.t+CH+14).toFixed(1)+'" text-anchor="middle" font-size="9" fill="#888" font-family="Archivo,sans-serif">'+labels[i]+'</text>';
+    svg += '<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(PAD.t+CH+26).toFixed(1)+'" text-anchor="middle" font-size="8" fill="#444" font-family="Archivo,sans-serif">joueurs</text>';
   });
   // Axes
   svg += '<line x1="'+PAD.l+'" y1="'+PAD.t+'" x2="'+PAD.l+'" y2="'+(PAD.t+CH)+'" stroke="rgba(255,255,255,.08)" stroke-width="1"/>';
@@ -2218,7 +2218,7 @@ function buildTeamRadar(cats) {
     var p=pt(10,i);
     svg += '<line x1="'+CX+'" y1="'+CY+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="rgba(255,255,255,.06)" stroke-width="1"/>';
     var lp=pt(12.5,i);
-    svg += '<text x="'+lp[0].toFixed(1)+'" y="'+lp[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#666" font-family="Montserrat,sans-serif" font-weight="700">'+CAT_LABELS[cats[i]].slice(0,4).toUpperCase()+'</text>';
+    svg += '<text x="'+lp[0].toFixed(1)+'" y="'+lp[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#666" font-family="Archivo,sans-serif" font-weight="700">'+CAT_LABELS[cats[i]].slice(0,4).toUpperCase()+'</text>';
   });
   // Team polygons
   teams.forEach(function(team, ti){
@@ -2236,7 +2236,7 @@ function buildTeamRadar(cats) {
   teams.forEach(function(t,i){
     var lx = 10 + i*100;
     svg += '<rect x="'+lx+'" y="'+legY+'" width="12" height="8" rx="2" fill="'+teamColors[i]+'" opacity=".8"/>';
-    svg += '<text x="'+(lx+16)+'" y="'+(legY+7)+'" font-size="9" fill="#888" font-family="Montserrat,sans-serif">'+t+'</text>';
+    svg += '<text x="'+(lx+16)+'" y="'+(legY+7)+'" font-size="9" fill="#888" font-family="Archivo,sans-serif">'+t+'</text>';
   });
   svg += '</svg>';
   return svg;
@@ -2251,7 +2251,7 @@ function buildHeatmap(cats) {
   var totalH = headerH + topN * cellH;
 
   var html = '<div style="overflow-x:auto;overflow-y:auto;max-height:480px">';
-  html += '<table style="border-collapse:collapse;font-family:Montserrat,sans-serif;min-width:'+totalW+'px">';
+  html += '<table style="border-collapse:collapse;font-family:Archivo,sans-serif;min-width:'+totalW+'px">';
   // Header
   html += '<thead><tr><th style="width:'+labelW+'px;padding:6px 8px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:#182F48;z-index:2">Joueur</th>';
   cats.forEach(function(c){
@@ -2271,16 +2271,16 @@ function buildHeatmap(cats) {
     cats.forEach(function(c){
       var v = cA(p,c);
       var hc = heatColor(v);
-      html += '<td style="padding:3px 2px;text-align:center"><div style="background:'+hc.bg+';color:'+hc.text+';font-size:10px;font-weight:700;font-family:Montserrat,sans-serif;border-radius:4px;padding:3px 0;margin:0 2px">'+v.toFixed(1)+'</div></td>';
+      html += '<td style="padding:3px 2px;text-align:center"><div style="background:'+hc.bg+';color:'+hc.text+';font-size:10px;font-weight:700;font-family:Archivo,sans-serif;border-radius:4px;padding:3px 0;margin:0 2px">'+v.toFixed(1)+'</div></td>';
     });
     var sc_hc = heatColor(p.score);
-    html += '<td style="padding:3px 4px;text-align:center"><div style="background:'+sc_hc.bg+';color:'+sc_hc.text+';font-size:10px;font-weight:800;font-family:Montserrat,sans-serif;border-radius:4px;padding:3px 0">'+p.score.toFixed(1)+'</div></td>';
+    html += '<td style="padding:3px 4px;text-align:center"><div style="background:'+sc_hc.bg+';color:'+sc_hc.text+';font-size:10px;font-weight:800;font-family:Archivo,sans-serif;border-radius:4px;padding:3px 0">'+p.score.toFixed(1)+'</div></td>';
     html += '</tr>';
   });
   html += '</tbody></table></div>';
 
   // Legend
-  html += '<div style="display:flex;gap:16px;margin-top:10px;font-size:10px;color:#888;font-family:Montserrat,sans-serif;flex-wrap:wrap">';
+  html += '<div style="display:flex;gap:16px;margin-top:10px;font-size:10px;color:#888;font-family:Archivo,sans-serif;flex-wrap:wrap">';
   [{label:'≥ 7.5 Excellent',c:'#4BC88A'},{label:'6–7.5 Bon',c:'#FD6A03'},{label:'4.5–6 Prog.',c:'#C89020'},{label:'< 4.5 Faible',c:'#E24B4A'}].forEach(function(l){
     html += '<div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:'+l.c+';opacity:.5"></div>'+l.label+'</div>';
   });
@@ -2310,7 +2310,7 @@ function buildPosteStats() {
       + '<div style="font-size:12px;font-weight:600;min-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+poste+'</div>'
       + '<div style="font-size:10px;color:#6F849A;min-width:50px">'+pl.length+' joueur'+(pl.length>1?'s':'')+'</div>'
       + '<div style="flex:1;height:5px;background:#222;border-radius:3px;overflow:hidden"><div style="height:100%;background:'+hc.text+';border-radius:3px;width:'+(avgScore*10)+'%;transition:width .5s"></div></div>'
-      + '<div style="min-width:35px;text-align:right;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;color:'+hc.text+'">'+avgScore.toFixed(1)+'</div>'
+      + '<div style="min-width:35px;text-align:right;font-family:Archivo,sans-serif;font-weight:700;font-size:12px;color:'+hc.text+'">'+avgScore.toFixed(1)+'</div>'
       + '<div style="font-size:10px;color:#888;min-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Best: '+best.prenom+'</div>'
       + '</div>';
   });
@@ -2327,7 +2327,7 @@ function buildCatBars(cats, catAvgs) {
     var col = CAT_COLORS[ca.c];
     var lbl = CAT_LABELS[ca.c];
     html += '<div>';
-    html += '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="font-weight:600;color:'+col+'">'+lbl+'</span><span style="font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;color:'+col+'">'+ca.v.toFixed(2)+'/10</span></div>';
+    html += '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="font-weight:600;color:'+col+'">'+lbl+'</span><span style="font-family:Archivo,sans-serif;font-weight:700;font-size:11px;color:'+col+'">'+ca.v.toFixed(2)+'/10</span></div>';
     // Per team
     html += '<div style="display:flex;flex-direction:column;gap:3px">';
     teams.forEach(function(team, ti){
@@ -2336,9 +2336,9 @@ function buildCatBars(cats, catAvgs) {
       var teamCatAvg = members.reduce(function(s,p){return s+cA(p,ca.c);},0)/members.length;
       var tc = teamColors[ti];
       html += '<div style="display:flex;align-items:center;gap:8px">'
-        + '<div style="font-size:10px;color:#888;min-width:58px;font-family:Montserrat,sans-serif;font-weight:600">'+team+'</div>'
+        + '<div style="font-size:10px;color:#888;min-width:58px;font-family:Archivo,sans-serif;font-weight:600">'+team+'</div>'
         + '<div style="flex:1;height:4px;background:#222;border-radius:2px;overflow:hidden"><div style="height:100%;background:'+tc+';border-radius:2px;width:'+(teamCatAvg*10)+'%;transition:width .5s"></div></div>'
-        + '<div style="font-size:10px;font-weight:700;color:'+tc+';font-family:Montserrat,sans-serif;min-width:28px;text-align:right">'+teamCatAvg.toFixed(1)+'</div>'
+        + '<div style="font-size:10px;font-weight:700;color:'+tc+';font-family:Archivo,sans-serif;min-width:28px;text-align:right">'+teamCatAvg.toFixed(1)+'</div>'
         + '</div>';
     });
     html += '</div></div>';
@@ -2362,7 +2362,7 @@ function buildEvoChart() {
   [5,6,7,8].forEach(function(v){
     var y=py(v);
     svg+='<line x1="'+PAD.l+'" y1="'+y.toFixed(1)+'" x2="'+(W-PAD.r)+'" y2="'+y.toFixed(1)+'" stroke="rgba(255,255,255,.04)" stroke-width="1"/>';
-    svg+='<text x="'+(PAD.l-4)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="9" fill="#444" font-family="Montserrat,sans-serif">'+v+'</text>';
+    svg+='<text x="'+(PAD.l-4)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="9" fill="#444" font-family="Archivo,sans-serif">'+v+'</text>';
   });
   ['Équipe 1','Équipe 2','Équipe 3'].forEach(function(team){
     var col=teamColors[team];
@@ -2376,14 +2376,14 @@ function buildEvoChart() {
     pts.forEach(function(p){ svg+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="'+col+'" stroke="#000" stroke-width="1"/>'; });
   });
   snaps.forEach(function(s,i){
-    svg+='<text x="'+px(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="8" fill="#444" font-family="Montserrat,sans-serif">'+s.label.slice(0,10)+'</text>';
+    svg+='<text x="'+px(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="8" fill="#444" font-family="Archivo,sans-serif">'+s.label.slice(0,10)+'</text>';
   });
   // Legend
   var teams=['Équipe 1','Équipe 2','Équipe 3'];
   teams.forEach(function(t,i){
     var lx=PAD.l+i*100;
     svg+='<rect x="'+lx+'" y="'+(PAD.t-12)+'" width="10" height="8" rx="2" fill="'+teamColors[t]+'"/>';
-    svg+='<text x="'+(lx+13)+'" y="'+(PAD.t-5)+'" font-size="9" fill="#888" font-family="Montserrat,sans-serif">'+t+'</text>';
+    svg+='<text x="'+(lx+13)+'" y="'+(PAD.t-5)+'" font-size="9" fill="#888" font-family="Archivo,sans-serif">'+t+'</text>';
   });
   svg+='</svg>';
   return svg;

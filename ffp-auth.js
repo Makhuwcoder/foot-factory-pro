@@ -43,7 +43,7 @@ var FFP = (function() {
       + 'background:rgba(8,6,0,.98);border-top:2px solid rgba(253,106,3,.35);'
       + 'padding:9px 18px;display:flex;align-items:center;'
       + 'justify-content:space-between;flex-wrap:wrap;gap:8px;'
-      + 'font-family:Montserrat,sans-serif;backdrop-filter:blur(8px)';
+      + 'font-family:Archivo,sans-serif;backdrop-filter:blur(8px)';
     b.innerHTML = '<div style="display:flex;align-items:center;gap:10px">'
       + '<span style="background:rgba(75,200,138,.15);border:1px solid rgba(75,200,138,.4);'
       + 'border-radius:5px;padding:3px 10px;font-size:9px;font-weight:700;'

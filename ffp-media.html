@@ -12,18 +12,18 @@
 <style>
 :root{--os-blue:#2E86F0;--gl:#FF8630}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100vh;font-family:'Raleway',sans-serif;background:#0B1929;color:#F0F0F0;overflow-x:hidden}
+html,body{min-height:100vh;font-family:'Archivo',sans-serif;background:#0B1929;color:#F0F0F0;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(253,106,3,.03),transparent 70%);z-index:0}
 .mcard{background:#13273D;border:1px solid rgba(253,106,3,.13);border-radius:12px;padding:16px 18px;margin-bottom:12px;position:relative;z-index:1}
-.ct{font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:11px}
-.vtab{padding:8px 16px;background:transparent;border:1px solid rgba(0,0,0,.12);border-radius:7px;color:#888;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .2s;white-space:nowrap}
+.ct{font-family:'Archivo',sans-serif;font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#2E86F0;margin-bottom:11px}
+.vtab{padding:8px 16px;background:transparent;border:1px solid rgba(0,0,0,.12);border-radius:7px;color:#888;cursor:pointer;font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .2s;white-space:nowrap}
 .vtab:hover{border-color:rgba(253,106,3,.3);color:#388E3C}
 .vtab.on{background:rgba(46,134,240,.08);border-color:rgba(253,106,3,.45);color:#2E86F0}
 .vsec{display:none}
-.srch{background:#13273D;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:7px 11px;color:#F0F0F0;font-family:'Raleway',sans-serif;font-size:12px;outline:none;width:100%;transition:border-color .2s}
+.srch{background:#13273D;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:7px 11px;color:#F0F0F0;font-family:'Archivo',sans-serif;font-size:12px;outline:none;width:100%;transition:border-color .2s}
 .srch:focus{border-color:rgba(253,106,3,.35)}
 .srch::placeholder{color:#6F849A}
-.fsel{background:#13273D;border:1px solid rgba(0,0,0,.1);border-radius:7px;padding:6px 8px;color:#888;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;outline:none;width:100%;cursor:pointer}
+.fsel{background:#13273D;border:1px solid rgba(0,0,0,.1);border-radius:7px;padding:6px 8px;color:#888;font-family:'Archivo',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;outline:none;width:100%;cursor:pointer}
 .fsel option{background:#13273D}
 ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:#F0F4F8}::-webkit-scrollbar-thumb{background:rgba(253,106,3,.2);border-radius:2px}
 @media(max-width:700px){.sidebar{display:none}.resp-1{grid-template-columns:1fr!important}}
@@ -155,8 +155,8 @@ function ffpRecruteursGuard() {
 </script>
 
 <header style="position:sticky;top:0;z-index:100;background:rgba(11,25,41,.97);border-bottom:1px solid rgba(253,106,3,.15);backdrop-filter:blur(10px);padding:0 16px;display:flex;align-items:center;gap:10px;min-height:52px;flex-wrap:wrap">
-<a href="ffp-accueil.html" style="display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;gap:1px;padding:6px 0;flex-shrink:0"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:12px;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">ONE SPORT</div><div style="font-family:Montserrat,sans-serif;font-weight:600;font-size:7px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(253,106,3,.45)">ANALYSER · DÉVELOPPER · PERFORMER</div></a><div style="display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap"><div style="display:flex;gap:6px"><span style="font-size:9px;background:rgba(253,106,3,.07);border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:2px 9px;color:#2E86F0;font-family:Montserrat,sans-serif;font-weight:700">🤖 YOLOv8</span><span style="font-size:9px;background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.2);border-radius:10px;padding:2px 9px;color:#60A8D0;font-family:Montserrat,sans-serif;font-weight:700">📹 OpenCV</span><span style="font-size:9px;background:rgba(160,96,224,.07);border:1px solid rgba(160,96,224,.2);border-radius:10px;padding:2px 9px;color:#A060E0;font-family:Montserrat,sans-serif;font-weight:700">🎙️ Whisper</span></div><a href="ffp-coach.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Coach</a><a href="ffp-accueil.html" style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Accueil</a></div></header>
-<div style="display:grid;grid-template-columns:220px 1fr;gap:0;min-height:calc(100vh - 52px)"><div class="sidebar" style="border-right:1px solid rgba(253,106,3,.1);padding:14px 12px;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;background:#050402"><div style="margin-bottom:12px"><input class="srch" id="player-search" type="text" placeholder="Rechercher..." oninput="SEARCH_Q=this.value;renderPlayerList()"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><select class="fsel" onchange="FILTER_TEAM=this.value;renderPlayerList()"><option value="">Équipes</option><option value="Équipe 1">Équipe 1</option><option value="Équipe 2">Équipe 2</option><option value="Équipe 3">Équipe 3</option></select><select class="fsel" onchange="FILTER_POS=this.value;renderPlayerList()"><option value="">Postes</option></select></div><div style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#6F849A;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px" id="player-count">30 joueurs</div><div id="player-list"></div></div><div id="main-view" style="padding:18px 20px;overflow-y:auto;position:relative;z-index:1"><div id="player-hdr"></div><div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap"><button class="vtab on" onclick="setView('profil',this)">👤 Profil</button><button class="vtab" onclick="setView('highlights',this)">🎬 Highlights</button><button class="vtab" onclick="setView('stats',this)">📊 Stats</button><button class="vtab" onclick="setView('cv',this)">📋 CV Sportif</button><button class="vtab" onclick="setView('scout',this)" style="color:rgba(160,96,224,.8)">🔍 Recruteurs</button></div><div id="vs-profil" class="vsec"></div><div id="vs-highlights" class="vsec"></div><div id="vs-stats" class="vsec"></div><div id="vs-cv" class="vsec"></div><div id="vs-scout" class="vsec"></div></div></div>
+<a href="ffp-accueil.html" style="display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;gap:1px;padding:6px 0;flex-shrink:0"><div style="font-family:Archivo,sans-serif;font-weight:900;font-size:12px;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">ONE SPORT</div><div style="font-family:Archivo,sans-serif;font-weight:600;font-size:7px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(253,106,3,.45)">ANALYSER · DÉVELOPPER · PERFORMER</div></a><div style="display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap"><div style="display:flex;gap:6px"><span style="font-size:9px;background:rgba(253,106,3,.07);border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:2px 9px;color:#2E86F0;font-family:Archivo,sans-serif;font-weight:700">🤖 YOLOv8</span><span style="font-size:9px;background:rgba(96,168,208,.07);border:1px solid rgba(96,168,208,.2);border-radius:10px;padding:2px 9px;color:#60A8D0;font-family:Archivo,sans-serif;font-weight:700">📹 OpenCV</span><span style="font-size:9px;background:rgba(160,96,224,.07);border:1px solid rgba(160,96,224,.2);border-radius:10px;padding:2px 9px;color:#A060E0;font-family:Archivo,sans-serif;font-weight:700">🎙️ Whisper</span></div><a href="ffp-coach.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Coach</a><a href="ffp-accueil.html" style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;text-decoration:none;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 9px">Accueil</a></div></header>
+<div style="display:grid;grid-template-columns:220px 1fr;gap:0;min-height:calc(100vh - 52px)"><div class="sidebar" style="border-right:1px solid rgba(253,106,3,.1);padding:14px 12px;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;background:#050402"><div style="margin-bottom:12px"><input class="srch" id="player-search" type="text" placeholder="Rechercher..." oninput="SEARCH_Q=this.value;renderPlayerList()"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><select class="fsel" onchange="FILTER_TEAM=this.value;renderPlayerList()"><option value="">Équipes</option><option value="Équipe 1">Équipe 1</option><option value="Équipe 2">Équipe 2</option><option value="Équipe 3">Équipe 3</option></select><select class="fsel" onchange="FILTER_POS=this.value;renderPlayerList()"><option value="">Postes</option></select></div><div style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#6F849A;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px" id="player-count">30 joueurs</div><div id="player-list"></div></div><div id="main-view" style="padding:18px 20px;overflow-y:auto;position:relative;z-index:1"><div id="player-hdr"></div><div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap"><button class="vtab on" onclick="setView('profil',this)">👤 Profil</button><button class="vtab" onclick="setView('highlights',this)">🎬 Highlights</button><button class="vtab" onclick="setView('stats',this)">📊 Stats</button><button class="vtab" onclick="setView('cv',this)">📋 CV Sportif</button><button class="vtab" onclick="setView('scout',this)" style="color:rgba(160,96,224,.8)">🔍 Recruteurs</button></div><div id="vs-profil" class="vsec"></div><div id="vs-highlights" class="vsec"></div><div id="vs-stats" class="vsec"></div><div id="vs-cv" class="vsec"></div><div id="vs-scout" class="vsec"></div></div></div>
 <script>
 
 // ══════════════════════════════════════════════════════
@@ -368,10 +368,10 @@ function renderPlayerList(){
     var active=p.id===CUR.id;
     var sc=p.global>=7.5?'#4BC88A':p.global>=6?'#FD6A03':p.global>=5?'#C89020':'#888';
     return '<div class="pcard'+(active?' active':'')+'" onclick="selectPlayer('+p.id+')" style="display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;cursor:pointer;margin-bottom:5px;border:1px solid '+(active?'rgba(46,134,240,.5)':'rgba(253,106,3,.08)')+';background:'+(active?'rgba(253,106,3,.07)':'transparent')+';transition:all .2s" onmouseover="this.style.background=\'rgba(253,106,3,.05)\'" onmouseout="this.style.background=\''+(active?'rgba(253,106,3,.07)':'transparent')+'\'">'
-      +'<div style="width:32px;height:32px;border-radius:50%;background:'+(active?'rgba(253,106,3,.15)':'rgba(46,134,240,.04)')+';border:1px solid rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;color:#2E86F0;flex-shrink:0">'+p.prenom[0]+p.nom[0]+'</div>'
+      +'<div style="width:32px;height:32px;border-radius:50%;background:'+(active?'rgba(253,106,3,.15)':'rgba(46,134,240,.04)')+';border:1px solid rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:700;font-size:11px;color:#2E86F0;flex-shrink:0">'+p.prenom[0]+p.nom[0]+'</div>'
       +'<div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+p.prenom+' '+p.nom+'</div>'
       +'<div style="font-size:9px;color:#6F849A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+POS_SH[p.poste]+' · '+p.equipe+'</div></div>'
-      +'<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:11px;color:'+sc+';flex-shrink:0">'+p.global.toFixed(1)+'</div>'
+      +'<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11px;color:'+sc+';flex-shrink:0">'+p.global.toFixed(1)+'</div>'
       +'</div>';
   }).join('')||'<div style="text-align:center;padding:20px;color:#6F849A;font-size:12px">Aucun résultat</div>';
 }
@@ -412,9 +412,9 @@ function renderHeader(){
   var bars=cats.map(function(c){
     var v=p.scores[c];var col=v>=7.5?'#4BC88A':v>=6?'#FD6A03':'#888';
     return '<div style="display:flex;align-items:center;gap:5px">'
-      +'<div style="font-size:9px;color:#666;min-width:28px;font-family:Montserrat,sans-serif;font-weight:700;text-transform:uppercase">'+c.slice(0,4)+'</div>'
+      +'<div style="font-size:9px;color:#666;min-width:28px;font-family:Archivo,sans-serif;font-weight:700;text-transform:uppercase">'+c.slice(0,4)+'</div>'
       +'<div style="flex:1;height:3px;background:#222;border-radius:2px;overflow:hidden"><div style="height:100%;background:'+col+';border-radius:2px;width:'+(v*10)+'%"></div></div>'
-      +'<div style="font-size:10px;font-family:Montserrat,sans-serif;font-weight:700;color:'+col+';min-width:26px;text-align:right">'+v.toFixed(1)+'</div>'
+      +'<div style="font-size:10px;font-family:Archivo,sans-serif;font-weight:700;color:'+col+';min-width:26px;text-align:right">'+v.toFixed(1)+'</div>'
       +'</div>';
   }).join('');
   var hlViews=p.highlights.reduce(function(s,h){return s+h.views;},0);
@@ -422,27 +422,27 @@ function renderHeader(){
     +'<div style="height:3px;background:linear-gradient(to right,'+p.ai_analysis.potColor+',#FF8630,'+p.ai_analysis.potColor+')"></div>'
     +'<div style="padding:18px 22px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">'
       +'<div style="position:relative;flex-shrink:0">'
-        +'<div style="width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#1A1200,#2A1E00);border:2px solid rgba(46,134,240,.5);display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:900;font-size:24px;color:#2E86F0;box-shadow:0 0 20px rgba(253,106,3,.15)">'+p.prenom[0]+p.nom[0]+'</div>'
-        +'<div style="position:absolute;bottom:2px;right:2px;background:#FD6A03;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#000;font-family:Montserrat,sans-serif;border:2px solid #000">'+p.numero_maillot+'</div>'
+        +'<div style="width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#1A1200,#2A1E00);border:2px solid rgba(46,134,240,.5);display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:900;font-size:24px;color:#2E86F0;box-shadow:0 0 20px rgba(253,106,3,.15)">'+p.prenom[0]+p.nom[0]+'</div>'
+        +'<div style="position:absolute;bottom:2px;right:2px;background:#FD6A03;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#000;font-family:Archivo,sans-serif;border:2px solid #000">'+p.numero_maillot+'</div>'
       +'</div>'
       +'<div style="flex:1;min-width:180px">'
         +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">'
-          +'<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:20px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">'+p.prenom+' '+p.nom+'</div>'
-          +'<span style="background:'+p.ai_analysis.potColor+'22;border:1px solid '+p.ai_analysis.potColor+'55;border-radius:10px;padding:2px 9px;font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:'+p.ai_analysis.potColor+';text-transform:uppercase">'+p.ai_analysis.potentiel+'</span>'
+          +'<div style="font-family:Archivo,sans-serif;font-weight:900;font-size:20px;background:linear-gradient(135deg,#FD6A03,#FF8630);-webkit-background-clip:text;-webkit-text-fill-color:transparent">'+p.prenom+' '+p.nom+'</div>'
+          +'<span style="background:'+p.ai_analysis.potColor+'22;border:1px solid '+p.ai_analysis.potColor+'55;border-radius:10px;padding:2px 9px;font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:'+p.ai_analysis.potColor+';text-transform:uppercase">'+p.ai_analysis.potentiel+'</span>'
         +'</div>'
         +'<div style="font-size:11px;color:#888;margin-bottom:6px">'+p.poste+' · Pied '+p.pied+' · '+age+' ans · '+p.taille+'cm</div>'
-        +'<div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif;margin-bottom:8px">'+p.nationalite+' · <span style="color:#60A8D0">'+p.numero_licence+'</span></div>'
+        +'<div style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif;margin-bottom:8px">'+p.nationalite+' · <span style="color:#60A8D0">'+p.numero_licence+'</span></div>'
         +'<div style="font-size:11px;color:#666;font-style:italic;background:rgba(0,0,0,.3);border-radius:5px;padding:4px 8px;display:inline-block">"'+p.ai_analysis.similarite+'"</div>'
       +'</div>'
       +'<div style="text-align:center;flex-shrink:0">'
         +'<div style="background:#F5F7FA;border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:10px 14px;margin-bottom:8px">'
-          +'<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:28px;color:'+sc+';line-height:1">'+p.global.toFixed(2)+'</div>'
-          +'<div style="font-size:9px;color:#6F849A;font-family:Montserrat,sans-serif;font-weight:600;text-transform:uppercase">Score IA</div>'
+          +'<div style="font-family:Archivo,sans-serif;font-weight:900;font-size:28px;color:'+sc+';line-height:1">'+p.global.toFixed(2)+'</div>'
+          +'<div style="font-size:9px;color:#6F849A;font-family:Archivo,sans-serif;font-weight:600;text-transform:uppercase">Score IA</div>'
         +'</div>'
         +'<div style="display:flex;gap:10px;justify-content:center">'
-          +'<div style="text-align:center"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;color:#388E3C">#'+p.rank+'</div><div style="font-size:9px;color:#6F849A;font-family:Montserrat,sans-serif;text-transform:uppercase">Rang</div></div>'
-          +'<div style="text-align:center"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;color:#60A8D0">'+p.highlights.length+'</div><div style="font-size:9px;color:#6F849A;font-family:Montserrat,sans-serif;text-transform:uppercase">Clips</div></div>'
-          +'<div style="text-align:center"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;color:#4BC88A">'+hlViews+'</div><div style="font-size:9px;color:#6F849A;font-family:Montserrat,sans-serif;text-transform:uppercase">Vues</div></div>'
+          +'<div style="text-align:center"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:#388E3C">#'+p.rank+'</div><div style="font-size:9px;color:#6F849A;font-family:Archivo,sans-serif;text-transform:uppercase">Rang</div></div>'
+          +'<div style="text-align:center"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:#60A8D0">'+p.highlights.length+'</div><div style="font-size:9px;color:#6F849A;font-family:Archivo,sans-serif;text-transform:uppercase">Clips</div></div>'
+          +'<div style="text-align:center"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:#4BC88A">'+hlViews+'</div><div style="font-size:9px;color:#6F849A;font-family:Archivo,sans-serif;text-transform:uppercase">Vues</div></div>'
         +'</div>'
       +'</div>'
       +'<div style="min-width:160px;flex:1;display:flex;flex-direction:column;gap:4px;justify-content:center">'+bars+'</div>'
@@ -464,11 +464,11 @@ function renderProfil(){
     +ang5.map(function(_,i){var xy=pt5(10,i);return '<line x1="'+CX+'" y1="'+CY+'" x2="'+xy[0].toFixed(1)+'" y2="'+xy[1].toFixed(1)+'" stroke="rgba(253,106,3,0.08)" stroke-width="1"/>';}).join('')
     +'<polygon points="'+vals5.map(function(v,i){return pt5(v,i).join(',');}).join(' ')+'" fill="rgba(253,106,3,0.1)" stroke="#FD6A03" stroke-width="2.5"/>'
     +vals5.map(function(v,i){var xy=pt5(v,i);return '<circle cx="'+xy[0].toFixed(1)+'" cy="'+xy[1].toFixed(1)+'" r="4.5" fill="#FD6A03" stroke="#000" stroke-width="1.5"/>';}).join('')
-    +cats5.map(function(c,i){var xy=pt5(13,i);return '<text x="'+xy[0].toFixed(1)+'" y="'+xy[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#666" font-family="Montserrat,sans-serif" font-weight="700">'+c+'</text>';}).join('')
+    +cats5.map(function(c,i){var xy=pt5(13,i);return '<text x="'+xy[0].toFixed(1)+'" y="'+xy[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#666" font-family="Archivo,sans-serif" font-weight="700">'+c+'</text>';}).join('')
     +'</svg>';
 
   var pal=p.palmares.length?'<div class="mcard"><div class="ct">🏆 Palmarès</div>'
-    +p.palmares.map(function(t){return '<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(253,106,3,.03);border:1px solid rgba(253,106,3,.08);border-radius:8px;margin-bottom:6px"><div style="font-size:16px">'+t.ico+'</div><div style="flex:1;font-size:12px;font-weight:600">'+t.titre+'</div><div style="font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;color:#2E86F0">'+t.annee+'</div></div>';}).join('')
+    +p.palmares.map(function(t){return '<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(253,106,3,.03);border:1px solid rgba(253,106,3,.08);border-radius:8px;margin-bottom:6px"><div style="font-size:16px">'+t.ico+'</div><div style="flex:1;font-size:12px;font-weight:600">'+t.titre+'</div><div style="font-family:Archivo,sans-serif;font-size:11px;font-weight:700;color:#2E86F0">'+t.annee+'</div></div>';}).join('')
     +'</div>':'';
 
   el.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">'
@@ -481,11 +481,11 @@ function renderProfil(){
         +'<div class="ct" style="color:#60A8D0">🤖 Analyse IA</div>'
         +'<p style="font-size:13px;color:#888;line-height:1.7;margin-bottom:12px">'+p.ai_analysis.profil+'</p>'
         +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">'
-          +'<div style="background:rgba(75,200,138,.05);border:1px solid rgba(75,200,138,.15);border-radius:7px;padding:9px 10px"><div style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#4BC88A;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Forces</div><p style="font-size:11px;color:#888;line-height:1.6">'+p.ai_analysis.forces+'</p></div>'
-          +'<div style="background:rgba(226,75,74,.05);border:1px solid rgba(226,75,74,.15);border-radius:7px;padding:9px 10px"><div style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#E24B4A;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Progression</div><p style="font-size:11px;color:#888;line-height:1.6">'+p.ai_analysis.progression+'</p></div>'
+          +'<div style="background:rgba(75,200,138,.05);border:1px solid rgba(75,200,138,.15);border-radius:7px;padding:9px 10px"><div style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#4BC88A;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Forces</div><p style="font-size:11px;color:#888;line-height:1.6">'+p.ai_analysis.forces+'</p></div>'
+          +'<div style="background:rgba(226,75,74,.05);border:1px solid rgba(226,75,74,.15);border-radius:7px;padding:9px 10px"><div style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#E24B4A;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Progression</div><p style="font-size:11px;color:#888;line-height:1.6">'+p.ai_analysis.progression+'</p></div>'
         +'</div>'
         +'<div style="background:rgba(253,106,3,.04);border:1px solid rgba(253,106,3,.1);border-radius:7px;padding:9px 10px">'
-          +'<div style="font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#2E86F0;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Zones heatmap IA</div>'
+          +'<div style="font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#2E86F0;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Zones heatmap IA</div>'
           +'<div style="display:flex;gap:6px;flex-wrap:wrap">'+p.ai_analysis.heatmap_zones.map(function(z){return '<span style="font-size:10px;color:#2E86F0;background:rgba(46,134,240,.08);border:1px solid rgba(0,0,0,.15);border-radius:10px;padding:2px 8px">'+z+'</span>';}).join('')+'</div>'
         +'</div>'
       +'</div>'
@@ -501,7 +501,7 @@ function renderHighlights(){
   var filterBtns=['all','match','tournoi','stage'].map(function(f){
     var lbl={all:'Tous',match:'Matchs',tournoi:'Tournois',stage:'Stages'}[f];
     var on=GAL_FILTER===f;
-    return '<button onclick="GAL_FILTER=\''+f+'\';renderHighlights()" style="padding:6px 13px;background:'+(on?'rgba(253,106,3,.15)':'transparent')+';border:1px solid rgba(253,106,3,'+(on?'.4':'.15')+');border-radius:6px;color:'+(on?'#FD6A03':'#888')+';cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .2s">'+lbl+'</button>';
+    return '<button onclick="GAL_FILTER=\''+f+'\';renderHighlights()" style="padding:6px 13px;background:'+(on?'rgba(253,106,3,.15)':'transparent')+';border:1px solid rgba(253,106,3,'+(on?'.4':'.15')+');border-radius:6px;color:'+(on?'#FD6A03':'#888')+';cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .2s">'+lbl+'</button>';
   }).join('');
 
   var cards=filtered.map(function(h){
@@ -515,15 +515,15 @@ function renderHighlights(){
             +'<div style="width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:14px solid #FD6A03;margin-left:4px"></div>'
           +'</div>'
         +'</div>'
-        +'<div style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.8);border-radius:3px;padding:2px 5px;font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#F0F0F0">'+h.duration+'</div>'
-        +'<div style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.85);border:1px solid '+ac+';border-radius:5px;padding:2px 6px"><div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:800;color:'+ac+'">IA '+h.ai_score+'</div></div>'
-        +'<div style="position:absolute;top:6px;left:6px;background:'+tc+';border-radius:3px;padding:1px 6px"><div style="font-family:Montserrat,sans-serif;font-size:8px;font-weight:700;color:#000;text-transform:uppercase">'+h.type+'</div></div>'
+        +'<div style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.8);border-radius:3px;padding:2px 5px;font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#F0F0F0">'+h.duration+'</div>'
+        +'<div style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.85);border:1px solid '+ac+';border-radius:5px;padding:2px 6px"><div style="font-family:Archivo,sans-serif;font-size:10px;font-weight:800;color:'+ac+'">IA '+h.ai_score+'</div></div>'
+        +'<div style="position:absolute;top:6px;left:6px;background:'+tc+';border-radius:3px;padding:1px 6px"><div style="font-family:Archivo,sans-serif;font-size:8px;font-weight:700;color:#000;text-transform:uppercase">'+h.type+'</div></div>'
       +'</div>'
       +'<div style="padding:10px 12px">'
         +'<div style="font-size:11px;font-weight:600;margin-bottom:3px;line-height:1.3">'+h.match+'</div>'
         +'<div style="font-size:10px;color:#888;margin-bottom:6px">'+h.description+'</div>'
-        +'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px">'+h.tags.map(function(t){return '<span style="font-size:8px;background:rgba(46,134,240,.07);border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:1px 6px;color:#2E86F0;font-family:Montserrat,sans-serif;font-weight:600">'+t+'</span>';}).join('')+'</div>'
-        +'<div style="display:flex;justify-content:space-between;font-family:Montserrat,sans-serif;font-size:9px;color:#6F849A"><span>'+h.date.slice(5).replace('-','/')+'</span><span>👁 '+h.views+'</span></div>'
+        +'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px">'+h.tags.map(function(t){return '<span style="font-size:8px;background:rgba(46,134,240,.07);border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:1px 6px;color:#2E86F0;font-family:Archivo,sans-serif;font-weight:600">'+t+'</span>';}).join('')+'</div>'
+        +'<div style="display:flex;justify-content:space-between;font-family:Archivo,sans-serif;font-size:9px;color:#6F849A"><span>'+h.date.slice(5).replace('-','/')+'</span><span>👁 '+h.views+'</span></div>'
       +'</div>'
     +'</div>';
   }).join('');
@@ -532,10 +532,10 @@ function renderHighlights(){
   var uploadPanel='<div id="upload-panel" class="mcard" style="border:1px dashed rgba(96,168,208,.35);background:rgba(96,168,208,.03);margin-bottom:16px">'
     +'<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">'
       +'<div style="flex:1">'
-        +'<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;color:#60A8D0;margin-bottom:3px">📹 Ajouter une vidéo — Pipeline IA automatique</div>'
+        +'<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:12px;color:#60A8D0;margin-bottom:3px">📹 Ajouter une vidéo — Pipeline IA automatique</div>'
         +'<div style="font-size:11px;color:#888">Formats : MP4 · MOV · AVI · MKV · Durée max : 90min</div>'
       +'</div>'
-      +'<label for="vid-upload" style="background:linear-gradient(135deg,#60A8D0,#4080B0);color:#fff;border:none;border-radius:6px;padding:10px 18px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;display:inline-block">+ Uploader</label>'
+      +'<label for="vid-upload" style="background:linear-gradient(135deg,#60A8D0,#4080B0);color:#fff;border:none;border-radius:6px;padding:10px 18px;cursor:pointer;font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;display:inline-block">+ Uploader</label>'
       +'<input type="file" id="vid-upload" accept="video/*,.mp4,.mov,.avi,.mkv" style="display:none" onchange="startPipeline(this)">'
     +'</div>'
     +'<div id="pipeline-progress" style="display:none;margin-top:14px"></div>'
@@ -545,7 +545,7 @@ function renderHighlights(){
     +'<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">'+filterBtns+'</div>'
     +(filtered.length
       ?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">'+cards+'</div>'
-      :'<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:8px">🎬</div><div style="font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Aucun highlight</div></div>');
+      :'<div style="text-align:center;padding:40px;color:#6F849A"><div style="font-size:32px;margin-bottom:8px">🎬</div><div style="font-family:Archivo,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Aucun highlight</div></div>');
 }
 
 // ── Pipeline IA simulation ──
@@ -571,17 +571,17 @@ function startPipeline(input){
     return '<div id="ps-'+i+'" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);margin-bottom:6px;opacity:.4;transition:all .3s">'
       +'<div style="font-size:18px;width:28px;text-align:center">'+s.ico+'</div>'
       +'<div style="flex:1">'
-        +'<div style="font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;color:'+s.col+'">'+s.label+'</div>'
+        +'<div style="font-family:Archivo,sans-serif;font-size:11px;font-weight:700;color:'+s.col+'">'+s.label+'</div>'
         +'<div style="font-size:10px;color:#6F849A;margin-top:1px">'+s.sub+'</div>'
       +'</div>'
-      +'<div id="ps-st-'+i+'" style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;color:#6F849A">En attente</div>'
+      +'<div id="ps-st-'+i+'" style="font-family:Archivo,sans-serif;font-size:10px;font-weight:600;color:#6F849A">En attente</div>'
     +'</div>';
   }).join('');
 
   panel.innerHTML='<div style="background:rgba(96,168,208,.05);border:1px solid rgba(96,168,208,.2);border-radius:10px;padding:14px">'
     +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'
-      +'<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;color:#60A8D0">Pipeline IA en cours — '+name+'</div>'
-      +'<div id="ps-pct" style="font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;color:#2E86F0">0%</div>'
+      +'<div style="font-family:Archivo,sans-serif;font-weight:700;font-size:12px;color:#60A8D0">Pipeline IA en cours — '+name+'</div>'
+      +'<div id="ps-pct" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13px;color:#2E86F0">0%</div>'
     +'</div>'
     +'<div style="height:3px;background:#1B3450;border-radius:2px;overflow:hidden;margin-bottom:12px"><div id="ps-bar" style="height:100%;background:linear-gradient(to right,#60A8D0,#FD6A03);border-radius:2px;width:0%;transition:width .5s"></div></div>'
     +stepsHtml
@@ -638,9 +638,9 @@ function completePipeline(filename){
     res.style.display='block';
     res.innerHTML='<div style="margin-top:10px;background:rgba(75,200,138,.08);border:1px solid rgba(75,200,138,.25);border-radius:8px;padding:12px;display:flex;align-items:center;gap:12px">'
       +'<div style="font-size:24px">✅</div>'
-      +'<div><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;color:#4BC88A;margin-bottom:3px">Traitement terminé — Score IA : '+aiScore+'/10</div>'
+      +'<div><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:12px;color:#4BC88A;margin-bottom:3px">Traitement terminé — Score IA : '+aiScore+'/10</div>'
       +'<div style="font-size:11px;color:#888">'+newH.tags.join(' · ')+'</div></div>'
-      +'<button onclick="GAL_FILTER=\'all\';renderHighlights()" style="margin-left:auto;background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:8px 14px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Voir →</button>'
+      +'<button onclick="GAL_FILTER=\'all\';renderHighlights()" style="margin-left:auto;background:#FD6A03;color:#0B1929;border:none;border-radius:6px;padding:8px 14px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase">Voir →</button>'
     +'</div>';
   }
   setTimeout(renderHighlights,300);
@@ -662,15 +662,15 @@ function renderStats(){
     return '<div style="background:#13273D;border:1px solid rgba(253,106,3,.1);border-radius:9px;padding:12px 10px;text-align:center;position:relative;overflow:hidden" onmouseover="this.style.borderColor=\'rgba(253,106,3,.3)\'" onmouseout="this.style.borderColor=\'rgba(253,106,3,.1)\'">'
       +'<div style="position:absolute;top:0;left:0;right:0;height:2px;background:'+k.c+'"></div>'
       +'<div style="font-size:18px;margin-bottom:4px">'+k.i+'</div>'
-      +'<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:'+k.c+';line-height:1;margin-bottom:2px">'+k.v+'</div>'
-      +'<div style="font-size:9px;color:#6F849A;font-family:Montserrat,sans-serif;font-weight:600;text-transform:uppercase">'+k.l+'</div>'
+      +'<div style="font-family:Archivo,sans-serif;font-weight:800;font-size:18px;color:'+k.c+';line-height:1;margin-bottom:2px">'+k.v+'</div>'
+      +'<div style="font-size:9px;color:#6F849A;font-family:Archivo,sans-serif;font-weight:600;text-transform:uppercase">'+k.l+'</div>'
     +'</div>';
   }).join('');
   var cats=['Technique','Physique','Tactique','Mental','Culture'];
   var vals=[p.scores.technique,p.scores.physique,p.scores.tactique,p.scores.mental,p.scores.culture];
   var catBars=cats.map(function(c,i){
     var v=vals[i];var col=v>=7.5?'#4BC88A':v>=6?'#FD6A03':'#888';
-    return '<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="font-weight:600;color:'+col+'">'+c+'</span><span style="font-family:Montserrat,sans-serif;font-weight:700;color:'+col+'">'+v+'/10</span></div><div style="height:5px;background:#1B3450;border-radius:3px;overflow:hidden"><div style="height:100%;background:'+col+';border-radius:3px;width:'+(v*10)+'%;transition:width .8s"></div></div></div>';
+    return '<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="font-weight:600;color:'+col+'">'+c+'</span><span style="font-family:Archivo,sans-serif;font-weight:700;color:'+col+'">'+v+'/10</span></div><div style="height:5px;background:#1B3450;border-radius:3px;overflow:hidden"><div style="height:100%;background:'+col+';border-radius:3px;width:'+(v*10)+'%;transition:width .8s"></div></div></div>';
   }).join('');
   el.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px">'+kHtml+'</div>'
     +'<div class="mcard"><div class="ct">Scores par catégorie</div>'+catBars+'</div>';
@@ -690,28 +690,28 @@ function renderCV(){
       +'<div style="flex:1;padding-bottom:4px">'
         +'<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px">'
           +'<div style="font-size:12px;font-weight:600">'+c.club+'</div>'
-          +'<span style="background:rgba(46,134,240,.07);border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:1px 7px;font-family:Montserrat,sans-serif;font-size:9px;font-weight:700;color:#2E86F0">'+c.cat+'</span>'
-          +'<span style="background:rgba(96,168,208,.08);border:1px solid rgba(96,168,208,.15);border-radius:8px;padding:1px 7px;font-family:Montserrat,sans-serif;font-size:9px;font-weight:600;color:#60A8D0">'+c.role+'</span>'
+          +'<span style="background:rgba(46,134,240,.07);border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:1px 7px;font-family:Archivo,sans-serif;font-size:9px;font-weight:700;color:#2E86F0">'+c.cat+'</span>'
+          +'<span style="background:rgba(96,168,208,.08);border:1px solid rgba(96,168,208,.15);border-radius:8px;padding:1px 7px;font-family:Archivo,sans-serif;font-size:9px;font-weight:600;color:#60A8D0">'+c.role+'</span>'
         +'</div>'
-        +'<div style="font-size:10px;color:#6F849A;font-family:Montserrat,sans-serif">'+c.periode+'</div>'
+        +'<div style="font-size:10px;color:#6F849A;font-family:Archivo,sans-serif">'+c.periode+'</div>'
       +'</div>'
     +'</div>';
   }).join('');
   var licence='<div style="background:#13273D;border:2px solid rgba(253,106,3,.25);border-radius:12px;padding:18px">'
     +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'
-      +'<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#2E86F0">One Sport</div>'
-      +'<div style="background:#FD6A03;color:#0B1929;border-radius:5px;padding:3px 9px;font-family:Montserrat,sans-serif;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase">2026-27</div>'
+      +'<div style="font-family:Archivo,sans-serif;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#2E86F0">One Sport</div>'
+      +'<div style="background:#FD6A03;color:#0B1929;border-radius:5px;padding:3px 9px;font-family:Archivo,sans-serif;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase">2026-27</div>'
     +'</div>'
     +'<div style="background:rgba(253,106,3,.04);border-radius:7px;padding:10px;margin-bottom:10px;display:flex;align-items:center;gap:10px">'
-      +'<div style="width:40px;height:40px;border-radius:50%;background:rgba(46,134,240,.08);border:1.5px solid rgba(253,106,3,.3);display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">'+p.prenom[0]+p.nom[0]+'</div>'
+      +'<div style="width:40px;height:40px;border-radius:50%;background:rgba(46,134,240,.08);border:1.5px solid rgba(253,106,3,.3);display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:800;font-size:14px;color:#2E86F0">'+p.prenom[0]+p.nom[0]+'</div>'
       +'<div><div style="font-size:13px;font-weight:700">'+p.prenom+' '+p.nom+'</div><div style="font-size:11px;color:#888;margin-top:1px">'+p.poste+'</div></div>'
     +'</div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:11px;color:#888;margin-bottom:8px">'
-      +'<div><div style="font-family:Montserrat,sans-serif;font-size:8px;font-weight:700;color:#6F849A;text-transform:uppercase;margin-bottom:1px">Né(e) le</div>'+dob.toLocaleDateString('fr-FR')+'</div>'
-      +'<div><div style="font-family:Montserrat,sans-serif;font-size:8px;font-weight:700;color:#6F849A;text-transform:uppercase;margin-bottom:1px">Âge</div>'+age+' ans</div>'
+      +'<div><div style="font-family:Archivo,sans-serif;font-size:8px;font-weight:700;color:#6F849A;text-transform:uppercase;margin-bottom:1px">Né(e) le</div>'+dob.toLocaleDateString('fr-FR')+'</div>'
+      +'<div><div style="font-family:Archivo,sans-serif;font-size:8px;font-weight:700;color:#6F849A;text-transform:uppercase;margin-bottom:1px">Âge</div>'+age+' ans</div>'
     +'</div>'
     +'<div style="border-top:1px solid rgba(253,106,3,.1);padding-top:8px">'
-      +'<div style="font-family:Montserrat,sans-serif;font-size:8px;font-weight:700;color:#6F849A;text-transform:uppercase;margin-bottom:3px">N° Licence FIFA</div>'
+      +'<div style="font-family:Archivo,sans-serif;font-size:8px;font-weight:700;color:#6F849A;text-transform:uppercase;margin-bottom:3px">N° Licence FIFA</div>'
       +'<div style="font-family:monospace;font-size:11px;color:#60A8D0;letter-spacing:1px">'+p.numero_licence+'</div>'
     +'</div>'
   +'</div>';
@@ -729,14 +729,14 @@ function renderRecruteurs(){
   var cols=['#FD6A03','#60A8D0','#4BC88A','#A060E0','#FF8630'];
   var bars=cats.map(function(c,i){
     var v=vals[i];var col=cols[i];
-    return '<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:600;color:'+col+'">'+c+'</span><span style="font-family:Montserrat,sans-serif;font-weight:700;color:'+col+'">'+v+'/10</span></div><div style="height:5px;background:#1B3450;border-radius:3px;overflow:hidden"><div style="height:100%;background:'+col+';border-radius:3px;width:'+(v*10)+'%;transition:width .8s"></div></div></div>';
+    return '<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:600;color:'+col+'">'+c+'</span><span style="font-family:Archivo,sans-serif;font-weight:700;color:'+col+'">'+v+'/10</span></div><div style="height:5px;background:#1B3450;border-radius:3px;overflow:hidden"><div style="height:100%;background:'+col+';border-radius:3px;width:'+(v*10)+'%;transition:width .8s"></div></div></div>';
   }).join('');
   el.innerHTML='<div style="background:rgba(253,106,3,.04);border:1px solid rgba(0,0,0,.1);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px">'
     +'<div style="font-size:20px">🔍</div>'
-    +'<div><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;color:#2E86F0;margin-bottom:2px">Fiche Recruteur — Confidentielle</div><div style="font-size:11px;color:#888">Généré par IA · One Sport · '+new Date().toLocaleDateString('fr-FR')+'</div></div>'
+    +'<div><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:12px;color:#2E86F0;margin-bottom:2px">Fiche Recruteur — Confidentielle</div><div style="font-size:11px;color:#888">Généré par IA · One Sport · '+new Date().toLocaleDateString('fr-FR')+'</div></div>'
     +'<div style="margin-left:auto;display:flex;gap:8px">'
-      +'<button onclick="window.print()" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:6px;color:#60A8D0;padding:7px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">🖨️ Print</button>'
-      +'<button onclick="exportRecruteurs()" style="background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.3);border-radius:6px;color:#E87060;padding:7px 12px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">📄 PDF</button>'
+      +'<button onclick="window.print()" style="background:rgba(96,168,208,.1);border:1px solid rgba(96,168,208,.3);border-radius:6px;color:#60A8D0;padding:7px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">🖨️ Print</button>'
+      +'<button onclick="exportRecruteurs()" style="background:rgba(226,75,74,.1);border:1px solid rgba(226,75,74,.3);border-radius:6px;color:#E87060;padding:7px 12px;cursor:pointer;font-family:Archivo,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase">📄 PDF</button>'
     +'</div>'
   +'</div>'
   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">'
@@ -746,7 +746,7 @@ function renderRecruteurs(){
       +'<p style="font-size:13px;color:#888;line-height:1.7;margin-bottom:10px">'+p.ai_analysis.profil+'</p>'
       +'<div style="display:flex;align-items:center;justify-content:space-between;padding:9px;background:rgba(253,106,3,.04);border-radius:7px;margin-bottom:8px">'
         +'<div style="font-size:12px;color:#888">Potentiel</div>'
-        +'<div style="background:'+p.ai_analysis.potColor+';color:#000;border-radius:5px;padding:3px 10px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800">'+p.ai_analysis.potentiel+'</div>'
+        +'<div style="background:'+p.ai_analysis.potColor+';color:#000;border-radius:5px;padding:3px 10px;font-family:Archivo,sans-serif;font-size:11px;font-weight:800">'+p.ai_analysis.potentiel+'</div>'
       +'</div>'
       +'<div style="font-size:11px;color:#666;font-style:italic">'+p.ai_analysis.similarite+'</div>'
     +'</div>'
@@ -754,7 +754,7 @@ function renderRecruteurs(){
   +'<div class="mcard" style="margin-top:0"><div class="ct">Statistiques saison</div>'
     +'<div style="display:flex;gap:14px;flex-wrap:wrap">'+
     [['Matchs',p.stats_saison.matchs],['Buts',p.stats_saison.buts],['Passes D.',p.stats_saison.passes],['Score IA',p.global],['Vitesse max',p.stats_saison.vitesse_max+'km/h']].map(function(k){
-      return '<div style="text-align:center"><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:16px;color:#F0F0F0">'+k[1]+'</div><div style="font-size:9px;color:#6F849A;font-family:Montserrat,sans-serif;text-transform:uppercase">'+k[0]+'</div></div>';
+      return '<div style="text-align:center"><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;color:#F0F0F0">'+k[1]+'</div><div style="font-size:9px;color:#6F849A;font-family:Archivo,sans-serif;text-transform:uppercase">'+k[0]+'</div></div>';
     }).join('')+'</div>'
   +'</div>';
 }
