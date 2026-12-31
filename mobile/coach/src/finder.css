@@ -28,3 +28,4 @@
 .cf-bo,.cf-m .cf-bo{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;gap:20px}.cf-li,.cf-m .cf-li{display:block;position:relative;max-height:600px;overflow-y:auto;padding-inline-end:6px;overscroll-behavior:contain}.cf-ma{display:block}#cfMap{height:600px}.cf-0 #cfMap{height:380px}.cf-0 .cf-ma{margin:0}.cf-0 .cf-li{max-height:none}}
 @media(prefers-reduced-motion:reduce){.cf *{transition:none!important}}
 .cf .leaflet-control-attribution{font-size:11.5px}
+.cf .leaflet-tile-pane{filter:saturate(.4) brightness(1.07)}
