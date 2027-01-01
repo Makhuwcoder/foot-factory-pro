@@ -10,10 +10,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/ffp-manifest.json">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/os-theme.css?v=52">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="/os-theme.css?v=57">
+<link rel="stylesheet" href="/academy/coach-finder.css?v=57">
+<script src="/academy/coach-finder.js?v=57"></script>
 <style>
+.demo-note{background:var(--orange-soft);border-radius:12px;padding:12px 16px;margin-top:18px;font-weight:600}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-block:28px 24px}
 .tab-btn{font:700 15px var(--display);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 18px;cursor:pointer}
 .tab-btn:hover{border-color:var(--navy)}.tab-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -41,12 +42,13 @@
 <script src="/os-i18n.js"></script>
 <script src="/os-shell.js" data-section="skills"></script>
 <main>
-<section class="hero on-navy"><div class="wrap">
+<section class="hero hero-2 on-navy"><div class="wrap"><div class="txt">
   <p class="name">One Skills</p>
   <h1 data-t>Votre carrière dans le sport commence en club</h1>
   <p class="lead" data-t>Les clubs manquent de temps pour la donnée, la vidéo et les partenariats. Des étudiants cherchent un stage ou une alternance dans le sport. One Skills les met en relation.</p>
   <div class="row"><a class="btn btn-p" href="#candidat" onclick="switchTab('candidat');return false" data-t>Je suis étudiant</a><a class="btn btn-s" href="#club" onclick="switchTab('club');return false" data-t>Je représente un club</a></div>
-</div></section>
+  <ul class="ck"><li><span data-t>Stage, alternance ou premier emploi</span></li><li><span data-t>Du CAP au Bac+5</span></li><li><span data-t>Besoins validés par One Sport</span></li></ul>
+</div><div id="heroMap"></div></div></section>
 <section class="sec"><div class="wrap">
   <h2 data-t>Deux métiers pour commencer</h2>
   <div class="grid g2">
@@ -60,6 +62,7 @@
 </div></section>
 <section class="sec soft" id="espace"><div class="wrap">
   <h2 data-t>Offres, profils et candidatures</h2>
+  <p class="demo-note" id="demoNote" hidden data-t>Démonstration : clubs, postes et profils fictifs.</p>
   <p class="intro" data-t>Le programme démarre : les premiers clubs et les premiers candidats inscrits seront les premiers mis en relation.</p>
   <div class="tabs" id="mainTabs">
     <button class="tab-btn active" id="tab-postes" onclick="switchTab('postes',false)" data-t>Postes à pourvoir</button>
@@ -341,13 +344,19 @@ var BOARD_STATE={
   vivier:{loaded:false, map:null, markers:{}, rows:[], filter:'all', boardType:'candidat', emoji:'🎓'}
 };
 
+// Démonstration (?demo=1) : besoins et profils fictifs, sans appel à la base.
+var DEMO=/[?&]demo/.test(location.search), DEMO_ROWS=[['club','Club Exemple A','Gestionnaire de Données','Stage','Football','Paris 20e',48.865,2.4],['club','Club Exemple B','Sport Business Manager','Alternance','Basketball','Nanterre',48.892,2.206],['club','Club Exemple C','Gestionnaire de Données','Alternance','Football','Créteil',48.79,2.455],['club','Club Exemple D','Sport Business Manager','Stage','Rugby','Massy',48.731,2.271],['club','Club Exemple E','Gestionnaire de Données','Emploi','Handball','Saint-Denis',48.936,2.357],['candidat','Profil Exemple 1','Gestionnaire de Données','Stage','Football','Paris 13e',48.83,2.36],['candidat','Profil Exemple 2','Sport Business Manager','Alternance','Tennis','Lille',50.63,3.06]].map(function(r,i){return{id:'d'+i,type:r[0],display_name:r[1],poste_type:r[2],type_contrat:r[3],sport:r[4],ville:r[5],location_lat:r[6],location_lng:r[7],pitch:OS.t('Exemple fictif servant à présenter la page.')};});
+var HERO=CoachFinder.heroMap(document.getElementById('heroMap'),{titre:function(){return OS.t('Carte des postes');},resume:function(n){return n===1?OS.t('1 poste à pourvoir'):OS.t('% postes à pourvoir').replace('%',n);},vide:function(){return OS.t('Les premiers postes arrivent bientôt');},action:function(n){return OS.t(n?'Voir les postes':'Déposer un besoin');},agir:function(n){switchTab(n?'postes':'club');}});
+function poserHero(){HERO.poser(BOARD_STATE.postes.rows.map(function(r){return{lat:r.location_lat,lng:r.location_lng,label:OS.t(r.type_contrat||'Poste'),nom:r.display_name||OS.t('Poste'),info:[OS.t(r.poste_type||''),r.ville].filter(Boolean).join(', '),lien:OS.t('Voir le poste'),ouvrir:function(){switchTab('postes');if(BOARD_STATE.postes.filter!=='all')selectBoardFilter('postes','all');var c=document.getElementById('postes-card-'+r.id);if(c){c.click();c.scrollIntoView({block:'nearest',inline:'center'});}document.getElementById('espace').scrollIntoView({behavior:'smooth'});}};}));}
+document.addEventListener('os:lang',function(){poserHero();HERO.relabel();});
+
 async function loadBoard(which){
   var state=BOARD_STATE[which];
   if(state.loaded) return;
   state.loaded=true;
   try{
-    if(!(await ensureDB())) return;
-    var res=await FFP_DB.from('data_manager_public_board').select('*').eq('type', state.boardType).limit(60);
+    if(!DEMO && !(await ensureDB())) return;
+    var res=DEMO?{data:DEMO_ROWS.filter(function(r){return r.type===state.boardType;})}:await FFP_DB.from('data_manager_public_board').select('*').eq('type', state.boardType).limit(60);
     if(res.error || !res.data || !res.data.length) return; // reste sur le message "aucun poste/profil"
 
     var rows=res.data.filter(function(r){ return r.location_lat!=null && r.location_lng!=null; });
@@ -359,12 +368,13 @@ async function loadBoard(which){
       return c!==0?c:(a.display_name||'').localeCompare(b.display_name||'');
     });
     state.rows=rows;
+    if(which==='postes') poserHero();
 
     document.getElementById(which+'Empty').style.display='none';
     document.getElementById(which+'MapWrapper').style.display='block';
 
     state.map=L.map(which+'Map', {scrollWheelZoom:false}).setView([46.6,2.4], 6);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; OpenStreetMap contributors', maxZoom:19}).addTo(state.map);
+    L.tileLayer(CoachFinder.tiles, {attribution:'© IGN Géoplateforme', maxZoom:19}).addTo(state.map);
 
     buildBoardFilterBar(which, rows);
     renderBoardRows(which, 'all');
@@ -453,6 +463,7 @@ function renderBoardRows(which, type){
   });
 }
 
+document.getElementById('demoNote').hidden=!DEMO;
 loadBoard('postes');
 // Liens directs : #club et #candidat ouvrent le bon formulaire
 function openFromHash(){ var h=location.hash.slice(1); if(['postes','vivier','club','candidat'].indexOf(h)>=0) switchTab(h); }
