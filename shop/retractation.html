@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rétractation : boutique One Sport</title>
+<meta name="description" content="Renoncer en ligne à un achat fait sur la boutique One Sport.">
+<meta name="theme-color" content="#0B1929">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/ffp-manifest.json">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/os-theme.css?v=52">
+<style>.fo{max-width:620px}.fo label{display:block;font-weight:650;margin:18px 0 6px}.fo .btn{margin-top:22px}.de{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.re{border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:8px;background:#fff}.re p+p{margin-top:8px}.ms{color:#B3261E;font-weight:600;margin-top:14px}.ms:empty{display:none}@media(max-width:560px){.de{grid-template-columns:1fr}}@media print{header,footer,.os-ft,.no-p{display:none!important}}</style>
+</head>
+<body>
+<script src="/os-i18n.js"></script>
+<script src="/os-shell.js" data-section="shop"></script>
+<main><section class="sec"><div class="wrap fo">
+  <h1 data-t>Renoncer à votre achat</h1>
+  <form id="f1">
+    <p style="margin-top:14px" data-t>Vous n'avez pas à donner de raison. Le délai est de 14 jours après réception. Les articles personnalisés ne sont pas repris.</p>
+    <label for="ref" data-t>Numéro de commande (il commence par OS-)</label><input class="in" id="ref" required maxlength="20" autocapitalize="characters" autocomplete="off">
+    <div class="de"><div><label for="prenom" data-t>Prénom</label><input class="in" id="prenom" required maxlength="80" autocomplete="given-name"></div><div><label for="nom" data-t>Nom</label><input class="in" id="nom" required maxlength="80" autocomplete="family-name"></div></div>
+    <label for="email" data-t>E-mail utilisé pour la commande</label><input class="in" id="email" type="email" required maxlength="200" autocomplete="email">
+    <label for="articles" data-t>Articles concernés (laissez vide pour toute la commande)</label><textarea class="in" id="articles" rows="3" maxlength="500"></textarea>
+    <button class="btn btn-p" data-t>Continuer</button>
+  </form>
+  <div id="f2" hidden tabindex="-1"><p style="margin-top:14px" data-t>Vérifiez votre déclaration, puis confirmez.</p><div class="re" id="recap"></div><p class="ms" role="alert"></p><div class="row" style="margin-top:22px"><button class="btn btn-p" id="ok" data-t>Confirmer la rétractation</button><button class="btn btn-2" id="mod" data-t>Modifier</button></div></div>
+  <div id="f3" hidden tabindex="-1" role="status"><p style="margin-top:14px"><b data-t>Votre rétractation est enregistrée.</b> <span id="quand"></span></p><div class="re" id="preuve"></div><p style="margin-top:14px" id="suite"></p><button class="btn btn-2 no-p" style="margin-top:18px" onclick="print()" data-t>Imprimer ou enregistrer la preuve</button></div>
+</div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/ffp-supabase.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);},C=['ref','prenom','nom','email','articles'],d;
+  var r=new URLSearchParams(location.search).get('ref');if(/^OS-[A-Z2-9]{8}$/.test(r||''))$('ref').value=r;
+  function voir(n){[1,2,3].forEach(function(i){$('f'+i).hidden=i!==n;});if(n>1)$('f'+n).focus();}
+  function recap(el){el.textContent='';[['Commande',d.ref],['Nom',d.prenom+' '+d.nom],['E-mail',d.email],['Articles',d.articles||OS.t('Toute la commande')]].forEach(function(x){var p=document.createElement('p'),b=document.createElement('b');b.textContent=OS.t(x[0])+' : ';p.append(b,x[1]);el.append(p);});var p=document.createElement('p');p.textContent=OS.t('Je renonce au contrat portant sur la vente de ces biens.');el.append(p);}
+  $('f1').onsubmit=function(e){e.preventDefault();d={};C.forEach(function(k){d[k]=$(k).value.trim();});d.ref=d.ref.toUpperCase();recap($('recap'));voir(2);};
+  $('mod').onclick=function(){voir(1);};
+  $('ok').onclick=async function(){var m=document.querySelector('.ms');m.textContent='';this.disabled=true;
+    try{if(!FFP_DB)throw 0;var x=await FFP_DB.functions.invoke('boutique-retractation',{body:d});if(x.error||!x.data||!x.data.recue_le)throw 0;
+      $('quand').textContent=new Date(x.data.recue_le).toLocaleString(({en:'en-GB',es:'es-ES',it:'it-IT',ar:'ar',zh:'zh-CN'})[OS.lang()]||'fr-FR',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Paris'});recap($('preuve'));
+      $('suite').textContent=x.data.accuse?OS.t('Un accusé de réception vient de partir par e-mail.'):OS.t('Nous vérifions le numéro et l’e-mail de la commande, puis nous vous répondons. Gardez cette preuve.');voir(3);
+    }catch(e){m.textContent=OS.t('Le service ne répond pas. Écrivez à contact@onesport.fr avec ces informations : votre demande sera prise en compte à la date de votre message.');}
+    this.disabled=false;};
+})();
+</script>
+</body>
+</html>

@@ -1,543 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>FFP Shop — Admin</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/os-fonts.css?v=52">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Gestion de la boutique One Sport</title>
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/os-theme.css?v=52">
 <style>
-:root{--gold:#FD6A03;--gold-l:#FF8630;--bg:#050400;--bg2:#0A0800;--bg3:#111006;--text:#F0EEE8;--muted:#888;--border:rgba(253,106,3,.12);--red:#E24B4A;--green:#4BC88A}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100vh;font-family:'Archivo',sans-serif;background:var(--bg);color:var(--text)}
-.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
-.login-card{background:var(--bg2);border:1px solid rgba(253,106,3,.3);border-radius:16px;padding:40px;width:min(400px,92vw);text-align:center}
-.inp{width:100%;background:#13273D;border:1px solid rgba(253,106,3,.2);border-radius:8px;padding:12px 14px;color:var(--text);font-size:13px;outline:none;margin-bottom:10px;transition:border-color .2s}
-.inp:focus{border-color:rgba(253,106,3,.5)}
-.btn-gold{width:100%;background:linear-gradient(135deg,#FD6A03,#FF8630);color:#000;border:none;border-radius:8px;padding:13px;cursor:pointer;font-family:'Archivo',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.app{display:none;min-height:100vh}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50}
-.sidebar-logo{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
-.sidebar-brand{font-family:'Archivo',sans-serif;font-weight:900;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(135deg,#FF8630,#FD6A03);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sidebar-sub{font-size:8px;color:var(--green);font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.nav-items{flex:1;padding:12px 8px;overflow-y:auto}
-.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px;transition:all .2s;font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
-.nav-item:hover{background:rgba(253,106,3,.06);color:var(--text)}
-.nav-item.active{background:rgba(253,106,3,.1);color:var(--gold);border:1px solid rgba(253,106,3,.2)}
-.main{margin-left:220px;padding:24px;min-height:100vh}
-.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px}
-.page-title{font-family:'Archivo',sans-serif;font-weight:900;font-size:20px;background:linear-gradient(135deg,#FF8630,#FD6A03);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;text-transform:uppercase}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:24px}
-.kpi-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;border-top-width:2px}
-.kpi-val{font-family:'Archivo',sans-serif;font-weight:900;font-size:28px;line-height:1;margin-bottom:4px}
-.kpi-lbl{font-family:'Archivo',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px}
-.card-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.card-title{font-family:'Archivo',sans-serif;font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
-table{width:100%;border-collapse:collapse}
-th{padding:10px 14px;text-align:left;font-family:'Archivo',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
-td{padding:11px 14px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.03)}
-tr:last-child td{border-bottom:none}
-.badge{display:inline-flex;border-radius:5px;padding:2px 8px;font-family:'Archivo',sans-serif;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-.badge-green{background:rgba(75,200,138,.12);color:var(--green);border:1px solid rgba(75,200,138,.3)}
-.badge-gold{background:rgba(253,106,3,.12);color:var(--gold);border:1px solid rgba(253,106,3,.3)}
-.badge-red{background:rgba(226,75,74,.12);color:var(--red);border:1px solid rgba(226,75,74,.3)}
-.badge-gray{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid rgba(255,255,255,.1)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.form-group{display:flex;flex-direction:column;gap:5px}
-.form-label{font-family:'Archivo',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.form-input{background:#13273D;border:1px solid rgba(253,106,3,.2);border-radius:7px;padding:9px 12px;color:var(--text);font-size:12px;outline:none;width:100%;transition:border-color .2s}
-.form-input:focus{border-color:rgba(253,106,3,.5)}
-.btn-sm{padding:6px 12px;border:none;border-radius:6px;cursor:pointer;font-family:'Archivo',sans-serif;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;transition:all .2s}
-.btn-primary{background:linear-gradient(135deg,#FD6A03,#FF8630);color:#000}
-.btn-danger{background:rgba(226,75,74,.15);color:var(--red);border:1px solid rgba(226,75,74,.3)}
-.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
-.search-inp{background:#13273D;border:1px solid var(--border);border-radius:7px;padding:7px 12px;color:var(--text);font-size:12px;outline:none}
-.product-img-preview{width:60px;height:60px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:24px}
-.page{display:none}.page.active{display:block}
-::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#0B1929}::-webkit-scrollbar-thumb{background:rgba(253,106,3,.2);border-radius:2px}
-@media(max-width:768px){.sidebar{width:56px}.sidebar-brand,.sidebar-sub,.nav-item span{display:none}.main{margin-left:56px}.form-grid{grid-template-columns:1fr}}
+main{padding:28px 0 80px}h1{font-size:30px}.on{display:flex;gap:6px;overflow-x:auto;margin:20px 0 24px}.on button{flex:none;min-height:44px;padding:8px 18px;border-radius:22px;border:1.5px solid var(--line);background:#fff;font:600 15px var(--text);cursor:pointer;color:inherit}.on [aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ca{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;align-items:end}button.link{border:0;background:none;padding:0;font:inherit;font-weight:650;color:var(--orange-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px;text-align:start}label{display:block;font-weight:650;font-size:15px;margin-bottom:6px}.in{width:100%}
+.ko{color:#B3261E;font-weight:600}.hi{color:var(--ink-2);font-size:15px;margin-top:10px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--ink-2)}td.n,th.n{text-align:end}.sc{overflow-x:auto}.ta{display:inline-block;padding:3px 9px;border-radius:8px;background:#E9EEF3;font-weight:650;font-size:13.5px}.ta.v{background:#E3F1EA;color:#0F6B46}.ta.r{background:#FBE9E7;color:#B3261E}
+#res{display:grid;grid-template-columns:1fr auto;gap:10px 20px;font-size:17px;font-variant-numeric:tabular-nums}#res dd{margin:0;text-align:end}#res .g{font-weight:800;font-size:24px}#res .s{border-top:1px solid var(--line);padding-top:10px}.ch{display:flex;gap:10px;align-items:center;font-weight:600}.ch input{width:22px;height:22px;accent-color:var(--orange)}
 </style>
 </head>
 <body>
-<div id="login-wrap" class="login-wrap">
-  <div class="login-card">
-    <img src="data:image/webp;base64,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" style="height:48px;filter:drop-shadow(0 0 12px rgba(253,106,3,.5));margin-bottom:16px">
-    <div style="font-family:Archivo,sans-serif;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#4BC88A;margin-bottom:4px">Shop Admin</div>
-    <div style="font-size:11px;color:#555;font-family:Archivo,sans-serif;margin-bottom:24px">Gestion e-commerce FFP Shop</div>
-    <input class="inp" id="shop-pass" type="password" placeholder="Mot de passe boutique">
-    <div id="shop-err" style="min-height:16px;font-size:11px;color:var(--red);margin-bottom:8px"></div>
-    <button class="btn-gold" onclick="shopLogin()">Accéder →</button>
-  </div>
-</div>
-
-<div id="app" class="app">
-  <aside class="sidebar">
-    <div class="sidebar-logo">
-      <img src="data:image/webp;base64,UklGRk4MAABXRUJQVlA4WAoAAAAQAAAAMgAAKwAAQUxQSNgEAAABoC3Jtmnban2MsXlsc+PYtm3burZt27Zt2zaObZ+rvdccaA9rrrn2/YOImAD8/woDT4ER/L+itDFGG2OMFohM3h3GA2KkwkQbJBcl9T+8vHJhIQBdMWIASNH4U6598Kl7b7hoSf96gEK1+R+u3fDLTY2hK0A0UDDmjt8iJjz0RQ9p9DU3tO465/2dk6Cz0kD9i9aTpLNRrPVkK732i6LbDIDnOR46C42Cs/aQ3jpnHWNDKvoZp+wH3t52QYdZh3mokagkojH0V9J675ieOnLob5J8CX9unvkcSXvx5Id5PkwCEZxD2uA9eeTT65b0Km1Yr0Hn/lNvXpQbnd/vBf5X9hWAr7+HyiSiHqL3wZG/rmyC5FUPdQF+J39CFX3fHmQWrZ5hRE/+MT0PgNFKKRGltVHYNB945Z6j3xgJ/Po7JIPB44zoGV1cBdAKiQ0e+q1yrzMB9eRlz/B6mDiDSxjRcfcoQAuyVGj27/Y9/XV1zCBTraFiNMbR0nNTO+QbnbXKwXLyFgDPBp4AjXSlau8M3nNbS1T4soP85dHV/PtoVEcc7qcNLjUIptbIESOzHNSzW9tihRYnv//Dh6dVx/LfK4sAJm9k8HQ8HfmYzgp9GDmIHf4JeRwMkNP/D3rHj8XkYLZLuSy95bqaIsooo24hI7+pUATVbmUIPvSENphDR4YYH2vD/lIoABCU/Ga94xRo5L0cnOPr0DBYRsts/QgYxCocTW/DM9DQv9A7jhEDg6NoA/d/8+G773/x8++r/1y7+o+5yFVKpYk02knHg7UgbVP03JAniLO8HhUtci+d52iYhfSWV8EkkVyDFsVFRUUti4pKioqKWrTRaQpjGKJwMcxtdJ5joZOgAEtSkfPpzrkUn81RMS0OMOLL0B/SsawZJBGG2cDMnj/XRpog50tX7r+G/EDH9VUS3YTSfd6GdB+CCwfbQCFdyZskDxRgGz2/zE10dZXNTOxHQyNWpP/4sYtW5mMTHX8oTHRF/eNWLls0d/7i2XPnLZm3ahoUsv6eln/mJboB2QoyKty/+tfV94j+iJbbaie6XLJJqPAJybeh76PlvmKoDI4XYtAN190Qf91Vt66ApCljcvG2L/NfVVMn0tKOFZ3gbJzOpPu7Skzse3QhfFmnpwueF0IlOBrH2jIbpZen9naGAqDQeumSZYVv0QWmJuZvoOX3VSBxnvNxPC0zLoCGaJ0nJ5Bs/DKd5472uCNEtGOgM02L2btv/4E9e2+CRvxyW24bvkLrwkkKfeg9n4aKCxyN4xjxqHZdurUprSwiqNazd/8aK+jY8BWmeB+Uwhe0wY+HzmICYkVyZAHJmbPjuLaxKIMRdJ4/VlW5cUNjpqocpZQAwKLwX5g6k46NX/FHJkABGi/Set6CvLiBMVOgAaBKtVqFc1nOiZPpWPMZ3qOVAEqaHAjOcyFiwmA5nhEnwSitqq7ev//hqWnjGf4ds+O75lAAoDHROx/KV+EYWsehWMGIo5Be5TD58hSWc+o4urJ/d/aCQqzG0QyWW/Vypri3Dd6i4xA06dy5c6NdIbw0leWcPpYpppZCI6PByc6H1Wo5uX1I3sv05FDcxsBpG8nnJrOcE/qT+1ZASSbk4Pgy7shdyl0j8SgtyRG4JaTClI3k0xOZ4uLruH4uFGIBVlA4IFAHAADwIQCdASozACwAPi0ShkKhoQ3+qgAMAWJbACdMoR+N6P5glRfsH3v45EvXYh+v+6P3V/032Afk32APyH6gHmA/kH9y/cD3qv7B6ivQA/W71hfUL9AD+Gf270uP24+Bz9qv23+A/9cP/NdPPBHveeGfWbjjsy/vv5eebN4A+/j+H8hm8Gcv/l/+A+3L9QOkn6weg7+df3780venv+/qP92/0nuCfyH+a/4n+5/uZ/wPiR/uPLp87f6v3Bf45/Jv8r/fv7t/y/8r/+for9fP7M+wh+tY55zxUN2KMtYjP8fSBjybKLEUk9/IDdOWu9F7r/r6HQlsuPCbQD5bf+nAzEAcGG9pnaOF3qgKIc2qrWH/1Qxn4ijDleAAAP7/T/S3Y8WUhE1TJ7oTXmC8DYTaOTxLeBSUfMDp/0FNGg0ZoGONbMShJGSbv1D3rql1SB5bjcaWSCMR0vT+f94dFWx7Z2q19l3cZH5zmh2uthSWVl0m9uCyMo+fwtZTv4d1YEyXHUIT9rDLNc91tS9fI3AmWPL4kblqaZEq9YQK3pwgiwycjVQYrizGrAIOddMVf07ZXJhNa/9/cU/KI4cUJv9rK5DlJN80jxUr2b3HDcCNEyiUP3His4jxinuEuLk2OdbLtyB7m2D267A9c8fNKC1T88ttUA39UziYDlFDHLkKTFUsySn4/QFCPbybiY+r0PPShsADnJeHiMfF95DtJ1fa0BRP5pBhcl6n8Rpa0iUdpvk2FPJUz6MaeOcTF1TUbqoH2Ybggq9O60F9QkfvmtLeYnHa0kQ2GV8HvKsjkxVyRXH9uUMO2+SRO7TlDKpPsrDbzPH/PSl6tGp6GZ8VGe/K3QwXVX1CmUrztzI7KMCKevywnKzVnmfzj7KxK+YHnh0GmfLR++1QNcBDmBO2Wxax7ok9HPrvz4FWHxSdyIuvCRjltQjuJmYDhhePmPfgdRpAiV+p8tDoLUnvZUIiMC2Bf85mk369cJ+DNWp6vZQPUZybw27HuaXVtWgDRaNdD+aEESFz72ptyAEP/3bl//+7PlhnEmKwWmn3H3w6i4Q7VWcpNcK++IMIldXd+5P+CPM3cOMgMmI10zII/4Uk8M6NRlXllg+jE3DFMiRjiv43uXz8G+Gdz+8d6zxgY6NtNlHa9A9IzlrZ1x+5NtICvx3BCjKu1Dfj4SuiajXgSpNf/JY8Vq5MXw5W0VRiAgJHmXdfi/6OdzhWryUrLwM1V//tr5+Eku4K0XerBvwt9of1P2ydxHKXML1kTAOCi0a3v3+MHp6dpo02feaWzQhG7MJTBgF9EXnJUxCxfJ8C+n1R90NPxDePlPHTNaFA+n5sBEK6RK5heaSjWJuKDxqc4iVtY5VZkZryzQVW/gVa9LXUJa7KXYZfGGnN3rrRTEer7HzNGE5o2YxlzuGSPout2YkWU+NG+2HhfWOZD9H8CG8EdN8UUnlHykTbRn+ZDBYXk8SKr+YYhtPowu2o31Y4YFKCTfU9ttdAc+Xg9LT8CoOXySiFG3LW1HfMlIbLL73gpfBxraQZo3pTohR+7nWWo/Ro8InqVT131fzDCRbMPNyC3NjjgnxfhUeWqo83KQx38ROdB95h7U1fBAQS41xUUeQAfOh9fNZNeqOv6EOgeAMA4ZRBcTZLC+Br4aCX0qSt/Ff2q2fjBGO2Xx2l/o5oUO/8PqL+F08f08b3nmL5VUaecp/h2zy1FKZzuFenaRR7hLeUzVVpKAfmRPVfnmVkdEE/vrZ7zS3fBd8Dm2RBZWVQBNh+67GYOdYVFJj4T7892efmfxYDJBYtLSDI1qpgbaEUnvnk37T3mSkVJLS0GbrjxMssa1YhWBtHP6Z7qzQhyJN+Q/4w61RuGUVgt7FGYRgT3wKCg98R4q+OauETWPPuPpd/SXVmh98VM7MD/Cyhi+fcpUWXc8Rio2cAoRzwJpd4E+EUemxRc5qleaKYL1Dq4DT5xLLzwtYyzQXDmZH3nFURxL1R1RPXGXwYVYraomINI5h9kWv08PG+GHMWYveouxXj5vmL8wIsuYTJebVmFcezJCbLYzR8ksjCXNwOpk21b5w0y7/QhNg7GHv52b1N027cDnuCzD3Xavt74bZ5f3sTQbxQ2HqnMMOGnXd0F08xgIp99dwFzXdGA7/NS/5GLZcjmxINXHi0+XCqceX2wgwklkH9vYkLKwRdAkzHsM6fX/XPzyjxPHxiZ/X7eYd9noOAFtTVPAIr4Umj7xvO3KEaTHpD3izQsCyJYcQ96IvdzlZDF/io+AkDv8HPg50FFuqK1GZeP9z/1IXKECRQqXs43OKXHjzRPtVDhdIBBV7r69FzTIei79GnxE7/cyMsIs8BUO71GjZTM7KPmKd6/5c6oKl2lVpHvd0DL90ttuf9wN2959Iu609YsB23txrKsIB7RNFFv8KfLD/zdPD3IOJRCd25CoPvOX0ieQqAs03by1nn26VHoZmsun3tHRy7x6chgTYFt95GU2/+acfwAyXzAAA=" style="height:26px">
-      <div>
-        <div class="sidebar-brand">FFP Shop</div>
-        <div class="sidebar-sub">Admin</div>
-      </div>
-    </div>
-    <nav class="nav-items">
-      <div class="nav-item active" data-page="dashboard" onclick="loadPage('dashboard')"><span>📊</span><span>Dashboard</span></div>
-      <div class="nav-item" data-page="products" onclick="loadPage('products')"><span>🛍️</span><span>Produits</span></div>
-      <div class="nav-item" data-page="orders" onclick="loadPage('orders')"><span>📦</span><span>Commandes</span></div>
-      <div class="nav-item" data-page="campaigns" onclick="loadPage('campaigns')"><span>📣</span><span>Campagnes</span></div>
-      <div class="nav-item" data-page="settings" onclick="loadPage('settings')"><span>⚙️</span><span>Paramètres</span></div>
-      <div style="border-top:1px solid var(--border);margin:8px 0;padding-top:8px">
-        <div class="nav-item" onclick="window.open('https://www.footfactorypro.shop','_blank')"><span>🌐</span><span>Voir la boutique</span></div>
-        <div class="nav-item" onclick="window.open('ffp-superadmin.html','_self')"><span>🔐</span><span>Admin plateforme</span></div>
-      </div>
-    </nav>
-    <div style="padding:12px;border-top:1px solid var(--border)">
-      <button class="btn-sm btn-ghost" style="width:100%" onclick="shopLogout()">← Déconnexion</button>
-    </div>
-  </aside>
-  
-  <main class="main">
-    <div class="top-bar">
-      <div class="page-title" id="page-title">Dashboard Boutique</div>
-      <div style="display:flex;gap:8px">
-        <button class="btn-sm btn-ghost" onclick="loadPage(CURRENT)">↻ Actualiser</button>
-      </div>
-    </div>
-    <div id="page-dashboard" class="page active"></div>
-    <div id="page-products" class="page"></div>
-    <div id="page-orders" class="page"></div>
-    <div id="page-campaigns" class="page"></div>
-    <div id="page-settings" class="page"></div>
-  </main>
-</div>
-
+<script src="/os-i18n.js"></script><script src="/os-shell.js" data-section="shop"></script>
+<main class="wrap">
+<h1>Gestion de la boutique</h1>
+<div class="on" role="tablist"></div>
+<section id="calcul"><div class="ca"><h2 style="font-size:21px;margin-bottom:16px">Quel prix pour gagner ma marge ?</h2>
+  <div class="gr">
+    <div><label for="cout">Prix du fournisseur (€)</label><input class="in" id="cout" type="number" min="0" step="0.01" value="15"></div>
+    <div><label for="port">Port payé au fournisseur (€)</label><input class="in" id="port" type="number" min="0" step="0.01" value="6"></div>
+    <div><label for="lp">Livraison payée par le client (€)</label><input class="in" id="lp" type="number" min="0" step="0.01" value="4.90"></div>
+    <div><label for="marge">Marge voulue (%)</label><input class="in" id="marge" type="number" min="0" max="80" step="1" value="30"></div>
+    <div><label for="ret">Réserve pour retours (%)</label><input class="in" id="ret" type="number" min="0" max="50" step="1" value="3"></div>
+    <div><label for="tva">TVA (%)</label><input class="in" id="tva" type="number" min="0" max="30" step="0.1" value="20"></div>
+    <div><label for="pv">Ou tester un prix de vente (€ TTC)</label><input class="in" id="pv" type="number" min="0" step="0.01" placeholder="calculé"></div>
+  </div><p class="hi">Avec TVA : saisissez les prix du fournisseur hors taxe. Sans TVA (franchise) : mettez 0 % et saisissez ses prix TTC.</p></div>
+  <div class="ca"><dl id="res" aria-live="polite"></dl><p class="hi">Commission Stripe : 1,5 % + 0,25 € par carte européenne standard. Publicité et impôts non compris.</p></div></section>
+<section id="prive" hidden></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/ffp-supabase.js"></script>
 <script>
+var $=function(i){return document.getElementById(i);},esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});},eur=function(x){return x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});};
+// Marge d'une vente : tout ce que paie le client hors TVA, moins Stripe, fournisseur, port et réserve pour retours.
+function bilan(ttc,o){var enc=ttc+o.lp,ht=enc/(1+o.tva/100),st=enc*0.015+0.25,re=ht*o.ret/100,m=ht-st-re-o.cout-o.port;return{enc:enc,ht:ht,stripe:st,ret:re,marge:m,pct:ht?m/ht*100:0};}
+// Prix TTC le plus bas, arrondi au ,90 supérieur, qui atteint la marge voulue.
+function conseil(o){var k=(1-o.ret/100-o.marge/100)/(1+o.tva/100)-0.015;if(k<=0)return null;var p=(o.cout+o.port+0.25)/k-o.lp;return Math.max(0.9,Math.ceil(Math.round((p-0.9)*1e6)/1e6)+0.9);}
+function calc(){var o={};['cout','port','lp','marge','ret','tva'].forEach(function(k){o[k]=Math.max(0,parseFloat($(k).value)||0);});var pv=parseFloat($('pv').value),p=pv>0?pv:conseil(o),r=$('res');
+  if(p==null){r.innerHTML='<dt class="ko">Cette marge est impossible avec ces charges.</dt>';return;}
+  var b=bilan(p,o),l=function(a,v,c){return'<dt class="'+(c||'')+'">'+a+'</dt><dd class="'+(c||'')+'">'+v+'</dd>';};
+  r.innerHTML=l(pv>0?'Prix testé (TTC)':'Prix conseillé (TTC)',eur(p),'g')+l('Payé par le client, livraison comprise',eur(b.enc),'s')+(o.tva?l('TVA reversée à l’État','− '+eur(b.enc-b.ht)):'')+l('Stripe','− '+eur(b.stripe))+l('Fournisseur','− '+eur(o.cout))+l('Port','− '+eur(o.port))+l('Réserve pour retours','− '+eur(b.ret))+l('Votre marge par vente',eur(b.marge)+' ('+b.pct.toFixed(0)+' %)','s g'+(b.marge<=0?' ko':''));}
+document.querySelectorAll('#calcul input').forEach(function(i){i.oninput=calc;});calc();
 
-var SHOP_PASS = 'FFPShop@2026!';
-var CURRENT = 'dashboard';
-
-// Données en localStorage (pas de backend shop encore)
-function getData(key, def) {
-  try { var r = localStorage.getItem('ffp_shop_admin_' + key); return r ? JSON.parse(r) : def; } catch(e) { return def; }
-}
-function setData(key, val) {
-  try { localStorage.setItem('ffp_shop_admin_' + key, JSON.stringify(val)); } catch(e) {}
-}
-
-// ── Init produits démo ──────────────────────────────────────────
-function initProducts() {
-  if (getData('products', null)) return;
-  setData('products', [
-    {id:'p1',nom:'Crampons Pro Junior',cat:'Équipement',prix:49.9,stock:25,emoji:'👟',actif:true,desc:'Semelle carbone · Tailles 28-42'},
-    {id:'p2',nom:'Pack Chaussettes x3',cat:'Équipement',prix:18.9,stock:50,emoji:'🧦',actif:true,desc:'Anti-ampoules · Tailles 30-46'},
-    {id:'p3',nom:'Gourde FFP 750ml',cat:'FFP Branded',prix:22.9,stock:30,emoji:'💧',actif:true,desc:'Inox · Logo FFP doré'},
-    {id:'p4',nom:'Maillot FFP Collector',cat:'FFP Branded',prix:44.9,stock:15,emoji:'⭐',actif:true,desc:'Édition limitée 2026-27'},
-    {id:'p5',nom:'Sac Coach FFP',cat:'FFP Branded',prix:54.9,stock:10,emoji:'🎒',actif:true,desc:'35L · Broderie FFP'},
-    {id:'p6',nom:'Kit Urgence Coach',cat:'Équipement',prix:24.9,stock:20,emoji:'🩹',actif:true,desc:'Bandages · Spray froid'},
-    {id:'p7',nom:'Ballon Training FFP',cat:'Équipement',prix:34.9,stock:18,emoji:'⚽',actif:true,desc:'Taille 4 & 5'},
-    {id:'p8',nom:'Chasuble FFP x5',cat:'Club',prix:42.9,stock:12,emoji:'🟡',actif:true,desc:'Dossards numérotés'},
-    {id:'p9',nom:'Gants Gardien Pro',cat:'Équipement',prix:28.9,stock:8,emoji:'🧤',actif:true,desc:'Latex négatif'},
-    {id:'p10',nom:'Carnet Tactique',cat:'FFP Branded',prix:14.9,stock:35,emoji:'📋',actif:true,desc:'96 pages · Spirale'},
-    {id:'p11',nom:'Protège-tibias Air',cat:'Équipement',prix:12.9,stock:40,emoji:'🛡️',actif:true,desc:'Ultra-légers 85g'},
-    {id:'p12',nom:'Box Socks Mensuelle',cat:'Abonnement',prix:9.9,stock:999,emoji:'📦',actif:false,desc:'3 paires/mois · En cours'},
-  ]);
-  setData('orders', [
-    {id:'ORD-001',client:'Thomas Bernard',email:'thomas@test.com',produit:'Crampons Pro Junior',montant:49.9,statut:'livré',date:'2026-05-28'},
-    {id:'ORD-002',client:'Marie Dupont',email:'marie@test.com',produit:'Maillot FFP Collector',montant:44.9,statut:'en cours',date:'2026-05-30'},
-    {id:'ORD-003',client:'Lucas Renard',email:'lucas@test.com',produit:'Gourde FFP 750ml',montant:22.9,statut:'expédié',date:'2026-05-31'},
-  ]);
-  setData('campaigns', [
-    {id:'c1',nom:'Début de saison 2026',type:'email',statut:'planifiée',budget:0,reach:'Tous les abonnés FFP',date:'2026-08-01'},
-    {id:'c2',nom:'Code FFPCLUB -15%',type:'promo',statut:'active',budget:0,reach:'Utilisateurs plateforme',date:'2026-06-01'},
-  ]);
-}
-
-// ── Auth ────────────────────────────────────────────────────────
-function shopLogin() {
-  var pass = document.getElementById('shop-pass').value;
-  var err = document.getElementById('shop-err');
-  if (pass === SHOP_PASS) {
-    try { sessionStorage.setItem('ffp_shop_admin', '1'); } catch(e) {}
-    document.getElementById('login-wrap').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    initProducts();
-    loadPage('dashboard');
-  } else {
-    err.textContent = 'Mot de passe incorrect.';
-  }
-}
-
-function shopLogout() {
-  try { sessionStorage.removeItem('ffp_shop_admin'); } catch(e) {}
-  location.reload();
-}
-
-// ── Navigation ──────────────────────────────────────────────────
-function loadPage(page) {
-  CURRENT = page;
-  document.querySelectorAll('.nav-item').forEach(function(n){
-    n.classList.toggle('active', n.dataset.page === page);
-  });
-  document.querySelectorAll('.page').forEach(function(p){
-    p.classList.toggle('active', p.id === 'page-' + page);
-  });
-  var titles = {dashboard:'Dashboard Boutique',products:'Produits',orders:'Commandes',campaigns:'Campagnes',settings:'Paramètres'};
-  document.getElementById('page-title').textContent = titles[page] || page;
-  
-  if (page === 'dashboard') loadDashboard();
-  else if (page === 'products') loadProducts();
-  else if (page === 'orders') loadOrders();
-  else if (page === 'campaigns') loadCampaigns();
-  else if (page === 'settings') loadSettings();
-}
-
-// ── DASHBOARD ───────────────────────────────────────────────────
-function loadDashboard() {
-  var products = getData('products', []);
-  var orders = getData('orders', []);
-  var ca = orders.reduce(function(s,o){return s+o.montant;}, 0);
-  var actifs = products.filter(function(p){return p.actif;}).length;
-  var stockFaible = products.filter(function(p){return p.stock < 10;}).length;
-  
-  document.getElementById('page-dashboard').innerHTML = 
-    '<div class="kpi-grid">'
-    + kpiCard('CA total', ca.toFixed(2)+' €', '#FD6A03', '💶')
-    + kpiCard('Commandes', orders.length, '#4BC88A', '📦')
-    + kpiCard('Produits actifs', actifs, '#60A8D0', '🛍️')
-    + kpiCard('Stock faible', stockFaible, stockFaible > 0 ? '#E24B4A' : '#4BC88A', '⚠️')
-    + '</div>'
-    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'
-    + '<div class="card"><div class="card-header"><span class="card-title">Dernières commandes</span></div>'
-    + '<table><tr><th>ID</th><th>Client</th><th>Montant</th><th>Statut</th></tr>'
-    + orders.map(function(o){return '<tr><td style="font-family:monospace;font-size:10px">'+o.id+'</td><td>'+o.client+'</td><td style="color:var(--gold);font-weight:700">'+o.montant+'€</td><td>'+statusBadge(o.statut)+'</td></tr>';}).join('')
-    + '</table></div>'
-    + '<div class="card"><div class="card-header"><span class="card-title">Stock critique</span></div>'
-    + '<table><tr><th>Produit</th><th>Stock</th><th>Action</th></tr>'
-    + products.filter(function(p){return p.stock < 15;}).map(function(p){
-        return '<tr><td>'+p.emoji+' '+p.nom+'</td>'
-          +'<td><span class="badge '+(p.stock<5?'badge-red':p.stock<10?'badge-gold':'badge-gray')+'">'+p.stock+'</span></td>'
-          +'<td><button class="btn-sm btn-ghost" onclick="editProduct(\'' + p.id + '\')">Réappro.</button></td></tr>';
-      }).join('')
-    + '</table></div>'
-    + '</div>';
-}
-
-function kpiCard(lbl, val, color, ico) {
-  return '<div class="kpi-card" style="border-top-color:'+color+'">'
-    + '<div style="display:flex;justify-content:space-between;align-items:flex-start">'
-    + '<div><div class="kpi-val" style="color:'+color+'">'+val+'</div>'
-    + '<div class="kpi-lbl">'+lbl+'</div></div>'
-    + '<div style="font-size:24px;opacity:.4">'+ico+'</div></div></div>';
-}
-
-function statusBadge(s) {
-  var m = {livré:'badge-green',expédié:'badge-gold','en cours':'badge-gray'};
-  return '<span class="badge '+(m[s]||'badge-gray')+'">'+s+'</span>';
-}
-
-// ── PRODUITS ────────────────────────────────────────────────────
-function loadProducts(filter) {
-  var products = getData('products', []);
-  if (filter) products = products.filter(function(p){return p.cat===filter;});
-  
-  var cats = [...new Set(getData('products',[]).map(function(p){return p.cat;}))];
-  
-  document.getElementById('page-products').innerHTML =
-    '<div class="card">'
-    + '<div class="card-header">'
-    + '<span class="card-title">'+products.length+' produits</span>'
-    + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
-    + '<select class="search-inp" onchange="loadProducts(this.value||undefined)">'
-    + '<option value="">Toutes catégories</option>'
-    + cats.map(function(c){return '<option '+(filter===c?'selected':'')+'>'+c+'</option>';}).join('')
-    + '</select>'
-    + '<button class="btn-sm btn-primary" onclick="showAddProduct()">+ Nouveau produit</button>'
-    + '</div></div>'
-    + '<div style="overflow-x:auto"><table>'
-    + '<tr><th></th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Statut</th><th>Actions</th></tr>'
-    + products.map(function(p){return '<tr>'
-      + '<td><div class="product-img-preview">'+p.emoji+'</div></td>'
-      + '<td style="font-weight:600">'+p.nom+'<div style="font-size:10px;color:var(--muted)">'+p.desc+'</div></td>'
-      + '<td><span class="badge badge-gray">'+p.cat+'</span></td>'
-      + '<td style="font-family:Archivo,sans-serif;font-weight:700;color:var(--gold)">'+p.prix.toFixed(2)+' €</td>'
-      + '<td><span class="badge '+(p.stock<5?'badge-red':p.stock<10?'badge-gold':'badge-green')+'">'+p.stock+'</span></td>'
-      + '<td><span class="badge '+(p.actif?'badge-green':'badge-gray')+'">'+(p.actif?'Actif':'Masqué')+'</span></td>'
-      + '<td style="display:flex;gap:4px">'
-      + '<button class="btn-sm btn-ghost" onclick="editProduct(\'' + p.id + '\')">✏️ Modifier</button>'
-      + '<button class="btn-sm btn-danger" onclick="deleteProduct(\'' + p.id + '\')">Supprimer</button>'
-      + '</td></tr>';
-    }).join('')
-    + '</table></div></div>'
-    + '<div id="product-form-wrap"></div>';
-}
-
-function clearProductForm() { document.getElementById("product-form-wrap").innerHTML=""; }
-
-function showAddProduct() {
-  showProductForm(null);
-}
-
-function editProduct(id) {
-  showProductForm(id);
-}
-
-function showProductForm(id) {
-  var products = getData('products', []);
-  var p = id ? products.find(function(x){return x.id===id;}) : {id:'p'+Date.now(),nom:'',cat:'Équipement',prix:0,stock:0,emoji:'📦',actif:true,desc:''};
-  if (!p) return;
-  
-  var html = '<div class="card" style="margin-top:16px">'
-    + '<div class="card-header"><span class="card-title">'+(id?'Modifier':'Nouveau produit')+'</span>'
-    + '<button class="btn-sm btn-ghost" onclick="clearProductForm()">Fermer</button>'
-    + '</div>'
-    + '<div style="padding:18px">'
-    + '<div class="form-grid">'
-    + formField('Nom du produit','text','pf-nom',p.nom,'Nom complet du produit')
-    + formField('Emoji','text','pf-emoji',p.emoji,'📦')
-    + formField('Prix (€)','number','pf-prix',p.prix,'0.00')
-    + formField('Stock','number','pf-stock',p.stock,'0')
-    + formField('Description courte','text','pf-desc',p.desc,'Description...')
-    + '<div class="form-group">'
-    + '<label class="form-label">Catégorie</label>'
-    + '<select class="form-input" id="pf-cat">'
-    + ['Équipement','FFP Branded','Club','Abonnement'].map(function(c){return '<option '+(p.cat===c?'selected':'')+'>'+c+'</option>';}).join('')
-    + '</select></div>'
-    + '</div>'
-    + '<div class="form-group" style="margin-bottom:14px">'
-    + '<label class="form-label">Visible dans la boutique</label>'
-    + '<label style="display:flex;align-items:center;gap:8px;cursor:pointer">'
-    + '<input type="checkbox" id="pf-actif" '+(p.actif?'checked':'')+'> '
-    + '<span style="font-size:12px">Afficher ce produit</span></label>'
-    + '</div>'
-    + '<div style="display:flex;gap:8px">'
-    + '<button class="btn-sm btn-primary" onclick="saveProduct(\'' + p.id + '\','+(id?'true':'false')+')">💾 Enregistrer</button>'
-    + '</div>'
-    + '</div></div>';
-  
-  document.getElementById('product-form-wrap').innerHTML = html;
-  document.getElementById('product-form-wrap').scrollIntoView({behavior:'smooth'});
-}
-
-function formField(label, type, id, val, placeholder) {
-  return '<div class="form-group">'
-    + '<label class="form-label">'+label+'</label>'
-    + '<input class="form-input" type="'+type+'" id="'+id+'" value="'+val+'" placeholder="'+placeholder+'">'
-    + '</div>';
-}
-
-function saveProduct(id, isEdit) {
-  var products = getData('products', []);
-  var newP = {
-    id: id,
-    nom: document.getElementById('pf-nom').value,
-    emoji: document.getElementById('pf-emoji').value || '📦',
-    prix: parseFloat(document.getElementById('pf-prix').value) || 0,
-    stock: parseInt(document.getElementById('pf-stock').value) || 0,
-    desc: document.getElementById('pf-desc').value,
-    cat: document.getElementById('pf-cat').value,
-    actif: document.getElementById('pf-actif').checked
-  };
-  
-  if (isEdit === true || isEdit === 'true') {
-    var idx = products.findIndex(function(p){return p.id===id;});
-    if (idx >= 0) products[idx] = newP; else products.push(newP);
-  } else {
-    products.push(newP);
-  }
-  
-  setData('products', products);
-  loadProducts();
-  alert('✅ Produit enregistré ! Pensez à mettre à jour shop-index.html pour refléter les changements.');
-}
-
-function deleteProduct(id) {
-  if (!confirm('Supprimer ce produit ?')) return;
-  var products = getData('products', []).filter(function(p){return p.id!==id;});
-  setData('products', products);
-  loadProducts();
-}
-
-// ── COMMANDES ───────────────────────────────────────────────────
-function loadOrders() {
-  var orders = getData('orders', []);
-  document.getElementById('page-orders').innerHTML =
-    '<div class="card">'
-    + '<div class="card-header">'
-    + '<span class="card-title">'+orders.length+' commandes</span>'
-    + '<button class="btn-sm btn-primary" onclick="exportOrders()">📥 Exporter CSV</button>'
-    + '</div>'
-    + '<div style="overflow-x:auto"><table>'
-    + '<tr><th>ID</th><th>Client</th><th>Email</th><th>Produit</th><th>Montant</th><th>Date</th><th>Statut</th><th>Action</th></tr>'
-    + orders.map(function(o){return '<tr>'
-      + '<td style="font-family:monospace;font-size:10px;color:var(--muted)">'+o.id+'</td>'
-      + '<td style="font-weight:600">'+o.client+'</td>'
-      + '<td style="font-size:11px;color:var(--muted)">'+o.email+'</td>'
-      + '<td>'+o.produit+'</td>'
-      + '<td style="color:var(--gold);font-weight:700">'+o.montant.toFixed(2)+' €</td>'
-      + '<td style="font-size:10px;color:var(--muted)">'+o.date+'</td>'
-      + '<td>'+statusBadge(o.statut)+'</td>'
-      + '<td><select class="search-inp" style="padding:3px 6px;font-size:10px" onchange="updateOrderStatus(\'' + o.id + '\',this.value)">'
-      + ['en cours','expédié','livré','annulé'].map(function(s){return '<option '+(o.statut===s?'selected':'')+'>'+s+'</option>';}).join('')
-      + '</select></td>'
-      + '</tr>';}).join('')
-    + '</table></div></div>'
-    + '<div style="margin-top:10px;font-size:11px;color:var(--muted);padding:0 4px">⚠️ Les vraies commandes arriveront via Stripe Webhooks une fois les Payment Links configurés.</div>';
-}
-
-function updateOrderStatus(id, status) {
-  var orders = getData('orders', []);
-  orders = orders.map(function(o){return o.id===id ? Object.assign({},o,{statut:status}) : o;});
-  setData('orders', orders);
-}
-
-function exportOrders() {
-  var orders = getData('orders', []);
-  var csv = 'ID,Client,Email,Produit,Montant,Date,Statut\n'
-    + orders.map(function(o){return [o.id,o.client,o.email,o.produit,o.montant,o.date,o.statut].join(',');}).join('\n');
-  var blob = new Blob([csv], {type:'text/csv'});
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement('a'); a.href=url; a.download='commandes_ffp_shop.csv'; a.click();
-}
-
-// ── CAMPAGNES ───────────────────────────────────────────────────
-function loadCampaigns() {
-  var campaigns = getData('campaigns', []);
-  document.getElementById('page-campaigns').innerHTML =
-    '<div class="card">'
-    + '<div class="card-header"><span class="card-title">Campagnes publicitaires</span>'
-    + '<button class="btn-sm btn-primary" onclick="showAddCampaign()">+ Nouvelle campagne</button>'
-    + '</div>'
-    + '<div style="overflow-x:auto"><table>'
-    + '<tr><th>Nom</th><th>Type</th><th>Cible</th><th>Date</th><th>Statut</th><th>Actions</th></tr>'
-    + campaigns.map(function(c){return '<tr>'
-      + '<td style="font-weight:600">'+c.nom+'</td>'
-      + '<td><span class="badge badge-blue">'+c.type+'</span></td>'
-      + '<td style="font-size:11px;color:var(--muted)">'+c.reach+'</td>'
-      + '<td style="font-size:10px;color:var(--muted)">'+c.date+'</td>'
-      + '<td><span class="badge '+(c.statut==='active'?'badge-green':c.statut==='planifiée'?'badge-gold':'badge-gray')+'">'+c.statut+'</span></td>'
-      + '<td style="display:flex;gap:4px">'
-      + '<button class="btn-sm btn-ghost" onclick="editCampaign(\'' + c.id + '\')">✏️</button>'
-      + '<button class="btn-sm btn-danger" onclick="deleteCampaign(\'' + c.id + '\')">✕</button>'
-      + '</td></tr>';}).join('')
-    + '</table></div></div>'
-    + '<div id="campaign-form-wrap"></div>'
-    + '<div class="card" style="margin-top:16px">'
-    + '<div class="card-header"><span class="card-title">Stratégie marketing FFP Shop</span></div>'
-    + '<div style="padding:18px;display:flex;flex-direction:column;gap:12px">'
-    + idea('🎯','Code FFPCLUB -15%','Actif · Pour tous les abonnés plateforme · Code à partager dans ffp-parents.html')
-    + idea('📧','Email début de saison','À envoyer août 2026 · Cible: 500+ parents · Objet: "Préparez la saison de [prénom]"')
-    + idea('⚽','Recommandation coach','Le coach peut recommander un produit depuis ffp-coach.html → notification parent')
-    + idea('📦','Box mensuelle chaussettes','Abonnement 9,90€/mois · Résiliable · À activer quand stock géré')
-    + '</div></div>';
-}
-
-function idea(ico, titre, desc) {
-  return '<div style="display:flex;gap:12px;padding:12px;background:rgba(253,106,3,.03);border:1px solid var(--border);border-radius:8px">'
-    + '<div style="font-size:20px;flex-shrink:0">'+ico+'</div>'
-    + '<div><div style="font-family:Archivo,sans-serif;font-weight:700;font-size:12px;color:var(--gold);margin-bottom:3px">'+titre+'</div>'
-    + '<div style="font-size:11px;color:var(--muted)">'+desc+'</div></div></div>';
-}
-
-function showAddCampaign() {
-  document.getElementById('campaign-form-wrap').innerHTML = 
-    '<div class="card" style="margin-top:16px"><div class="card-header"><span class="card-title">Nouvelle campagne</span></div>'
-    + '<div style="padding:18px">'
-    + '<div class="form-grid">'
-    + '<div class="form-group"><label class="form-label">Nom</label><input class="form-input" id="cf-nom" placeholder="Nom de la campagne"></div>'
-    + '<div class="form-group"><label class="form-label">Type</label><select class="form-input" id="cf-type"><option>email</option><option>promo</option><option>réseaux sociaux</option><option>notification</option></select></div>'
-    + '<div class="form-group"><label class="form-label">Cible</label><input class="form-input" id="cf-reach" placeholder="Ex: Tous les abonnés FFP"></div>'
-    + '<div class="form-group"><label class="form-label">Date prévue</label><input class="form-input" type="date" id="cf-date"></div>'
-    + '</div>'
-    + '<button class="btn-sm btn-primary" onclick="saveCampaign()">💾 Enregistrer</button>'
-    + '</div></div>';
-}
-
-function saveCampaign() {
-  var campaigns = getData('campaigns', []);
-  campaigns.push({
-    id: 'c'+Date.now(),
-    nom: document.getElementById('cf-nom').value,
-    type: document.getElementById('cf-type').value,
-    reach: document.getElementById('cf-reach').value,
-    date: document.getElementById('cf-date').value,
-    statut: 'planifiée'
-  });
-  setData('campaigns', campaigns);
-  loadCampaigns();
-}
-
-function deleteCampaign(id) {
-  if (!confirm('Supprimer cette campagne ?')) return;
-  setData('campaigns', getData('campaigns',[]).filter(function(c){return c.id!==id;}));
-  loadCampaigns();
-}
-
-function editCampaign(id) { alert('Modification à implémenter.'); }
-
-// ── SETTINGS ────────────────────────────────────────────────────
-function loadSettings() {
-  document.getElementById('page-settings').innerHTML =
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'
-    + '<div class="card"><div class="card-header"><span class="card-title">Infos boutique</span></div>'
-    + '<div style="padding:18px;display:flex;flex-direction:column;gap:10px">'
-    + info('URL', 'footfactorypro.shop')
-    + info('Hébergement', 'Vercel Hobby')
-    + info('Paiement', 'Stripe (Payment Links à configurer)')
-    + info('Livraison', 'À configurer (Colissimo...)')
-    + info('Email contact', 'contact@onesport.fr')
-    + '</div></div>'
-    + '<div class="card"><div class="card-header"><span class="card-title">Liens rapides</span></div>'
-    + '<div style="padding:18px;display:flex;flex-direction:column;gap:8px">'
-    + link('🌐 Voir la boutique', 'https://www.footfactorypro.shop')
-    + link('💳 Dashboard Stripe', 'https://dashboard.stripe.com')
-    + link('🗄️ Supabase', 'https://app.supabase.com')
-    + link('⚡ Vercel', 'https://vercel.com/dashboard')
-    + link('🐙 GitHub Shop', 'https://github.com/Makhuwcoder/ffp-shop')
-    + link('📊 Admin Plateforme', 'ffp-superadmin.html')
-    + '</div></div>'
-    + '<div class="card"><div class="card-header"><span class="card-title">🔴 Prochaines étapes</span></div>'
-    + '<div style="padding:18px;display:flex;flex-direction:column;gap:10px">'
-    + todo('Créer les Payment Links Stripe et les intégrer', false)
-    + todo('Configurer Stripe Webhooks pour commandes automatiques', false)
-    + todo('Ajouter vraies photos produits', false)
-    + todo('Connecter boutique à Supabase pour commandes réelles', false)
-    + todo('Mettre en place suivi Colissimo', false)
-    + '</div></div>'
-    + '</div>';
-}
-
-function info(k, v) {
-  return '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">'
-    + '<span style="font-size:11px;color:var(--muted)">'+k+'</span>'
-    + '<span style="font-size:11px;font-family:monospace">'+v+'</span></div>';
-}
-
-function link(label, url) {
-  return '<a href="'+url+'" target="_blank" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(253,106,3,.04);border:1px solid rgba(253,106,3,.12);border-radius:7px;text-decoration:none;color:#F0EEE8;font-size:11px"><span>'+label+'</span><span>→</span></a>';
-}
-
-function todo(text, done) {
-  return '<div style="display:flex;align-items:center;gap:8px;font-size:12px">'
-    + '<span style="color:'+(done?'var(--green)':'var(--muted)')+'">'+( done?'✅':'○')+'</span>'
-    + '<span style="color:'+(done?'var(--text)':'var(--muted)')+'">'+text+'</span></div>';
-}
-
-// ── INIT ────────────────────────────────────────────────────────
-(function() {
-  try { if (sessionStorage.getItem('ffp_shop_admin') === '1') {
-    document.getElementById('login-wrap').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    initProducts();
-    loadPage('dashboard');
-  }} catch(e) {}
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') {
-      var lw = document.getElementById('login-wrap');
-      if (lw && lw.style.display !== 'none') shopLogin();
-    }
-  });
-})();
-
+var ONG=[['calcul','Calcul des prix'],['articles','Articles'],['commandes','Commandes'],['retractations','Rétractations'],['reglages','Réglages']],ong='calcul',admin=null,REG;
+function onglets(){document.querySelector('.on').innerHTML=ONG.map(function(o){return'<button role="tab" aria-selected="'+(o[0]===ong)+'" data-o="'+o[0]+'">'+o[1]+'</button>';}).join('');}
+document.querySelector('.on').onclick=function(e){var b=e.target.closest('button');if(!b)return;ong=b.dataset.o;onglets();$('calcul').hidden=ong!=='calcul';$('prive').hidden=ong==='calcul';if(ong!=='calcul')ouvrir();};
+function dire(m){$('prive').innerHTML='<div class="ca"><p>'+m+'</p></div>';}
+async function ouvrir(){var p=$('prive');dire('Chargement…');
+  try{if(!FFP_DB)throw 0;if(!admin){var s=(await FFP_DB.auth.getSession()).data.session;if(s){var r=await FFP_DB.from('profiles').select('role').eq('id',s.user.id).maybeSingle();if(r.error)throw r.error;admin=r.data&&r.data.role==='superadmin';}
+    if(!admin){p.innerHTML='<form class="ca" id="cx" style="max-width:440px"><h2 style="font-size:21px;margin-bottom:14px">Connexion administrateur</h2>'+(admin===false?'<p class="ko">Ce compte n’a pas accès à la boutique.</p>':'')+'<label for="em">E-mail</label><input class="in" id="em" type="email" autocomplete="username" required><label for="mp" style="margin-top:14px">Mot de passe</label><input class="in" id="mp" type="password" autocomplete="current-password" required><p class="ko" id="ce" role="alert"></p><button class="btn btn-p" style="margin-top:18px">Se connecter</button></form>';admin=null;
+      $('cx').onsubmit=async function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;var r=await FFP_DB.auth.signInWithPassword({email:$('em').value.trim(),password:$('mp').value});b.disabled=false;if(r.error){$('ce').textContent=/Invalid/.test(r.error.message)?'E-mail ou mot de passe incorrect.':'Connexion impossible. La base de données ne répond pas.';return;}ouvrir();};return;}}
+    REG=await lire(FFP_DB.from('shop_settings').select('*').eq('id',1).single());await V[ong]();
+  }catch(e){console.error(e);dire('Données indisponibles. La base de données est arrêtée ou la boutique n’y est pas encore installée.');}}
+async function lire(q){var r=await q;if(r.error)throw r.error;return r.data;}
+async function agir(f){try{await f();await ouvrir();}catch(e){alert('Non enregistré : '+(/check constraint/.test(e.message||'')?'indiquez le coût, et la référence du fournisseur s’il est connecté, avant de mettre en vente.':/duplicate/.test(e.message||'')?'cet article existe déjà avec cette variante.':'réessayez.'));}}
+var num=function(n){return Math.round(parseFloat(String(n).replace(',','.'))*100);},PROD=['Crampons Pro Junior','Pack Chaussettes x3','Protège-tibias Air','Gourde One Sport 750ml','Maillot One Sport Collector','Sac Coach One Sport','Kit Urgence Coach','Ballon Training One Sport','Chasuble One Sport x5','Gants Gardien Pro','Carnet Tactique','Box Socks Mensuelle'];
+var V={
+  articles:async function(){var l=await lire(FFP_DB.from('shop_articles').select('*').order('produit').order('created_at')),p=$('prive');
+    var m=function(a){return a.cout_cents==null?null:bilan(a.prix_cents/100,{cout:a.cout_cents/100,port:a.port_cents/100,lp:REG.port_cents/100,ret:0,tva:+REG.tva});};
+    p.innerHTML='<div class="ca sc">'+(l.length?'<table><tr><th>Article</th><th>Fournisseur</th><th class="n">Prix</th><th class="n">Coût + port</th><th class="n">Marge</th><th>Vente</th></tr>'+l.map(function(a){var b=m(a);return'<tr><td><button class="link" data-e="'+a.id+'">'+esc(a.nom)+(a.variante?', '+esc(a.variante):'')+'</button></td><td>'+esc(a.fournisseur)+'<br>'+esc(a.fournisseur_ref)+'</td><td class="n">'+eur(a.prix_cents/100)+'</td><td class="n">'+(b?eur((a.cout_cents+a.port_cents)/100):'–')+'</td><td class="n '+(b&&b.marge<=0?'ko':'')+'">'+(b?eur(b.marge)+'<br>'+b.pct.toFixed(0)+' %':'–')+'</td><td><button class="btn btn-sm btn-2" data-v="'+a.id+'">'+(a.actif?'Retirer':'Mettre en vente')+'</button></td></tr>';}).join('')+'</table>':'<p>Aucun article. Ajoutez le premier ci-dessous.</p>')+'</div><form class="ca" id="fa"></form>';
+    var form=function(a){a=a||{};$('fa').innerHTML='<h2 style="font-size:21px;margin-bottom:14px">'+(a.id?'Modifier':'Ajouter un article')+'</h2><div class="gr"><div><label>Fiche du site<select class="in" name="produit">'+PROD.map(function(n,i){return'<option value="p'+(i+1)+'" '+(a.produit==='p'+(i+1)?'selected':'')+'>'+n+'</option>';}).join('')+'</select></label></div><div><label>Taille ou modèle<input class="in" name="variante" value="'+esc(a.variante)+'"></label></div><div><label>Prix de vente TTC (€)<input class="in" name="prix" required inputmode="decimal" value="'+(a.prix_cents?a.prix_cents/100:'')+'"></label></div><div><label>Prix du fournisseur (€)<input class="in" name="cout" inputmode="decimal" value="'+(a.cout_cents!=null?a.cout_cents/100:'')+'"></label></div><div><label>Port du fournisseur (€)<input class="in" name="port" inputmode="decimal" value="'+(a.port_cents||0)/100+'"></label></div><div><label>Fournisseur<select class="in" name="fournisseur"><option value="manuel">Commande à la main</option><option value="printful" '+(a.fournisseur==='printful'?'selected':'')+'>Printful (automatique)</option></select></label></div><div><label>Référence du fournisseur<input class="in" name="fr" value="'+esc(a.fournisseur_ref)+'"></label></div></div><label class="ch" style="margin-top:16px"><input type="checkbox" name="perso" '+(a.personnalise?'checked':'')+'> Personnalisé au nom du client (non repris)</label><button class="btn btn-p" style="margin-top:18px">Enregistrer</button>';
+      $('fa').onsubmit=function(e){e.preventDefault();var f=e.target,d={produit:f.produit.value,nom:PROD[+f.produit.value.slice(1)-1],variante:f.variante.value.trim(),prix_cents:num(f.prix.value),cout_cents:f.cout.value.trim()?num(f.cout.value):null,port_cents:num(f.port.value||0),fournisseur:f.fournisseur.value,fournisseur_ref:f.fr.value.trim()||null,personnalise:f.perso.checked};agir(function(){return lire(a.id?FFP_DB.from('shop_articles').update(d).eq('id',a.id).select():FFP_DB.from('shop_articles').insert(d).select());});};};form();
+    p.onclick=function(e){var b=e.target.closest('[data-e],[data-v]');if(!b)return;var a=l.find(function(x){return x.id===(b.dataset.e||b.dataset.v);});if(b.dataset.e){form(a);$('fa').scrollIntoView();}else{var k=m(a);if(!a.actif&&k&&k.marge<=0&&!confirm('Cet article serait vendu à perte ('+eur(k.marge)+' par vente). Le mettre en vente quand même ?'))return;agir(function(){return lire(FFP_DB.from('shop_articles').update({actif:!a.actif}).eq('id',a.id).select());});}};},
+  commandes:async function(){var l=await lire(FFP_DB.from('shop_orders').select('*, shop_envois(*)').neq('statut','attente').neq('statut','annulee').order('created_at',{ascending:false}).limit(200)),p=$('prive'),N={a_envoyer:['En cours',''],a_valider:['À valider','r'],commande:['Commandé','v'],expedie:['Expédié','v'],erreur:['Erreur','r']};
+    p.innerHTML='<div class="ca sc">'+(l.length?'<table><tr><th>Commande</th><th>Client</th><th>Articles</th><th class="n">Payé</th><th>Fournisseur</th></tr>'+l.map(function(o){var a=(o.client||{}).adresse||{};return'<tr><td><b>'+esc(o.ref)+'</b><br>'+new Date(o.paye_le||o.created_at).toLocaleDateString('fr-FR')+(o.statut==='remboursee'?'<br>Remboursée':'')+'</td><td>'+esc((o.client||{}).nom)+'<br>'+esc(o.email)+'<br>'+esc([a.line1,a.line2,a.postal_code,a.city].filter(Boolean).join(', '))+'</td><td>'+o.lignes.map(function(x){return x.qte+' × '+esc(x.nom)+' '+esc(x.variante);}).join('<br>')+'</td><td class="n">'+eur(o.total_cents/100)+'</td><td>'+o.shop_envois.map(function(e){var n=N[e.statut];return'<p><span class="ta '+n[1]+'">'+esc(e.fournisseur)+' : '+n[0]+'</span>'+(e.erreur?'<br><span class="ko">'+esc(e.erreur)+'</span>':'')+(/^https:/.test(e.suivi_url||'')?'<br><a class="link" href="'+esc(e.suivi_url)+'" target="_blank" rel="noopener">Suivi</a>':'')+(e.statut==='erreur'?'<br><button class="link" data-r="'+e.id+'">Relancer</button>':'')+(e.fournisseur==='manuel'&&e.statut!=='expedie'?'<br><button class="link" data-s="'+e.id+'">Saisir le suivi</button>':'')+'</p>';}).join('')+'</td></tr>';}).join('')+'</table>':'<p>Aucune commande payée pour le moment.</p>')+'</div>';
+    p.onclick=function(e){var b=e.target.closest('[data-r],[data-s]');if(!b)return;var d={envoi:b.dataset.r||b.dataset.s,action:b.dataset.r?'relancer':'suivi'};if(d.action==='suivi'){d.transporteur=prompt('Transporteur (ex. Colissimo)');if(!d.transporteur)return;d.suivi_url=prompt('Lien de suivi (https://…)');if(!d.suivi_url)return;}b.disabled=true;agir(function(){return lire(FFP_DB.functions.invoke('boutique-admin',{body:d}));});};},
+  retractations:async function(){var l=await lire(FFP_DB.from('shop_retractations').select('*').order('recue_le',{ascending:false}).limit(200)),p=$('prive'),N={recue:'Reçue',a_verifier:'À vérifier',acceptee:'Acceptée',remboursee:'Remboursée',refusee:'Refusée'};p.onclick=null;
+    p.innerHTML='<div class="ca sc">'+(l.length?'<table><tr><th>Reçue le</th><th>Commande</th><th>Client</th><th>Articles</th><th>État</th></tr>'+l.map(function(r){return'<tr><td>'+new Date(r.recue_le).toLocaleString('fr-FR')+'</td><td>'+esc(r.ref)+'</td><td>'+esc(r.prenom)+' '+esc(r.nom)+'<br>'+esc(r.email)+'</td><td>'+esc(r.articles||'Toute la commande')+'</td><td><select class="in" data-i="'+r.id+'" aria-label="État">'+Object.keys(N).map(function(k){return'<option value="'+k+'" '+(k===r.statut?'selected':'')+'>'+N[k]+'</option>';}).join('')+'</select></td></tr>';}).join('')+'</table>':'<p>Aucune demande.</p>')+'<p class="hi">Le remboursement se fait dans Stripe. Changez ensuite l’état ici.</p></div>';
+    p.querySelectorAll('select').forEach(function(s){s.onchange=function(){agir(function(){return lire(FFP_DB.from('shop_retractations').update({statut:s.value}).eq('id',s.dataset.i).select());});};});},
+  reglages:async function(){var p=$('prive');p.onclick=null;p.innerHTML='<form class="ca" id="fr"><div class="gr"><div><label>TVA (%)<input class="in" name="tva" inputmode="decimal" value="'+REG.tva+'"></label></div><div><label>Livraison facturée au client (€)<input class="in" name="port" inputmode="decimal" value="'+REG.port_cents/100+'"></label></div><div><label>Livraison offerte dès (€, vide = jamais)<input class="in" name="franco" inputmode="decimal" value="'+(REG.franco_cents?REG.franco_cents/100:'')+'"></label></div></div><label class="ch" style="margin-top:18px"><input type="checkbox" name="auto" '+(REG.printful_auto?'checked':'')+'> Lancer les commandes Printful sans ma validation</label><label class="ch" style="margin-top:12px"><input type="checkbox" name="ouverte" '+(REG.ouverte?'checked':'')+'> Boutique ouverte au public</label><button class="btn btn-p" style="margin-top:20px">Enregistrer</button></form>';
+    $('fr').onsubmit=function(e){e.preventDefault();var f=e.target;agir(function(){return lire(FFP_DB.from('shop_settings').update({tva:parseFloat(f.tva.value.replace(',','.'))||0,port_cents:num(f.port.value||0),franco_cents:f.franco.value.trim()?num(f.franco.value):null,printful_auto:f.auto.checked,ouverte:f.ouverte.checked}).eq('id',1).select());});};}
+};
+onglets();
 </script>
 </body>
 </html>
