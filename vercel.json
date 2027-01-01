@@ -12,7 +12,7 @@
       "dest": "/shop/index.html"
     },
     {
-      "src": "/shop/shop-index/?",
+      "src": "/shop/shop-index(?:\\.html)?/?",
       "dest": "/shop/index.html"
     },
     {
