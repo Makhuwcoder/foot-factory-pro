@@ -8,7 +8,7 @@ export function heroMap(el, opt) {
   const map = L.map(box, { ...OPTIONS, dragging: !L.Browser.mobile }).setView([46.6, 2.4], 5); fond(map);
   let pts = [], total = 0, sel = -1, sig = '', large = 0, loin = false;
   const g = grappes(map, { groupe: opt.groupe || opt.resume, points: opt.points, bas: BAS, choisir(i) { sel = i; g.choisir(i); carte(); } });
-  const vue = () => (loin ? monde : france)(map, BAS);
+  const vue = () => loin ? monde(map, BAS) : france(map, BAS, 26);
   function carte() {
     const p = pts[sel]; box.setAttribute('aria-label', opt.titre()); if (v) v.textContent = opt.monde(loin);
     k.innerHTML = p ? `<div><b>${esc(p.nom)}</b><span>${esc(p.info)}</span></div>${p.lien ? `<button class="btn btn-p btn-sm">${esc(p.lien)}</button>` : ''}` : `<div><b>${esc(pts.length ? opt.resume(total) : opt.vide())}</b></div><button class="btn btn-p btn-sm">${esc(opt.action(pts.length))}</button>`;

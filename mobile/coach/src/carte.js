@@ -46,7 +46,7 @@ export function fond(map) {
   const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); poser(); } }, { rootMargin: '300px' }); o.observe(el);
 }
 export const OPTIONS = { scrollWheelZoom: false, zoomSnap: .25, minZoom: 1, maxZoom: 18, worldCopyJump: true };
-export const france = (map, bas = 0) => map.fitBounds(FRANCE, { paddingTopLeft: [8, 8], paddingBottomRight: [8, 8 + bas], animate: false });
+export const france = (map, bas = 0, marge = 8) => map.fitBounds(FRANCE, { paddingTopLeft: [marge, marge], paddingBottomRight: [marge, 8 + bas], animate: false });
 export const monde = (map, bas = 0) => map.fitBounds(MONDE, { paddingBottomRight: [0, bas], animate: false });
 
 /* Repères : poser([{ id, lat, lng, label, nom }]) ; ceux qui se chevauchent à l'écran deviennent un nombre, un appui dessus rapproche la carte.
