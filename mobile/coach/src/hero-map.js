@@ -11,7 +11,7 @@ export function heroMap(el, opt) {
   const marges = (p, bas = p) => { const w = box.offsetWidth, h = box.offsetHeight, d = Math.min(w, h), x = (w - d) / 2 + p * d, y = (h - d) / 2; return { paddingTopLeft: [x, y + p * d], paddingBottomRight: [x, y + bas * d] }; };
   let pts = [], total = 0, sel = -1, sig = '', large = 0, loin = false;
   const g = grappes(map, { groupe: opt.groupe || opt.resume, points: opt.points, marges: () => marges(.17, .27), choisir(i) { sel = i; g.choisir(i); carte(); } });
-  const vue = () => loin ? monde(map, marges(.02, .12)) : france(map, marges(.1, .2));
+  const vue = () => loin ? monde(map, marges(.03, .1)) : france(map, marges(.1, .17));
   function carte() {
     const p = pts[sel]; box.setAttribute('aria-label', opt.titre()); if (v) v.textContent = opt.monde(loin);
     k.innerHTML = p ? `<div><b>${esc(p.nom)}</b><span>${esc(p.info)}</span></div>${p.lien ? `<button class="btn btn-p btn-sm">${esc(p.lien)}</button>` : ''}` : `<div><b>${esc(pts.length ? opt.resume(total) : opt.vide())}</b></div><button class="btn btn-p btn-sm">${esc(opt.action(pts.length))}</button>`;

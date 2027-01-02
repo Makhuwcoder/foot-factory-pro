@@ -2,7 +2,7 @@
 import L from 'leaflet';
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FRANCE = [[41.9, -4.9], [51.1, 8.4]], MONDE = [[-52, -135], [71, 160]];
-const C = { eau: '#0B1929', terre: '#163352', bati: '#1C3D60', vert: '#173B52', rue: '#25486D', route: '#33608F', auto: '#4A8AD4', front: '#5F7FA3', texte: '#C9D8E8', ville: '#FFFFFF' };
+const C = { eau: '#10283F', ombre: '#0B1929', terre: '#1C4066', bati: '#234A74', vert: '#1C4A63', rue: '#2D5680', route: '#3D6FA3', auto: '#4A8AD4', front: '#5F7FA3', texte: '#C9D8E8', ville: '#FFFFFF' };
 const ici = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : '';
 const langue = () => { const l = document.documentElement.lang || 'fr'; return l === 'ar' ? 'fr' : l; }; // l'arabe demanderait un module de plus
 
@@ -10,7 +10,7 @@ function style() {
   const S = { source: 'osm' }, nom = ['coalesce', ['get', 'name:' + langue()], ['get', 'name:latin'], ['get', 'name']], z = (...s) => ['interpolate', ['exponential', 1.4], ['zoom'], ...s];
   const ligne = (id, sl, filter, color, width, x = {}) => ({ id, type: 'line', ...S, 'source-layer': sl, filter, minzoom: x.min || 0, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width, ...x.p } });
   const surf = (id, sl, filter, color, x = {}) => ({ id, type: 'fill', ...S, 'source-layer': sl, minzoom: x.min || 0, ...(filter ? { filter } : {}), paint: { 'fill-color': color, ...x.p } });
-  const mot = (id, sl, filter, size, color, x = {}) => ({ id, type: 'symbol', ...S, 'source-layer': sl, filter, minzoom: x.min || 0, maxzoom: x.max || 24, layout: { 'text-field': nom, 'text-font': [x.gras ? 'Noto Sans Bold' : 'Noto Sans Regular'], 'text-size': size, 'text-max-width': 8, 'text-padding': 6, ...x.l }, paint: { 'text-color': color, 'text-halo-color': C.eau, 'text-halo-width': 1.3, 'text-halo-blur': .5 } });
+  const mot = (id, sl, filter, size, color, x = {}) => ({ id, type: 'symbol', ...S, 'source-layer': sl, filter, minzoom: x.min || 0, maxzoom: x.max || 24, layout: { 'text-field': nom, 'text-font': [x.gras ? 'Noto Sans Bold' : 'Noto Sans Regular'], 'text-size': size, 'text-max-width': 8, 'text-padding': 6, ...x.l }, paint: { 'text-color': color, 'text-halo-color': C.ombre, 'text-halo-width': 1.3, 'text-halo-blur': .5 } });
   const cl = (...v) => ['match', ['get', 'class'], v, true, false];
   return { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: { osm: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } }, layers: [
     { id: 'terre', type: 'background', paint: { 'background-color': C.terre } },

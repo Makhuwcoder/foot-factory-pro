@@ -74,9 +74,9 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;line-height:1.12;text-w
 .ck li::before{content:'';display:inline-block;width:11px;height:6px;border:solid var(--orange);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-3px);margin-inline-end:10px}
 .hm{position:relative;min-height:440px;isolation:isolate}
 .hm-c{position:absolute;inset:0;font:inherit;clip-path:circle(closest-side);-webkit-mask-image:radial-gradient(circle closest-side,#000 76%,#000000d0 84%,#00000060 92%,transparent 99%);mask-image:radial-gradient(circle closest-side,#000 76%,#000000d0 84%,#00000060 92%,transparent 99%)}
-.hm>.leaflet-control{position:absolute;z-index:900;margin:0;float:none}.hm>.leaflet-control-zoom{top:0;left:0}.hm>.leaflet-control-attribution{right:0;bottom:-4px;background:none}
+.hm>.leaflet-control{position:absolute;z-index:900;margin:0;float:none}.hm>.leaflet-control-zoom{top:0;left:0}.hm>.leaflet-control-attribution{right:0;bottom:-22px;background:none}
 @media(min-width:941px){.hero-2 .hm{margin-top:var(--hm-haut,50px)}}
-.hm-k{position:absolute;inset:auto 14px 24px;max-width:430px;margin-inline:auto;z-index:900;display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:12px;padding:14px 16px;box-shadow:0 6px 22px #0b19294d}.hm-k b{display:block;font-size:16.5px;line-height:1.3}.hm-k span{display:block;color:var(--ink-2);font-size:14.5px}.hm-k .btn{flex:none}
+.hm-k{position:absolute;inset:auto 14px 2px;max-width:430px;margin-inline:auto;z-index:900;display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:12px;padding:14px 16px;box-shadow:0 6px 22px #0b19294d}.hm-k b{display:block;font-size:16.5px;line-height:1.3}.hm-k span{display:block;color:var(--ink-2);font-size:14.5px}.hm-k .btn{flex:none}
 .grid{display:grid;gap:20px;margin-top:36px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;color:var(--ink)}
