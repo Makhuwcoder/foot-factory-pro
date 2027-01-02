@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Placer mon club sur la carte : One Sport</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1929">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/ffp-manifest.json">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/os-theme.css?v=58">
+<link rel="stylesheet" href="/academy/coach-finder.css?v=58">
+<style>.fo{max-width:720px}.fo label{display:block;font-weight:650;margin:18px 0 6px}.de{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#carte{height:360px;border-radius:14px;margin-top:20px;font:inherit;isolation:isolate;--n:var(--navy);--o:var(--orange)}.ms{font-weight:600;margin-top:14px}.ms.ko{color:#B3261E}.ms:empty{display:none}.fo label.cb{display:flex;gap:10px;align-items:flex-start;font-weight:500}.cb input{width:20px;height:20px;margin:2px 0 0;flex:none}@media(max-width:560px){.de{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<script src="/os-i18n.js"></script>
+<script src="/os-shell.js" data-section="clubs"></script>
+<main><section class="sec"><div class="wrap fo">
+  <h1 data-t>Placer mon club sur la carte</h1>
+  <p style="margin-top:14px" data-t>Votre club apparaîtra sur la carte publique des clubs affiliés. Vous pouvez le retirer à tout moment.</p>
+  <div id="porte" hidden><p class="ms" id="porteTxt"></p><p style="margin-top:22px"><a class="btn btn-p" href="/ffp-login.html?role=directeur" data-t>Espace admin club</a></p></div>
+  <form id="f" hidden>
+    <div class="de"><div><label for="nom" data-t>Nom du club</label><input class="in" id="nom" required minlength="2" maxlength="80"></div><div><label for="sport" data-t>Sport</label><select class="in" id="sport"><option value="football" data-t>Football</option><option value="basketball" data-t>Basketball</option><option value="rugby" data-t>Rugby</option><option value="handball" data-t>Handball</option><option value="tennis" data-t>Tennis</option><option value="judo" data-t>Judo</option><option value="volleyball" data-t>Volleyball</option></select></div>
+    <div><label for="ville" data-t>Ville</label><input class="in" id="ville" required maxlength="80"></div><div><label for="pays" data-t>Pays</label><input class="in" id="pays" required minlength="2" maxlength="60" autocomplete="country-name"></div></div>
+    <label for="site" data-t>Site du club (facultatif)</label><input class="in" id="site" type="url" maxlength="200" pattern="https://.+" placeholder="https://">
+    <p style="margin-top:20px"><button type="button" class="btn btn-2" id="chercher" data-t>Trouver la ville sur la carte</button></p>
+    <div id="carte"></div><p style="margin-top:10px" data-t>Touchez la carte pour placer le club au bon endroit.</p>
+    <label class="cb"><input type="checkbox" id="visible" checked><span data-t>Afficher mon club sur la carte publique</span></label>
+    <p class="ms" id="ms" role="status"></p>
+    <p style="margin-top:22px"><button class="btn btn-p" id="ok" data-t>Enregistrer</button></p>
+  </form>
+</div></section></main>
+<script src="/academy/coach-finder.js?v=58"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/ffp-supabase.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);},club,map,pin,C=['nom','sport','ville','pays','site'];
+  function dire(t,ko){$('ms').className='ms'+(ko?' ko':'');$('ms').textContent=t?OS.t(t):'';}
+  function porte(t){$('porteTxt').textContent=OS.t(t);$('porte').hidden=false;}
+  function placer(a,b,z){a=Math.max(-85,Math.min(85,+a));b=L.Util.wrapNum(+b,[-180,180],true);if(pin)pin.setLatLng([a,b]);else pin=L.marker([a,b],{icon:L.divIcon({className:'cf-pin on',html:'<span></span>',iconSize:[0,0]}),keyboard:false}).addTo(map);pin.getElement().firstChild.textContent=$('nom').value||OS.t('Mon club');if(z)map.setView([a,b],z);}
+  async function ouvrir(){
+    if(!initSupabase())return porte('Le service ne répond pas pour le moment. Réessayez plus tard.');
+    var s=await sbGetSession();if(!s)return porte('Connectez-vous avec le compte administrateur du club.');
+    var p=await FFP_DB.from('profiles').select('role,club_id').eq('id',s.user.id).maybeSingle();
+    if(p.error)return porte('Le service ne répond pas pour le moment. Réessayez plus tard.');
+    if(!p.data||!p.data.club_id||['directeur','superadmin'].indexOf(p.data.role)<0)return porte('Connectez-vous avec le compte administrateur du club.');
+    club=p.data.club_id;var r=await FFP_DB.from('clubs_carte').select('*').eq('club_id',club).maybeSingle();
+    if(r.error)return porte('Le service ne répond pas pour le moment. Réessayez plus tard.');
+    $('f').hidden=false;map=L.map('carte',{scrollWheelZoom:false}).setView([48.8566,2.3522],5);map.attributionControl.setPrefix('');
+    L.tileLayer(CoachFinder.tilesMonde,{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);map.on('click',function(e){placer(e.latlng.lat,e.latlng.lng);});
+    if(r.data){C.forEach(function(k){$(k).value=r.data[k]||'';});$('visible').checked=r.data.visible;placer(r.data.lat,r.data.lng,12);}
+  }
+  $('nom').oninput=function(){if(pin)pin.getElement().firstChild.textContent=this.value||OS.t('Mon club');};
+  $('chercher').onclick=async function(){if(!$('ville').value.trim())return $('ville').focus();this.disabled=true;dire('');
+    try{var j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent([$('ville').value,$('pays').value].filter(Boolean).join(', ')))).json();if(j[0])placer(j[0].lat,j[0].lon,13);else dire('Ville introuvable. Placez le club en touchant la carte.',1);}catch(e){dire('Ville introuvable. Placez le club en touchant la carte.',1);}
+    this.disabled=false;};
+  $('f').onsubmit=async function(e){e.preventDefault();if(!pin)return dire('Placez le club sur la carte avant d’enregistrer.',1);
+    var l=pin.getLatLng(),d={club_id:club,lat:+l.lat.toFixed(3),lng:+l.lng.toFixed(3),visible:$('visible').checked,maj_le:new Date().toISOString()};C.forEach(function(k){d[k]=$(k).value.trim();});d.site=d.site||null;
+    $('ok').disabled=true;dire('');try{var r=await FFP_DB.from('clubs_carte').upsert(d);if(r.error)throw r.error;dire(d.visible?'Enregistré. Votre club est sur la carte.':'Enregistré. Votre club n’est plus sur la carte.');}catch(x){dire('L’enregistrement a échoué. Réessayez.',1);}$('ok').disabled=false;};
+  ouvrir().catch(function(){porte('Le service ne répond pas pour le moment. Réessayez plus tard.');});
+})();
+</script>
+</body>
+</html>

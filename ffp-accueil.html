@@ -10,12 +10,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/ffp-manifest.json">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/os-theme.css?v=57">
+<link rel="stylesheet" href="/os-theme.css?v=58">
+<link rel="stylesheet" href="/academy/coach-finder.css?v=58">
 <style>
 .spaces .card{display:flex;flex-direction:column;align-items:flex-start}
 .spaces .btn{margin-top:auto}.spaces p{margin-bottom:20px}
 .spaces{grid-template-columns:repeat(6,1fr)}
 .spaces>*{grid-column:span 2}.spaces>:nth-child(-n+2){grid-column:span 3}
+.hero-2 .txt::after{width:108px!important}@media(max-width:560px){.hero-2 .txt::after{width:66px!important}}
 .sportpick{display:block;margin-top:28px;font:600 15px var(--display);color:var(--navy-text)}
 .sportpick select{margin-inline-start:10px;font:600 15px var(--display);background:var(--navy-2);color:#fff;border:1px solid var(--navy-line);border-radius:8px;padding:10px 12px}
 .feat{border-top:3px solid var(--navy);padding-top:18px}
@@ -34,17 +36,17 @@
 <script src="/os-i18n.js"></script>
 <script src="/os-shell.js" data-section="clubs"></script>
 <main>
-<section class="hero on-navy"><div class="wrap">
+<section class="hero hero-2 on-navy"><div class="wrap"><div class="txt">
   <p class="name">One Sport <span id="sportName" data-t>Football</span></p>
   <h1 data-t>Suivez chaque joueur, faites grandir le club</h1>
   <p class="lead" data-t>Évaluations, convocations, matchs et bilans de saison au même endroit. Le coach saisit une fois, le parent, le joueur et le club retrouvent l'information.</p>
   <div class="row"><a class="btn btn-p" id="admin-club-link" href="/ffp-register-club.html" onclick="clearAnyDemoSession()" data-t>Inscrire mon club</a><a class="btn btn-s" href="/ffp-demo.html" data-t>Essayer la démo</a><a class="link" href="/ffp-pricing.html" data-t>Voir les tarifs</a></div>
   <label class="sportpick"><span data-t>Changer de sport</span><select id="sportPick"><option value="football" data-t>Football</option><option value="basketball" data-t>Basketball</option><option value="rugby" data-t>Rugby</option><option value="handball" data-t>Handball</option><option value="tennis" data-t>Tennis</option><option value="judo" data-t>Judo</option><option value="volleyball" data-t>Volleyball</option><option value="natation" data-t>Natation</option><option value="athletisme" data-t>Athlétisme</option><option value="boxe" data-t>Boxe</option><option value="cyclisme" data-t>Cyclisme</option><option value="esport" data-t>E-sport</option></select></label>
-</div></section>
+</div><div id="heroMap"></div></div></section>
 <section class="sec soft"><div class="wrap">
   <h2 data-t>Accéder à mon espace</h2>
   <div class="grid spaces">
-    <article class="card"><h3 data-t>Admin club</h3><p data-t>Catégories, coachs, accès et abonnement.</p><a class="btn btn-p btn-sm" href="/ffp-login.html?role=directeur" onclick="clearAnyDemoSession()" data-t>Espace admin club</a></article>
+    <article class="card"><h3 data-t>Admin club</h3><p data-t>Catégories, coachs, accès et abonnement.</p><a class="btn btn-p btn-sm" href="/ffp-login.html?role=directeur" onclick="clearAnyDemoSession()" data-t>Espace admin club</a><p style="margin-top:12px"><a class="link" href="/ffp-carte-club.html" data-t>Placer mon club sur la carte</a></p></article>
     <article class="card"><h3 data-t>Coach</h3><p data-t>Évaluations, séances, matchs et convocations.</p><a class="btn btn-p btn-sm" href="/ffp-dashboard.html" onclick="clearAnyDemoSession()" data-t>Espace coach</a></article>
     <article class="card"><h3 data-t>Parent</h3><p data-t>Fiche de l'enfant, calendrier et messages du coach.</p><a class="btn btn-s btn-sm" href="/ffp-login.html?role=parent" onclick="clearAnyDemoSession()" data-t>Espace parents</a></article>
     <article class="card"><h3 data-t>Joueur</h3><p data-t>Profil, statistiques et convocations.</p><a class="btn btn-s btn-sm" href="/ffp-login.html?role=joueur" onclick="clearAnyDemoSession()" data-t>Espace joueur</a></article>
@@ -87,6 +89,8 @@
   <p style="margin-top:28px"><a class="btn btn-p" href="/shop/" data-t>Visiter la boutique</a></p>
 </div></section>
 </main>
+<script src="/academy/coach-finder.js?v=58"></script>
+<script src="/ffp-supabase.js"></script>
 <script>
 function clearAnyDemoSession(){
   try{['ffp_session','ffp_scout_session','ffp_demo_mode','ffp_events','ffp_messages','ffp_demo_events_set'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
@@ -105,6 +109,19 @@ function clearAnyDemoSession(){
   document.getElementById('admin-club-link').href='/ffp-register-club.html?sport='+encodeURIComponent(id);
   document.getElementById('shop-section').hidden=id!=='football'; // la boutique ne propose que du football
   pick.onchange=function(){location.href=this.value==='football'?'/football/':'/ffp-accueil.html?sport='+this.value;};
+})();
+// Carte du monde des clubs affiliés. ?demo=1 : clubs fictifs, sans appel à la base.
+(function(){
+  var demo=/[?&]demo/.test(location.search),clubs=[],S={football:'Football',basketball:'Basketball',rugby:'Rugby',handball:'Handball',tennis:'Tennis',judo:'Judo',volleyball:'Volleyball'};
+  var D=[['football','Paris','France',48.87,2.38],['basketball','Nanterre','France',48.89,2.2],['rugby','Toulouse','France',43.6,1.44],['handball','Montpellier','France',43.61,3.88],['football','Dakar','Sénégal',14.72,-17.45],['football','Abidjan','Côte d\'Ivoire',5.34,-4.02],['football','Casablanca','Maroc',33.57,-7.6],['tennis','Barcelone','Espagne',41.39,2.17],['football','Milan','Italie',45.46,9.19],['judo','Tokyo','Japon',35.68,139.69],['football','São Paulo','Brésil',-23.55,-46.63],['basketball','Montréal','Canada',45.5,-73.57],['rugby','Le Cap','Afrique du Sud',-33.92,18.42],['volleyball','Shanghai','Chine',31.23,121.47],['football','Dubaï','Émirats arabes unis',25.2,55.27]].map(function(c,i){return{nom:'Club Exemple '+String.fromCharCode(65+i),sport:c[0],ville:c[1],pays:c[2],lat:c[3],lng:c[4]};});
+  function inscrire(){clearAnyDemoSession();location.href=document.getElementById('admin-club-link').href;}
+  var carte=CoachFinder.worldMap(document.getElementById('heroMap'),{titre:function(){return OS.t('Carte des clubs affiliés');},
+    resume:function(n){return OS.t(demo?'% clubs fictifs (démonstration)':n===1?'1 club affilié':'% clubs affiliés').replace('%',n);},groupe:function(n){return OS.t('% clubs affiliés').replace('%',n);},
+    vide:function(){return OS.t('Les premiers clubs affiliés arrivent');},action:function(n){return OS.t(n?'Ajouter mon club':'Inscrire mon club');},agir:inscrire});
+  function poser(){carte.poser(clubs.filter(function(c){return isFinite(c.lat)&&isFinite(c.lng);}).map(function(c){var u=/^https:\/\//.test(c.site||'')?c.site:'';return{lat:+c.lat,lng:+c.lng,nom:c.nom,info:[OS.t(S[c.sport]||''),c.ville,c.pays].filter(Boolean).join(', '),lien:u?OS.t('Voir le site'):'',ouvrir:function(){window.open(u,'_blank','noopener');}};}));}
+  document.addEventListener('os:lang',function(){poser();carte.relabel();});
+  if(demo){clubs=D;poser();return;}
+  fetch(FFP_SUPABASE_URL+'/rest/v1/rpc/clubs_affilies',{method:'POST',headers:{apikey:FFP_SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():[];}).then(function(l){clubs=Array.isArray(l)?l:[];poser();}).catch(function(){});
 })();
 </script>
 </body>

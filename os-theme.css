@@ -138,3 +138,8 @@ textarea.in{min-height:96px;resize:vertical}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
 @media(max-width:940px){.hero-2 .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.hm{min-height:340px}}
+.hm-w{background:#DCE5ED}.hm-w .leaflet-container{background:#DCE5ED}
+.hm-w .cf-pin i,.hm-w .cf-pin em{position:absolute;transform:translate(-50%,-50%);border-radius:99px;background:var(--navy);border:2px solid #fff;box-shadow:0 2px 7px #0b192959}
+.hm-w .cf-pin i{width:18px;height:18px}.hm-w .cf-pin i::before{content:'';position:absolute;inset:-13px}
+.hm-w .cf-pin em{min-width:36px;height:36px;padding:0 8px;display:grid;place-items:center;font:700 15px var(--display);color:#fff}
+.hm-w .cf-pin.on i,.hm-w .cf-pin:focus i,.hm-w .cf-pin:hover i,.hm-w .cf-pin.on em,.hm-w .cf-pin:focus em,.hm-w .cf-pin:hover em{background:var(--orange);color:var(--navy)}

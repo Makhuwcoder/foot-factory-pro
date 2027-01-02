@@ -10,3 +10,7 @@ Rien n'est encore installé : à faire quand la base Supabase est de retour.
 6. Essai complet en mode test, puis ouverture dans l'administration, onglet Réglages.
 
 Tests : `PGURL=postgres://… node --test supabase/tests/boutique.test.mjs` sur une base vide et jetable.
+
+# Carte des clubs
+
+Appliquer `migrations/20270102010000_carte_clubs.sql` (vérifier avant que `clubs.id` est bien de type `uuid`). Les directeurs placent ensuite leur club depuis `/ffp-carte-club.html` ; la page Clubs lit `clubs_affilies()`.
