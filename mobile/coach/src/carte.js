@@ -56,9 +56,9 @@ export function grappes(map, opt) {
     layer.clearLayers(); ms = []; const z = map.getZoom(), rond = opt.points && z < 7, gs = [];
     pts.forEach(p => { const q = map.project([p.lat, p.lng], z), w = rond ? 20 : p.label.length * 8.4 + 28, g = gs.find(g => Math.abs(g.q.x - q.x) < (g.w + w) / 2 && Math.abs(g.q.y - q.y) < 36); if (g) { g.l.push(p); g.w = Math.max(g.w, 44); } else gs.push({ q, w, l: [p] }); });
     gs.forEach(({ l }) => {
-      const ids = [...new Set(l.map(p => p.id))], p = l[0], un = l.length === 1, b = L.latLngBounds(l.map(p => [p.lat, p.lng])), nom = un ? p.nom : opt.groupe(ids.length);
+      const ids = [...new Set(l.map(p => p.id))], nb = new Set(l.map(p => p.qui ?? p.id)).size, p = l[0], un = l.length === 1, b = L.latLngBounds(l.map(p => [p.lat, p.lng])), nom = un ? p.nom : opt.groupe(nb);
       const agir = () => { if (un) opt.choisir(p.id); else if (ids.length > 1 && z < 16 && !b.getSouthWest().equals(b.getNorthEast(), 1e-5)) map.fitBounds(b, { paddingTopLeft: [56, 60], paddingBottomRight: [56, 30 + (opt.bas || 0)], maxZoom: 16 }); else opt.choisir(ids[(ids.indexOf(sel) + 1) % ids.length]); };
-      const m = L.marker(un ? [p.lat, p.lng] : b.getCenter(), { title: nom, alt: nom, riseOnHover: true, icon: L.divIcon({ className: 'cf-pin', html: !un ? `<em>${ids.length}</em>` : rond ? '<i></i>' : `<span>${esc(p.label)}</span>`, iconSize: [0, 0] }) }).addTo(layer).on('click', agir).on('keypress', e => { if (e.originalEvent.key === 'Enter') agir(); }); ms.push({ m, ids });
+      const m = L.marker(un ? [p.lat, p.lng] : b.getCenter(), { title: nom, alt: nom, riseOnHover: true, icon: L.divIcon({ className: 'cf-pin', html: !un ? `<em>${nb}</em>` : rond ? '<i></i>' : `<span>${esc(p.label)}</span>`, iconSize: [0, 0] }) }).addTo(layer).on('click', agir).on('keypress', e => { if (e.originalEvent.key === 'Enter') agir(); }); ms.push({ m, ids });
     }); marquer();
   }
   map.on('zoomend', dessiner);

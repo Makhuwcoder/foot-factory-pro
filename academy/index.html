@@ -10,8 +10,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/ffp-manifest.json">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/os-theme.css?v=59">
-<link rel="stylesheet" href="/academy/coach-finder.css?v=59">
+<link rel="stylesheet" href="/os-theme.css?v=60">
+<link rel="stylesheet" href="/academy/coach-finder.css?v=60">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preload" as="script" href="/academy/carte-fond.js?v=60" fetchpriority="low">
 <style>
 .why{display:grid;grid-template-columns:1fr 1.3fr;gap:32px 72px;align-items:start}
 .why dl{display:grid;gap:22px}.why dt{font:800 19px var(--display)}.why dd{color:var(--ink-2);margin-top:4px}
@@ -79,7 +81,7 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/ffp-supabase.js"></script>
-<script src="/academy/coach-finder.js?v=59"></script>
+<script src="/academy/coach-finder.js?v=60"></script>
 <script>
     if (typeof initSupabase === 'function') { initSupabase(); }
     // Carte, liste et filtres : module commun avec l'application (source : mobile/coach/src/finder.js).
@@ -90,7 +92,7 @@
       function ouvrir(c) { location.href = demo ? '/coach-app/?demo=1&coach=' + c.id : '/academy/coach.html?id=' + encodeURIComponent(c.id); }
       var hero = CoachFinder.heroMap(document.getElementById('heroMap'), { titre: function () { return OS.t('Carte des coachs'); }, resume: function (n) { return n === 1 ? OS.t('1 coach') : OS.t('% coachs').replace('%', n); }, vide: function () { return OS.t('Les premiers coachs arrivent à Paris'); }, action: function (n) { return OS.t(n ? 'Voir la liste' : 'Me prévenir'); }, agir: aller }), derniers = [];
       function poser(l) { derniers = l; var pts = []; l.forEach(function (c) { var vu = {}; c.ses.forEach(function (s) { if (s.location_lat == null) return; var k = s.location_lat.toFixed(3) + s.location_lng.toFixed(3); if (!vu[k] || s.min < vu[k].min) vu[k] = s; });
-        Object.keys(vu).forEach(function (k) { var s = vu[k]; pts.push({ lat: s.location_lat, lng: s.location_lng, label: (s.min / 100).toLocaleString(LOC[OS.lang()] || 'fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: s.min % 100 ? 2 : 0 }), nom: c.display_name, info: c.discs.map(function (d) { return OS.t(d); }).join(', ') + (s.location_label ? ', ' + s.location_label : ''), lien: OS.t('Voir le profil'), ouvrir: function () { ouvrir(c); } }); }); }); hero.poser(pts, l.length); }
+        Object.keys(vu).forEach(function (k) { var s = vu[k]; pts.push({ qui: c.id, lat: s.location_lat, lng: s.location_lng, label: (s.min / 100).toLocaleString(LOC[OS.lang()] || 'fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: s.min % 100 ? 2 : 0 }), nom: c.display_name, info: c.discs.map(function (d) { return OS.t(d); }).join(', ') + (s.location_label ? ', ' + s.location_label : ''), lien: OS.t('Voir le profil'), ouvrir: function () { ouvrir(c); } }); }); }); hero.poser(pts, l.length); }
       document.addEventListener('os:lang', function () { poser(derniers); hero.relabel(); });
       async function load() { var r = await lire(); poser(CoachFinder.group(r.rows, r.slots)); return r; }
       async function lire() {

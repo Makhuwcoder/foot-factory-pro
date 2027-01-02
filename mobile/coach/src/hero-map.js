@@ -17,6 +17,6 @@ export function heroMap(el, opt) {
   if (v) v.onclick = () => { loin = !loin; vue(); carte(); };
   new ResizeObserver(() => { map.invalidateSize({ animate: false }); if (box.offsetWidth !== large) { large = box.offsetWidth; if (large) vue(); } }).observe(box); carte();
   return { relabel: carte, poser(l, n = l.length) {
-    total = n; const s = JSON.stringify(l); if (s !== sig) { sig = s; pts = l; sel = -1; g.choisir(null); g.poser(l.map((p, i) => ({ id: i, lat: p.lat, lng: p.lng, label: p.label, nom: p.nom }))); } carte();
+    total = n; const s = JSON.stringify(l); if (s !== sig) { sig = s; pts = l; sel = -1; g.choisir(null); g.poser(l.map((p, i) => ({ id: i, lat: p.lat, lng: p.lng, label: p.label, nom: p.nom, qui: p.qui }))); } carte();
   } };
 }
