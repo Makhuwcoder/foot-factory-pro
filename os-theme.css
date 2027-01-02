@@ -145,3 +145,8 @@ textarea.in{min-height:96px;resize:vertical}
 .os-sports{position:relative;background:var(--navy);overflow:hidden;direction:ltr}.os-sports canvas{display:block;width:100%;height:270px;margin-block:26px 22px}
 .os-sports button{position:absolute;right:16px;top:14px;width:44px;height:44px;border:1.5px solid var(--navy-line);border-radius:50%;background:var(--navy);cursor:pointer;display:grid;place-items:center}.os-sports button svg{width:17px;height:17px;fill:#fff}.os-sports button:hover,.os-sports button:focus-visible{background:var(--orange)}
 @media(max-width:680px){.os-sports canvas{height:220px}}
+.os-sports.mini{width:min(1160px,100% - 48px);margin:14px auto 0;position:relative;z-index:1;overflow:visible;background:none}.os-sports.mini canvas{height:74px;margin:0}
+.os-sports.mini button,.os-sports.mini button:hover,.os-sports.mini button:focus-visible{position:static;display:block;width:100%;height:auto;padding:0;border:0;border-radius:4px;background:none}
+.hero:has(.mini) .wrap{padding-top:40px}
+@media(max-width:680px){.os-sports.mini{width:calc(100% - 36px)}.os-sports.mini canvas{height:60px}.hero:has(.mini) .wrap{padding-top:28px}}
+@media(max-width:760px){.hero:has(.mini)::after{display:none}}

@@ -15,7 +15,7 @@ function pose(k,t){
   for(var j=1;j<a.length;j++){var m=(b[j]-z[j])*.38,o=(d[j]-a[j])*.38;r.push((2*u3-3*u2+1)*a[j]+(u3-2*u2+u)*m+(3*u2-2*u3)*b[j]+(u3-u2)*o);}
   return r;
 }
-function coude(x){return Math.max(-1,Math.min(1,(x+24)/16))||.01;} // le coude reste vers le bas, main devant ou derrière
+function coude(x,y){var b=function(v){return Math.max(-1,Math.min(1,v));};return Math.max(b((x+24)/16),b(y/14))||.01;} // coude vers l'arrière, sauf main armée au-dessus de l'épaule
 function articule(ax,ay,bx,by,l1,l2,s){ // coude ou genou entre deux points
   var dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy)||.01,m=(l1+l2)*.995;if(d>m){bx=ax+dx*m/d;by=ay+dy*m/d;dx=bx-ax;dy=by-ay;d=m;}
   var e=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-e*e));
@@ -46,7 +46,7 @@ function tete(x,y,rot,col,tour,al){
 /* p : hx, hy, inclinaison (degrés, + vers l'avant), mainA x,y, mainB x,y (depuis l'épaule), piedA x,y, piedB x,y (au sol) */
 function corps(p,o){
   o=o||{};var col=o.col||BLANC,a=p[2]*PI/180,hx=p[0],hy=p[1],sx=hx+sin(a)*TORSE,sy=hy-cos(a)*TORSE;
-  var ea=articule(sx,sy,sx+p[3],sy+p[4],BRAS,AVANT,o.ca||coude(p[3])),eb=articule(sx,sy,sx+p[5],sy+p[6],BRAS,AVANT,o.cb||coude(p[5]));
+  var ea=articule(sx,sy,sx+p[3],sy+p[4],BRAS,AVANT,o.ca||coude(p[3],p[4])),eb=articule(sx,sy,sx+p[5],sy+p[6],BRAS,AVANT,o.cb||coude(p[5],p[6]));
   var ga=articule(hx,hy,p[7],p[8],CUISSE,TIBIA,o.ga||-1),gb=articule(hx,hy,p[9],p[10],CUISSE,TIBIA,o.gb||-1);
   var dos=[hx+sin(a)*TORSE*.5-cos(a)*7*(o.dos===undefined?1:o.dos),hy-cos(a)*TORSE*.5-sin(a)*7*(o.dos===undefined?1:o.dos)];
   trait([[sx,sy],[eb.x,eb.y],[eb.bx,eb.by]],[8,8,6],col);if(o.apresB)o.apresB(eb);
@@ -75,7 +75,7 @@ function course(t,pas,haut,inc){ // cycle de course, deux appuis par boucle
 
 var SPORTS=[
 ['Football',2.3,function(t,T){
-  var p=pose([[0,-4,-102,8,-34,34,38,28,-30,0,26,0],[.2,2,-99,16,48,14,-52,2,-72,-50,14,0],[.36,8,-101,0,-36,20,50,2,52,-13,8,0],[.48,10,-104,-16,-54,-12,46,-26,92,-84,8,0],[.66,4,-102,-2,-44,22,42,14,34,-22,10,0]],t);
+  var p=pose([[0,-6,-102,8,16,62,-20,62,-30,0,26,0],[.2,0,-99,16,46,34,-46,36,-72,-50,14,0],[.36,8,-101,2,-50,38,50,20,52,-13,8,0],[.48,10,-104,-14,-60,22,58,4,92,-84,8,0],[.66,4,-102,0,-36,50,40,40,34,-22,10,0],[.84,-4,-102,7,10,64,-14,62,-22,0,22,0]],t);
   corps(p,{tour:T*.25});var u=phase(t,.36,.72);
   if(t<.36)ballon(66,-14,14,0);else if(t<.72)ballon(66+u*120,-14-u*150+u*u*30,14,u*9,1-doux(phase(u,.6,1)));else{u=doux(phase(t,.72,.97));ballon(168-102*u,-14,14,-u*7,phase(t,.72,.8));}
 }],
@@ -155,27 +155,36 @@ var SPORTS=[
 ];
 var LARG=340,SOL=322,HAUT=378;
 function dessiner(ctx,i,T){c=ctx;c.save();SPORTS[i][2]((T/SPORTS[i][1]+i*.137)%1,T+i);c.restore();}
+var calme=matchMedia('(prefers-reduced-motion:reduce)').matches,stop=calme,bandes=[];
 function monter(el){
-  var t=function(x){return window.OS?OS.t(x):x;},toile=document.createElement('canvas'),b=document.createElement('button'),x=toile.getContext('2d'),W=0,H=0,D=1,temps=3,avant=0,vu=false,raf=0;
-  var calme=matchMedia('(prefers-reduced-motion:reduce)').matches,stop=calme;
-  toile.setAttribute('role','img');b.type='button';el.append(toile,b);
-  function textes(){toile.setAttribute('aria-label',t('Le personnage du logo One Sport pratique douze sports'));b.setAttribute('aria-label',t(stop?'Lancer l’animation':'Mettre l’animation en pause'));b.innerHTML=stop?'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';}
+  var mini=el.classList.contains('mini'),haut=mini?338:HAUT,t=function(x){return window.OS?OS.t(x):x;},toile=document.createElement('canvas'),b=document.createElement('button'),x=toile.getContext('2d'),W=0,H=0,D=1,temps=mini?9:3,avant=0,vu=false,raf=0;
+  b.type='button';if(mini){b.append(toile);el.append(b);}else{toile.setAttribute('role','img');el.append(toile,b);}
+  function textes(){
+    var a=t(stop?'Lancer l’animation':'Mettre l’animation en pause');
+    if(mini){b.setAttribute('aria-label',a);b.title=a;return;} // un appui sur la mini-bande la met en pause
+    toile.setAttribute('aria-label',t('Le personnage du logo One Sport pratique douze sports'));b.setAttribute('aria-label',a);b.innerHTML=stop?'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  }
   function image(){
-    var s=H/HAUT,pas=LARG*s,tout=pas*SPORTS.length,dec=(temps*24)%tout;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
-    x.fillStyle='#24405E';x.fillRect(0,SOL*s,W,1.5);
+    if(!W||!H)return;
+    var s=H/haut,sol=mini?haut-8:SOL,pas=LARG*s,tout=pas*SPORTS.length,dec=(temps*(mini?13:24))%tout;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
     for(var k=-1;k*pas<W+pas;k++){ // la bande avance dans le sens de la course
       var n=Math.floor(dec/pas),px=k*pas+(dec-n*pas)+pas/2,i=(((k-n)%12)+12)%12;if(px<-pas||px>W+pas)continue;
-      x.save();x.translate(px,SOL*s);x.scale(s,s);dessiner(x,i,temps);x.restore();
+      x.save();x.translate(px,sol*s);x.scale(s,s);dessiner(x,i,temps);x.restore();
+      if(mini)continue;
       x.fillStyle='#fff';x.textAlign='center';x.font='650 '+Math.max(13,38*s*.55)+'px Archivo,system-ui,sans-serif';if('letterSpacing' in x)x.letterSpacing=document.documentElement.lang==='ar'?'0px':'3px';x.fillText(t(SPORTS[i][0]).toUpperCase(),px,(SOL+38)*s);
     }
+    if(mini){ // bords adoucis, puis ligne de sol sur toute la largeur
+      x.globalCompositeOperation='destination-out';[[0,26],[W,W-26]].forEach(function(z){var g=x.createLinearGradient(z[0],0,z[1],0);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(Math.min(z[0],z[1]),0,26,H);});x.globalCompositeOperation='source-over';
+    }
+    x.globalCompositeOperation='destination-over';x.fillStyle=mini?'#2F4E70':'#24405E';x.fillRect(0,sol*s,W,mini?1:1.5);x.globalCompositeOperation='source-over';
   }
   function boucle(z){raf=0;if(!vu||stop||document.hidden){avant=0;return;}if(avant)temps+=Math.min(.05,(z-avant)/1000);avant=z;image();raf=requestAnimationFrame(boucle);}
   function go(){if(!raf)raf=requestAnimationFrame(boucle);}
-  new ResizeObserver(function(){D=Math.min(2,devicePixelRatio||1);W=el.clientWidth;H=toile.clientHeight;toile.width=W*D;toile.height=H*D;image();}).observe(el);
+  new ResizeObserver(function(){D=Math.min(mini?3:2,devicePixelRatio||1);W=toile.clientWidth;H=toile.clientHeight;toile.width=W*D;toile.height=H*D;image();}).observe(el);
   new IntersectionObserver(function(e){vu=e[e.length-1].isIntersecting;if(vu)go();},{rootMargin:'60px'}).observe(el);
   document.addEventListener('visibilitychange',go);document.addEventListener('os:lang',function(){textes();image();});
   globe.addEventListener('load',image);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(image);
-  b.onclick=function(){stop=!stop;textes();go();};textes();
+  bandes.push(function(){textes();go();});b.onclick=function(){stop=!stop;bandes.forEach(function(f){f();});};textes();
 }
 window.OSSports={dessiner:function(ctx,i,t){c=ctx;c.save();SPORTS[i][2](t,t*SPORTS[i][1]);c.restore();}};
 [].forEach.call(document.querySelectorAll('.os-sports'),monter);
