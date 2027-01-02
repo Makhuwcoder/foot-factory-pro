@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/ffp-manifest.json">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/os-theme.css?v=58">
-<link rel="stylesheet" href="/academy/coach-finder.css?v=58">
+<link rel="stylesheet" href="/os-theme.css?v=59">
+<link rel="stylesheet" href="/academy/coach-finder.css?v=59">
 <style>
 .spaces .card{display:flex;flex-direction:column;align-items:flex-start}
 .spaces .btn{margin-top:auto}.spaces p{margin-bottom:20px}
@@ -89,7 +89,7 @@
   <p style="margin-top:28px"><a class="btn btn-p" href="/shop/" data-t>Visiter la boutique</a></p>
 </div></section>
 </main>
-<script src="/academy/coach-finder.js?v=58"></script>
+<script src="/academy/coach-finder.js?v=59"></script>
 <script src="/ffp-supabase.js"></script>
 <script>
 function clearAnyDemoSession(){
@@ -115,10 +115,10 @@ function clearAnyDemoSession(){
   var demo=/[?&]demo/.test(location.search),clubs=[],S={football:'Football',basketball:'Basketball',rugby:'Rugby',handball:'Handball',tennis:'Tennis',judo:'Judo',volleyball:'Volleyball'};
   var D=[['football','Paris','France',48.87,2.38],['basketball','Nanterre','France',48.89,2.2],['rugby','Toulouse','France',43.6,1.44],['handball','Montpellier','France',43.61,3.88],['football','Dakar','Sénégal',14.72,-17.45],['football','Abidjan','Côte d\'Ivoire',5.34,-4.02],['football','Casablanca','Maroc',33.57,-7.6],['tennis','Barcelone','Espagne',41.39,2.17],['football','Milan','Italie',45.46,9.19],['judo','Tokyo','Japon',35.68,139.69],['football','São Paulo','Brésil',-23.55,-46.63],['basketball','Montréal','Canada',45.5,-73.57],['rugby','Le Cap','Afrique du Sud',-33.92,18.42],['volleyball','Shanghai','Chine',31.23,121.47],['football','Dubaï','Émirats arabes unis',25.2,55.27]].map(function(c,i){return{nom:'Club Exemple '+String.fromCharCode(65+i),sport:c[0],ville:c[1],pays:c[2],lat:c[3],lng:c[4]};});
   function inscrire(){clearAnyDemoSession();location.href=document.getElementById('admin-club-link').href;}
-  var carte=CoachFinder.worldMap(document.getElementById('heroMap'),{titre:function(){return OS.t('Carte des clubs affiliés');},
+  var carte=CoachFinder.heroMap(document.getElementById('heroMap'),{points:true,monde:function(loin){return OS.t(loin?'Voir la France':'Voir le monde');},titre:function(){return OS.t('Carte des clubs affiliés');},
     resume:function(n){return OS.t(demo?'% clubs fictifs (démonstration)':n===1?'1 club affilié':'% clubs affiliés').replace('%',n);},groupe:function(n){return OS.t('% clubs affiliés').replace('%',n);},
     vide:function(){return OS.t('Les premiers clubs affiliés arrivent');},action:function(n){return OS.t(n?'Ajouter mon club':'Inscrire mon club');},agir:inscrire});
-  function poser(){carte.poser(clubs.filter(function(c){return isFinite(c.lat)&&isFinite(c.lng);}).map(function(c){var u=/^https:\/\//.test(c.site||'')?c.site:'';return{lat:+c.lat,lng:+c.lng,nom:c.nom,info:[OS.t(S[c.sport]||''),c.ville,c.pays].filter(Boolean).join(', '),lien:u?OS.t('Voir le site'):'',ouvrir:function(){window.open(u,'_blank','noopener');}};}));}
+  function poser(){carte.poser(clubs.filter(function(c){return isFinite(c.lat)&&isFinite(c.lng);}).map(function(c){var u=/^https:\/\//.test(c.site||'')?c.site:'';return{lat:+c.lat,lng:+c.lng,label:c.nom.length>20?c.nom.slice(0,19)+'…':c.nom,nom:c.nom,info:[OS.t(S[c.sport]||''),c.ville,c.pays].filter(Boolean).join(', '),lien:u?OS.t('Voir le site'):'',ouvrir:function(){window.open(u,'_blank','noopener');}};}));}
   document.addEventListener('os:lang',function(){poser();carte.relabel();});
   if(demo){clubs=D;poser();return;}
   fetch(FFP_SUPABASE_URL+'/rest/v1/rpc/clubs_affilies',{method:'POST',headers:{apikey:FFP_SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():[];}).then(function(l){clubs=Array.isArray(l)?l:[];poser();}).catch(function(){});

@@ -394,5 +394,7 @@ window.OS_TEXTS=[
 ["Placez le club sur la carte avant d’enregistrer.", "Place the club on the map before saving.", "Sitúe el club en el mapa antes de guardar.", "Posiziona il club sulla mappa prima di salvare.", "ضعوا النادي على الخريطة قبل الحفظ.", "保存前请先在地图上标注俱乐部。"],
 ["Enregistré. Votre club est sur la carte.", "Saved. Your club is on the map.", "Guardado. Su club está en el mapa.", "Salvato. Il tuo club è sulla mappa.", "تم الحفظ. ناديكم على الخريطة.", "已保存。您的俱乐部已显示在地图上。"],
 ["Enregistré. Votre club n’est plus sur la carte.", "Saved. Your club is no longer on the map.", "Guardado. Su club ya no está en el mapa.", "Salvato. Il tuo club non è più sulla mappa.", "تم الحفظ. لم يعد ناديكم على الخريطة.", "已保存。您的俱乐部已从地图上移除。"],
-["L’enregistrement a échoué. Réessayez.", "Saving failed. Try again.", "No se pudo guardar. Inténtelo de nuevo.", "Salvataggio non riuscito. Riprova.", "فشل الحفظ. حاولوا مجددًا.", "保存失败，请重试。"]
+["L’enregistrement a échoué. Réessayez.", "Saving failed. Try again.", "No se pudo guardar. Inténtelo de nuevo.", "Salvataggio non riuscito. Riprova.", "فشل الحفظ. حاولوا مجددًا.", "保存失败，请重试。"],
+["Voir le monde", "View the world", "Ver el mundo", "Vedi il mondo", "عرض العالم", "查看世界"],
+["Voir la France", "View France", "Ver Francia", "Vedi la Francia", "عرض فرنسا", "查看法国"]
 ];

@@ -1,8 +1,8 @@
 // Recherche de coachs : carte, liste et filtres. Module commun à l'application et à www.onesport.fr/academy/
 import L from 'leaflet';
+import { fond, france, grappes, OPTIONS } from './carte.js';
 
-const PARIS = [48.8566, 2.3522], RAYONS = [2, 5, 10, 20, 50], NOTES = [3, 4, 4.5];
-export const TILES = 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
+const RAYONS = [2, 5, 10, 20, 50], NOTES = [3, 4, 4.5];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -42,7 +42,7 @@ export function createFinder(root, opt) {
   const loc = () => (opt.locale ? opt.locale() : 'fr-FR');
   const f = Object.assign(opt.memory || {}, { ...{ disc: '', prix: 0, rayon: 0, note: 0, dispo: '', nom: '', tri: '', lieu: null, map: false, open: false }, ...(opt.memory || {}) });
   const mapEl = document.createElement('div'); mapEl.id = 'cfMap'; mapEl.setAttribute('role', 'region');
-  let all = [], list = [], map, layer, zone, pins = {}, sel = null, timer, dead = false, busyQ = 0, fitted = false, seen = 0;
+  let all = [], list = [], map, zone, pins, sel = null, timer, dead = false, busyQ = 0, fitted = false, ailleurs = false, seen = 0;
   const $ = s => root.querySelector(s);
   const eur = c => (c / 100).toLocaleString(loc(), { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 });
   const num = n => Number(n).toLocaleString(loc(), { maximumFractionDigits: 1 });
@@ -69,8 +69,8 @@ export function createFinder(root, opt) {
     const z = opt.zero; if (z) { if (!all.length) $('.cf-li').append(z); z.hidden = !!all.length; }
     // La carte est créée une seule fois puis replacée : la reconstruire pendant un zoom provoquerait une erreur.
     mapEl.setAttribute('aria-label', t('Carte des coachs')); $('.cf-ma').prepend(mapEl); if (map) return map.invalidateSize();
-    map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true }).setView(PARIS, 11); map.attributionControl.setPrefix('');
-    L.tileLayer(TILES, { attribution: '© IGN Géoplateforme', maxZoom: 19 }).addTo(map); layer = L.layerGroup().addTo(map); zone = L.layerGroup().addTo(map);
+    map = L.map(mapEl, OPTIONS).setView([46.6, 2.4], 5); fond(map);
+    zone = L.layerGroup().addTo(map); pins = grappes(map, { groupe: n => t('% coachs', n), choisir: id => pick(id, true), bas: 90 });
     new ResizeObserver(() => { if (map && root.isConnected) { map.invalidateSize(); if (!fitted) fit(); } }).observe(mapEl);
   }
   function panel() {
@@ -83,10 +83,11 @@ export function createFinder(root, opt) {
   }
   function paintRange() { const r = $('#cfPrice'); if (r) r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min || 1) * 100) + '%'); }
   function fit() {
-    const box = $('#cfMap'); if (!map || !box || !box.offsetWidth) { fitted = false; return; } fitted = true;
-    if (f.lieu && f.rayon) return map.fitBounds(L.latLng(f.lieu.pos).toBounds(f.rayon * 2000), { padding: [10, 10] });
+    const box = $('#cfMap'); if (!map || !box || !box.offsetWidth) { fitted = false; return; }
+    if (f.lieu && f.rayon) { fitted = ailleurs = true; return map.fitBounds(L.latLng(f.lieu.pos).toBounds(f.rayon * 2000), { padding: [10, 10] }); }
     const pts = list.flatMap(c => c.ses.filter(s => s.location_lat != null).map(s => [s.location_lat, s.location_lng])); if (f.lieu) pts.push(f.lieu.pos);
-    if (pts.length) map.fitBounds(pts, { padding: [54, 54], maxZoom: 14 }); else map.setView(PARIS, 11);
+    if (f.lieu) { if (pts.length) map.fitBounds(pts, { padding: [54, 54], maxZoom: 14 }); } else if (!fitted || ailleurs) france(map); // sans lieu choisi : la France, puis la vue de la personne est conservée
+    ailleurs = !!f.lieu; fitted = true;
   }
   function draw(refit = true) {
     if (!all.length) return fit();
@@ -94,21 +95,21 @@ export function createFinder(root, opt) {
     $('.cf-fb em').textContent = k; $('.cf-fb em').hidden = !k;
     const nb = n === 1 ? t('1 coach') : t('% coachs', n); $('.cf-bar p').textContent = nb; $('.cf-go').textContent = t('Voir les résultats') + ' (' + n + ')';
     $('.cf-li').innerHTML = n ? list.map(card).join('') : `<div class="cf-no"><b>${t('Aucun coach ne correspond')}</b><p>${t('Élargissez la distance ou le prix, ou effacez les filtres.')}</p><button type="button" class="cf-lk" data-cf="clear">${t('Tout effacer')}</button></div>`;
-    layer.clearLayers(); zone.clearLayers(); pins = {};
-    if (f.lieu) { if (f.rayon) L.circle(f.lieu.pos, { radius: f.rayon * 1000, color: '#0B1929', weight: 1.5, fillColor: '#2E86F0', fillOpacity: .08, interactive: false }).addTo(zone); L.marker(f.lieu.pos, { icon: L.divIcon({ className: 'cf-me', iconSize: [18, 18] }), interactive: false, keyboard: false }).addTo(zone); }
-    const used = {};
+    zone.clearLayers();
+    if (f.lieu) { if (f.rayon) L.circle(f.lieu.pos, { radius: f.rayon * 1000, color: '#FD6A03', weight: 1.5, fillColor: '#FD6A03', fillOpacity: .1, interactive: false }).addTo(zone); L.marker(f.lieu.pos, { icon: L.divIcon({ className: 'cf-me', iconSize: [18, 18] }), interactive: false, keyboard: false }).addTo(zone); }
+    const used = {}, pts = [];
     list.forEach(c => { const by = {}; c.ses.forEach(s => { if (s.location_lat == null) return; const p = s.location_lat.toFixed(4) + ',' + s.location_lng.toFixed(4); if (!by[p] || s.min < by[p].min) by[p] = s; });
       Object.entries(by).forEach(([p, s]) => { const i = used[p] = (used[p] || 0) + 1, a = i * 2.4, o = i > 1 ? .0009 * Math.sqrt(i) : 0; // deux coachs au même endroit restent cliquables
-        const m = L.marker([s.location_lat + o * Math.sin(a), s.location_lng + o * Math.cos(a) * 1.5], { title: c.display_name + ', ' + eur(s.min), alt: c.display_name + ', ' + eur(s.min), riseOnHover: true, icon: L.divIcon({ className: 'cf-pin', html: `<span>${eur(s.min)}</span>`, iconSize: [0, 0] }) }).addTo(layer).on('click', () => pick(c.id, true));
-        m.on('keypress', e => { if (e.originalEvent.key === 'Enter') pick(c.id, true); }); (pins[c.id] = pins[c.id] || []).push(m); }); });
+        pts.push({ id: c.id, lat: s.location_lat + o * Math.sin(a), lng: s.location_lng + o * Math.cos(a) * 1.5, label: eur(s.min), nom: c.display_name + ', ' + eur(s.min) }); }); });
+    pins.poser(pts);
     if (sel && !list.some(c => c.id === sel)) sel = null; pick(sel, false, true); if (refit) fit();
   }
   function pick(id, scroll, quiet) {
     sel = id; const c = list.find(c => c.id === id), box = $('.cf-pick'); if (!box) return;
-    Object.entries(pins).forEach(([k, ms]) => ms.forEach(m => { const e = m.getElement(); if (e) e.classList.toggle('on', k === id); m.setZIndexOffset(k === id ? 1000 : 0); }));
+    pins.choisir(id);
     root.querySelectorAll('.cf-li .cf-card').forEach(e => e.classList.toggle('on', e.dataset.id === id));
     box.innerHTML = c ? card(c).replace('</article>', `<button type="button" class="cf-cl" data-cf="unpick" aria-label="${t('Fermer')}">${IC.x}</button><button type="button" class="cf-go" data-cf="open" data-v="${esc(id)}">${t('Voir le profil et réserver')}</button></article>`) : '';
-    if (c && !quiet && scroll && root.clientWidth < 860 && pins[id]) { const p = map.project(pins[id][0].getLatLng()); p.y += mapEl.clientHeight / 4; map.panTo(map.unproject(p)); } // le point reste visible au-dessus de la fiche
+    if (c && !quiet && scroll && root.clientWidth < 860 && c.ses.some(s => s.location_lat != null)) { const p = map.project((s => [s.location_lat, s.location_lng])(c.ses.find(s => s.location_lat != null))); p.y += mapEl.clientHeight / 4; map.panTo(map.unproject(p)); } // le point reste visible au-dessus de la fiche
     if (c && !quiet) { const e = [...root.querySelectorAll('.cf-li .cf-card')].find(e => e.dataset.id === id), li = $('.cf-li'); if (scroll && e && li.scrollHeight > li.clientHeight) li.scrollTo({ top: e.offsetTop - li.offsetTop - 8, behavior: 'smooth' }); }
   }
   const msg = s => { const m = $('.cf-msg'); if (m) m.textContent = s; };
@@ -146,7 +147,7 @@ export function createFinder(root, opt) {
     else if (/Arrow(Down|Up)/.test(e.key) && li.length) { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + li.length) % li.length; li.forEach((x, i) => x.setAttribute('aria-selected', i === act)); e.target.setAttribute('aria-activedescendant', 'cfS' + act); }
     else if (e.key === 'Enter') { e.preventDefault(); if (!ul.hidden && li.length) setPlace(sug[Math.max(act, 0)]); else suggest(e.target.value); }
   });
-  root.addEventListener('mouseover', e => { const c = e.target.closest('.cf-li .cf-card'); root.querySelectorAll('.cf-pin.hov').forEach(x => x.classList.remove('hov')); if (c) (pins[c.dataset.id] || []).forEach(m => m.getElement() && m.getElement().classList.add('hov')); });
+  root.addEventListener('mouseover', e => { const c = e.target.closest('.cf-li .cf-card'); if (pins) pins.survoler(c ? c.dataset.id : null); });
 
   const sig = r => JSON.stringify([r.rows.map(x => [x.id, x.price_per_person_cents, x.location_label]), (r.slots || []).map(s => s.id)]);
   let last = '';
