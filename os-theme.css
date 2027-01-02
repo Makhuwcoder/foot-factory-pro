@@ -149,3 +149,4 @@ textarea.in{min-height:96px;resize:vertical}
 .os-sports.mini button,.os-sports.mini button:hover,.os-sports.mini button:focus-visible{position:static;display:block;width:100%;height:auto;padding:0;border:0;border-radius:4px;background:none}
 .hero:has(.mini) .wrap{padding-bottom:42px}.hero:has(.mini)::after{margin-top:-52px}.hero.home .mini{margin-bottom:74px}
 @media(max-width:680px){.os-sports.mini{width:calc(100% - 36px)}.os-sports.mini canvas{height:60px}.hero:has(.mini) .wrap{padding-bottom:36px}.hero:has(.mini)::after{margin-top:0}}
+.bande{background:var(--navy);padding-block:20px}.bande .mini{margin-bottom:0}

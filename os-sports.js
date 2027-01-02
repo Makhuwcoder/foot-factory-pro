@@ -167,7 +167,7 @@ var LARG=340,SOL=322,HAUT=378;
 function dessiner(ctx,i,T){c=ctx;c.save();SPORTS[i][2]((T/SPORTS[i][1]+i*.137)%1,T+i);c.restore();}
 var calme=matchMedia('(prefers-reduced-motion:reduce)').matches,stop=calme,bandes=[];
 function monter(el){
-  var mini=el.classList.contains('mini'),haut=mini?338:HAUT,t=function(x){return window.OS?OS.t(x):x;},toile=document.createElement('canvas'),b=document.createElement('button'),x=toile.getContext('2d'),W=0,H=0,D=1,temps=mini?9:3,avant=0,vu=false,raf=0;
+  var mini=el.classList.contains('mini'),haut=mini?338:HAUT,t=function(x){return window.OS?OS.t(x):x;},toile=document.createElement('canvas'),b=document.createElement('button'),x=toile.getContext('2d'),W=0,H=0,D=1,temps=(mini?9:3)+bandes.length*31,avant=0,vu=false,raf=0;
   b.type='button';if(mini){b.append(toile);el.append(b);}else{toile.setAttribute('role','img');el.append(toile,b);}
   function textes(){
     var a=t(stop?'Lancer l’animation':'Mettre l’animation en pause');
