@@ -397,7 +397,8 @@ window.OS_TEXTS=[
 ["L’enregistrement a échoué. Réessayez.", "Saving failed. Try again.", "No se pudo guardar. Inténtelo de nuevo.", "Salvataggio non riuscito. Riprova.", "فشل الحفظ. حاولوا مجددًا.", "保存失败，请重试。"],
 ["Voir le monde", "View the world", "Ver el mundo", "Vedi il mondo", "عرض العالم", "查看世界"],
 ["Voir la France", "View France", "Ver Francia", "Vedi la Francia", "عرض فرنسا", "查看法国"],
-["Le personnage du logo One Sport pratique douze sports", "The One Sport logo character plays twelve sports", "El personaje del logo One Sport practica doce deportes", "Il personaggio del logo One Sport pratica dodici sport", "شخصية شعار One Sport تمارس اثنتي عشرة رياضة", "One Sport 标志人物正在进行十二项运动"],
+["Le personnage du logo One Sport pratique plusieurs sports", "The One Sport logo character plays many sports", "El personaje del logo One Sport practica varios deportes", "Il personaggio del logo One Sport pratica diversi sport", "شخصية شعار One Sport تمارس رياضات عديدة", "One Sport 标志人物正在进行多项运动"],
 ["Lancer l’animation", "Play the animation", "Iniciar la animación", "Avvia l’animazione", "تشغيل الحركة", "播放动画"],
-["Mettre l’animation en pause", "Pause the animation", "Pausar la animación", "Metti in pausa l’animazione", "إيقاف الحركة مؤقتًا", "暂停动画"]
+["Mettre l’animation en pause", "Pause the animation", "Pausar la animación", "Metti in pausa l’animazione", "إيقاف الحركة مؤقتًا", "暂停动画"],
+["Tennis de table", "Table tennis", "Tenis de mesa", "Tennis tavolo", "تنس الطاولة", "乒乓球"]
 ];

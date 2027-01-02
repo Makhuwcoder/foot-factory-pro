@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/ffp-manifest.json">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/os-theme.css?v=68">
+<link rel="stylesheet" href="/os-theme.css?v=70">
 <link rel="stylesheet" href="/academy/coach-finder.css?v=65">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="preload" as="script" href="/academy/carte-fond.js?v=65" fetchpriority="low">
@@ -37,13 +37,13 @@
 <script src="/os-i18n.js"></script>
 <script src="/os-shell.js" data-section="clubs"></script>
 <main>
-<section class="hero hero-2 on-navy"><div class="os-sports mini"></div><div class="wrap"><div class="txt">
+<section class="hero hero-2 on-navy"><div class="wrap"><div class="txt">
   <p class="name">One Sport <span id="sportName" data-t>Football</span></p>
   <h1 data-t>Suivez chaque joueur, faites grandir le club</h1>
   <p class="lead" data-t>Évaluations, convocations, matchs et bilans de saison au même endroit. Le coach saisit une fois, le parent, le joueur et le club retrouvent l'information.</p>
   <div class="row"><a class="btn btn-p" id="admin-club-link" href="/ffp-register-club.html" onclick="clearAnyDemoSession()" data-t>Inscrire mon club</a><a class="btn btn-s" href="/ffp-demo.html" data-t>Essayer la démo</a><a class="link" href="/ffp-pricing.html" data-t>Voir les tarifs</a></div>
   <label class="sportpick"><span data-t>Changer de sport</span><select id="sportPick"><option value="football" data-t>Football</option><option value="basketball" data-t>Basketball</option><option value="rugby" data-t>Rugby</option><option value="handball" data-t>Handball</option><option value="tennis" data-t>Tennis</option><option value="judo" data-t>Judo</option><option value="volleyball" data-t>Volleyball</option><option value="natation" data-t>Natation</option><option value="athletisme" data-t>Athlétisme</option><option value="boxe" data-t>Boxe</option><option value="cyclisme" data-t>Cyclisme</option><option value="esport" data-t>E-sport</option></select></label>
-</div><div id="heroMap"></div></div></section>
+</div><div id="heroMap"></div></div><div class="os-sports mini"></div></section>
 <section class="sec soft"><div class="wrap">
   <h2 data-t>Accéder à mon espace</h2>
   <div class="grid spaces">
@@ -91,7 +91,7 @@
   <p style="margin-top:28px"><a class="btn btn-p" href="/shop/" data-t>Visiter la boutique</a></p>
 </div></section>
 </main>
-<script src="/os-sports.js?v=68"></script>
+<script src="/os-sports.js?v=70"></script>
 <script src="/academy/coach-finder.js?v=65"></script>
 <script src="/ffp-supabase.js"></script>
 <script>

@@ -1,4 +1,4 @@
-/* Bande animée One Sport : le personnage du logo (la Terre pour tête, le corps en traits effilés) pratique les 12 sports.
+/* Bande animée One Sport : le personnage du logo (la Terre pour tête, le corps en traits effilés) pratique les sports du site.
    Usage : <div class="os-sports"></div> puis <script src="/os-sports.js"></script>. Sans dépendance, dessin sur un seul canvas. */
 (function(){
 'use strict';
@@ -146,11 +146,21 @@ var SPORTS=[
   if(al>0)corps([0,0,6,mix(52,30,e),mix(8,-50,e),mix(48,-30,e),mix(20,-46,e),mix(-18,-30,e),mix(100,96,e),mix(20,26,e),mix(100,100,e)],{col:'rgb('+Math.round(mix(11,74,al))+','+Math.round(mix(25,138,al))+','+Math.round(mix(41,212,al))+')',al:al,tour:T*.25});c.restore();
   var j=corps(p,{tour:T*.25}),a=p[2]*PI/180;c.save();c.translate(p[0],p[1]);c.rotate(a);ligne([[-13,-8],[13,-8]],ORANGE,7);ligne([[9,-6],[16+sin(T*6)*4,14]],ORANGE,5);ligne([[9,-6],[24+sin(T*6+1)*4,9]],ORANGE,5);c.restore();
 }],
+['Tennis de table',1.35,function(t,T){
+  ligne([[78,-72],[72,0]],'#8FA6BE',4);ligne([[152,-72],[158,0]],'#8FA6BE',4);ligne([[60,-76],[172,-76]],BLEU,8);ligne([[116,-80],[116,-97]],BLANC,3);
+  var p=pose([[0,-46,-94,18,46,26,38,40,-78,0,-14,0],[.26,-54,-90,12,-8,52,44,26,-78,0,-14,0],[.5,-40,-94,22,58,16,16,46,-78,0,-14,0],[.68,-38,-97,20,48,-34,10,48,-76,0,-14,0]],t);
+  corps(p,{tour:T*.25,apresA:function(e){var a=Math.atan2(e.by-e.y,e.bx-e.x);c.save();c.translate(e.bx,e.by);c.rotate(a);ligne([[0,0],[11,0]],'#FFC9A3',6);c.fillStyle=ORANGE;c.strokeStyle=NUIT;c.lineWidth=3;c.beginPath();c.ellipse(23,0,15,13.5,0,0,7);c.stroke();c.fill();c.restore();}});
+  var k=[[0,172,-116],[.28,92,-87],[.5,50,-140],[.8,146,-87],[1,172,-116]],i=0;while(t>k[i+1][0])i++;var u=phase(t,k[i][0],k[i+1][0]),h=[16,10,30,8][i];
+  c.fillStyle='#FFE08A';c.beginPath();c.arc(mix(k[i][1],k[i+1][1],u),mix(k[i][2],k[i+1][2],u)-sin(u*PI)*h,6,0,7);c.fill();
+}],
 ['E-sport',1.5,function(t,T){
-  var a=t*2*PI,s=sin(a);ligne([[-58,-132],[-48,-52],[4,-52]],BLEU,9);ligne([[-22,-50],[-22,-8]],BLEU,6);ligne([[-44,0],[-22,-10],[0,0]],BLEU,6);
-  ligne([[94,0],[94,-62]],'#8FA6BE',5);c.fillStyle='#16304C';c.strokeStyle=BLANC;c.lineWidth=5;c.beginPath();c.roundRect(68,-150,84,86,8);c.fill();c.stroke();
-  c.save();c.beginPath();c.rect(72,-146,76,78);c.clip();var bx=110+sin(T*2.6)*27,by=-107+sin(T*3.9)*26;c.fillStyle=BLANC;c.fillRect(76,by*.8-22-10,5,24);c.fillRect(139,by*.9-11-12,5,24);for(var i=0;i<6;i++)c.fillRect(109,-143+i*13,2,7);c.fillStyle=ORANGE;c.beginPath();c.arc(bx,by,6,0,7);c.fill();c.restore();
-  corps([-26,-66,6+s*4,54,42+s*3,50,46-s*3,34,0,24,0],{tour:T*.25,apresA:function(e){c.save();c.translate(e.bx+4,e.by);c.rotate(s*.14);c.fillStyle=ORANGE;c.beginPath();c.roundRect(-15,-8,32,17,8);c.fill();c.fillStyle=NUIT;c.beginPath();c.arc(-6,0,3,0,7);c.arc(9,0,3,0,7);c.fill();c.restore();}});
+  var s=sin(t*2*PI),i;ligne([[112,0],[112,-96]],'#8FA6BE',5);ligne([[88,0],[136,0]],'#8FA6BE',5);c.fillStyle='#16304C';c.strokeStyle=BLANC;c.lineWidth=5;c.beginPath();c.roundRect(66,-188,92,92,8);c.fill();c.stroke();
+  c.save();c.beginPath();c.rect(70,-184,84,84);c.clip(); // un vaisseau qui tire sur des blocs
+  var vx=112+sin(T*1.7)*26;for(i=0;i<5;i++){c.fillStyle=i%2?BLEU:'#8FC1FF';c.fillRect(74+i*17,-176+((T*16+i*29)%50),10,10);}
+  for(i=0;i<3;i++)ligne([[vx,-122-((T*70+i*22)%62)],[vx,-128-((T*70+i*22)%62)]],BLANC,3);c.fillStyle=ORANGE;c.beginPath();c.moveTo(vx,-122);c.lineTo(vx-10,-105);c.lineTo(vx+10,-105);c.fill();c.restore();
+  var j=corps([-34+s*3,-98+Math.abs(s)*4,10+s*5,46+s*3,42,42-s*3,40,-64,0,-8,0],{tour:T*.25,apresA:function(e){c.save();c.translate(e.bx+4,e.by);c.rotate(s*.14);c.fillStyle=ORANGE;c.beginPath();c.roundRect(-15,-8,32,17,8);c.fill();c.fillStyle=NUIT;c.beginPath();c.arc(-6,0,3,0,7);c.arc(9,0,3,0,7);c.fill();c.restore();}});
+  var X=j.t[0]-7,Y=j.t[1]+3;c.beginPath();c.moveTo(X,Y);c.quadraticCurveTo(X-3,Y-TETE,X+9,Y-TETE-8);c.strokeStyle=NUIT;c.lineWidth=11;c.stroke();c.strokeStyle=ORANGE;c.lineWidth=6;c.stroke();
+  c.beginPath();c.moveTo(X,Y+6);c.quadraticCurveTo(X+8,Y+24,X+30,Y+21);c.strokeStyle=NUIT;c.lineWidth=8;c.stroke();c.strokeStyle=ORANGE;c.lineWidth=3.5;c.stroke();c.fillStyle=ORANGE;c.strokeStyle=NUIT;c.lineWidth=3;c.beginPath();c.ellipse(X,Y,11,14,0,0,7);c.stroke();c.fill(); // casque
 }]
 ];
 var LARG=340,SOL=322,HAUT=378;
@@ -162,13 +172,13 @@ function monter(el){
   function textes(){
     var a=t(stop?'Lancer l’animation':'Mettre l’animation en pause');
     if(mini){b.setAttribute('aria-label',a);b.title=a;return;} // un appui sur la mini-bande la met en pause
-    toile.setAttribute('aria-label',t('Le personnage du logo One Sport pratique douze sports'));b.setAttribute('aria-label',a);b.innerHTML=stop?'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+    toile.setAttribute('aria-label',t('Le personnage du logo One Sport pratique plusieurs sports'));b.setAttribute('aria-label',a);b.innerHTML=stop?'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
   }
   function image(){
     if(!W||!H)return;
     var s=H/haut,sol=mini?haut-8:SOL,pas=LARG*s,tout=pas*SPORTS.length,dec=(temps*(mini?13:24))%tout;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
     for(var k=-1;k*pas<W+pas;k++){ // la bande avance dans le sens de la course
-      var n=Math.floor(dec/pas),px=k*pas+(dec-n*pas)+pas/2,i=(((k-n)%12)+12)%12;if(px<-pas||px>W+pas)continue;
+      var n=Math.floor(dec/pas),px=k*pas+(dec-n*pas)+pas/2,N=SPORTS.length,i=(((k-n)%N)+N)%N;if(px<-pas||px>W+pas)continue;
       x.save();x.translate(px,sol*s);x.scale(s,s);dessiner(x,i,temps);x.restore();
       if(mini)continue;
       x.fillStyle='#fff';x.textAlign='center';x.font='650 '+Math.max(13,38*s*.55)+'px Archivo,system-ui,sans-serif';if('letterSpacing' in x)x.letterSpacing=document.documentElement.lang==='ar'?'0px':'3px';x.fillText(t(SPORTS[i][0]).toUpperCase(),px,(SOL+38)*s);
