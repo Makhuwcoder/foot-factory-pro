@@ -3,7 +3,7 @@
 // Offline support renforcé + cache management
 // ══════════════════════════════════════════════════════
 
-var CACHE_NAME = 'ffp-v66';
+var CACHE_NAME = 'ffp-v67';
 
 // App shell : pages et fichiers essentiels pour un fonctionnement hors-ligne réel
 var APP_SHELL = [
@@ -12,7 +12,7 @@ var APP_SHELL = [
   '/ffp-accueil.html',
   '/academy/index.html',
   '/ffp-data-manager.html',
-  '/os-theme.css?v=66',
+  '/os-theme.css?v=67',
   '/os-fonts.css?v=52',
   '/os-shell.js',
   '/os-i18n.js',

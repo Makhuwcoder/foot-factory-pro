@@ -55,24 +55,23 @@ h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;line-height:1.12;text-w
 .on-navy p,.on-navy li{color:var(--navy-text)}
 .soft{background:var(--bg-2)}
 .sec{padding-block:80px}
-.sec h2{font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em;max-width:22ch}
+.sec h2{font-weight:800;font-size:clamp(23px,2.5vw,31px);letter-spacing:-.01em;max-width:22ch}
 .sec .intro{color:var(--ink-2);max-width:62ch;margin-top:14px}
 .on-navy .intro{color:var(--navy-text)}
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:1;padding-block:76px 84px}
-.hero h1{font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.06;letter-spacing:-.022em;max-width:17ch}
+.hero h1{font-weight:800;font-size:clamp(27px,3.1vw,40px);line-height:1.12;letter-spacing:-.015em;max-width:20ch}
 .hero .name{font-family:var(--display);font-weight:700;font-size:18px;color:var(--orange);margin-bottom:14px}
-.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin-block:22px 32px;color:var(--navy-text)}
+.hero .lead{font-size:clamp(16.5px,1.4vw,18px);max-width:56ch;margin-block:18px 28px;color:var(--navy-text)}
 /* Le coureur du logo, en filigrane : signature commune à toutes les rubriques */
 .hero::after,.hero-2 .txt::after{content:'';position:absolute;aspect-ratio:3/2;background:url('/logo-one-sport-header-white.webp') center/contain no-repeat;opacity:.16;pointer-events:none}
 .hero::after{width:min(25vw,310px);top:50%;transform:translateY(-50%);inset-inline-end:max(24px,calc((100vw - 1160px)/2))}
 .hero.home::after{top:calc(50% - 22px)}
 .hero-2::after{display:none}.hero-2 .txt{position:relative}.hero-2 .txt::after{width:180px;bottom:0;inset-inline-end:0}
 .hero-2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding-block:60px 64px}
-.hero-2 h1{font-size:clamp(34px,3.9vw,50px)}
 .ck{list-style:none;display:grid;gap:10px;margin-top:28px;font-family:var(--display);font-weight:600;font-size:15px}
 .ck li::before{content:'';display:inline-block;width:11px;height:6px;border:solid var(--orange);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-3px);margin-inline-end:10px}
-.hm{position:relative;min-height:440px;isolation:isolate}
+.hm{position:relative;min-height:410px;isolation:isolate}
 .hm-c{position:absolute;inset:0;font:inherit;clip-path:circle(closest-side);-webkit-mask-image:radial-gradient(circle closest-side,#000 76%,#000000d0 84%,#00000060 92%,transparent 99%);mask-image:radial-gradient(circle closest-side,#000 76%,#000000d0 84%,#00000060 92%,transparent 99%)}
 .hm>.leaflet-control{position:absolute;z-index:900;margin:0;float:none}.hm>.leaflet-control-zoom{top:0;left:0}.hm>.leaflet-control-attribution{right:0;bottom:-22px;background:none}
 @media(min-width:941px){.hero-2 .hm{margin-top:var(--hm-haut,50px)}}
