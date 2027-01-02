@@ -45,12 +45,12 @@ export function fond(map) {
   }).catch(secours);
   const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); poser(); } }, { rootMargin: '300px' }); o.observe(el);
 }
-export const OPTIONS = { scrollWheelZoom: false, zoomSnap: .25, minZoom: 1, maxZoom: 18, worldCopyJump: true };
-export const france = (map, bas = 0, marge = 8) => map.fitBounds(FRANCE, { paddingTopLeft: [marge, marge], paddingBottomRight: [marge, 8 + bas], animate: false });
-export const monde = (map, bas = 0) => map.fitBounds(MONDE, { paddingBottomRight: [0, bas], animate: false });
+export const OPTIONS = { scrollWheelZoom: false, zoomSnap: .25, minZoom: .5, maxZoom: 18, worldCopyJump: true };
+export const france = (map, marges = { paddingTopLeft: [8, 8], paddingBottomRight: [8, 8] }) => map.fitBounds(FRANCE, { ...marges, animate: false });
+export const monde = (map, marges) => map.fitBounds(MONDE, { ...marges, animate: false });
 
 /* Repères : poser([{ id, lat, lng, label, nom }]) ; ceux qui se chevauchent à l'écran deviennent un nombre, un appui dessus rapproche la carte.
-   opt : { groupe(n), choisir(id), bas, points } (points : simple rond tant que la carte est vue de loin) */
+   opt : { groupe(n), choisir(id), bas, marges(), points } (points : simple rond tant que la carte est vue de loin) */
 export function grappes(map, opt) {
   const layer = L.layerGroup().addTo(map); let pts = [], sel = null, vu = null, ms = [];
   const marquer = () => ms.forEach(({ m, ids }) => { const e = m.getElement(), on = ids.includes(sel); if (e) { e.classList.toggle('on', on); e.classList.toggle('hov', ids.includes(vu)); } m.setZIndexOffset(on ? 1000 : 0); });
@@ -59,7 +59,7 @@ export function grappes(map, opt) {
     pts.forEach(p => { const q = map.project([p.lat, p.lng], z), w = rond ? 20 : p.label.length * 8.4 + 28, g = gs.find(g => Math.abs(g.q.x - q.x) < (g.w + w) / 2 && Math.abs(g.q.y - q.y) < 36); if (g) { g.l.push(p); g.w = Math.max(g.w, 44); } else gs.push({ q, w, l: [p] }); });
     gs.forEach(({ l }) => {
       const ids = [...new Set(l.map(p => p.id))], nb = new Set(l.map(p => p.qui ?? p.id)).size, p = l[0], un = l.length === 1, b = L.latLngBounds(l.map(p => [p.lat, p.lng])), nom = un ? p.nom : opt.groupe(nb);
-      const agir = () => { if (un) opt.choisir(p.id); else if (ids.length > 1 && z < 16 && !b.getSouthWest().equals(b.getNorthEast(), 1e-5)) map.fitBounds(b, { paddingTopLeft: [56, 60], paddingBottomRight: [56, 30 + (opt.bas || 0)], maxZoom: 16 }); else opt.choisir(ids[(ids.indexOf(sel) + 1) % ids.length]); };
+      const agir = () => { if (un) opt.choisir(p.id); else if (ids.length > 1 && z < 16 && !b.getSouthWest().equals(b.getNorthEast(), 1e-5)) map.fitBounds(b, { ...(opt.marges ? opt.marges() : { paddingTopLeft: [56, 60], paddingBottomRight: [56, 30 + (opt.bas || 0)] }), maxZoom: 16 }); else opt.choisir(ids[(ids.indexOf(sel) + 1) % ids.length]); };
       const m = L.marker(un ? [p.lat, p.lng] : b.getCenter(), { title: nom, alt: nom, riseOnHover: true, icon: L.divIcon({ className: 'cf-pin', html: !un ? `<em>${nb}</em>` : rond ? '<i></i>' : `<span>${esc(p.label)}</span>`, iconSize: [0, 0] }) }).addTo(layer).on('click', agir).on('keypress', e => { if (e.originalEvent.key === 'Enter') agir(); }); ms.push({ m, ids });
     }); marquer();
   }
