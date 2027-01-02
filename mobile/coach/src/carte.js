@@ -39,7 +39,9 @@ export function fond(map) {
   const poser = () => charger().then(() => {
     if (!document.createElement('canvas').getContext('webgl2')) throw 0;
     const g = L.maplibreGL({ style: style(), attributionControl: false }).addTo(map); map.attributionControl.addAttribution('<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
-    let l = langue(); document.addEventListener('os:lang', () => { if (l !== langue()) { l = langue(); g.getMaplibreMap().setStyle(style()); } });
+    const m = g.getMaplibreMap(); let pret = false, panne = false; m.once('load', () => { pret = true; });
+    m.on('error', e => { if (pret || panne || e.sourceId !== 'osm') return; panne = true; setTimeout(() => { g.remove(); secours(); }); }); // service de cartes injoignable
+    let l = langue(); document.addEventListener('os:lang', () => { if (!panne && l !== langue()) { l = langue(); m.setStyle(style()); } });
   }).catch(secours);
   const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); poser(); } }, { rootMargin: '300px' }); o.observe(el);
 }
