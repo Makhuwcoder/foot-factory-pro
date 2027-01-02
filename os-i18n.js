@@ -396,5 +396,8 @@ window.OS_TEXTS=[
 ["Enregistré. Votre club n’est plus sur la carte.", "Saved. Your club is no longer on the map.", "Guardado. Su club ya no está en el mapa.", "Salvato. Il tuo club non è più sulla mappa.", "تم الحفظ. لم يعد ناديكم على الخريطة.", "已保存。您的俱乐部已从地图上移除。"],
 ["L’enregistrement a échoué. Réessayez.", "Saving failed. Try again.", "No se pudo guardar. Inténtelo de nuevo.", "Salvataggio non riuscito. Riprova.", "فشل الحفظ. حاولوا مجددًا.", "保存失败，请重试。"],
 ["Voir le monde", "View the world", "Ver el mundo", "Vedi il mondo", "عرض العالم", "查看世界"],
-["Voir la France", "View France", "Ver Francia", "Vedi la Francia", "عرض فرنسا", "查看法国"]
+["Voir la France", "View France", "Ver Francia", "Vedi la Francia", "عرض فرنسا", "查看法国"],
+["Le personnage du logo One Sport pratique douze sports", "The One Sport logo character plays twelve sports", "El personaje del logo One Sport practica doce deportes", "Il personaggio del logo One Sport pratica dodici sport", "شخصية شعار One Sport تمارس اثنتي عشرة رياضة", "One Sport 标志人物正在进行十二项运动"],
+["Lancer l’animation", "Play the animation", "Iniciar la animación", "Avvia l’animazione", "تشغيل الحركة", "播放动画"],
+["Mettre l’animation en pause", "Pause the animation", "Pausar la animación", "Metti in pausa l’animazione", "إيقاف الحركة مؤقتًا", "暂停动画"]
 ];
